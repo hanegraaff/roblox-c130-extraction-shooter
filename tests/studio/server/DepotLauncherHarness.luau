@@ -47,6 +47,12 @@ local function marker(owner: Instance, name: string): Attachment
     return item
 end
 
+-- Projects the rotated model bounds onto a world direction in studs.
+local function projectedRadius(frame: CFrame, size: Vector3, direction: Vector3): number
+    local axis = frame:VectorToObjectSpace(direction)
+    return (math.abs(axis.X) * size.X + math.abs(axis.Y) * size.Y + math.abs(axis.Z) * size.Z) / 2
+end
+
 -- Runs a three-client Studio test. SDK mode returns its report through EndTest.
 -- The native UI route leaves the session open for report collection. Optional
 -- bounded pauses expose live pickup/hold poses for rendered device review.
@@ -230,11 +236,10 @@ function Harness.run(automated: boolean, reviewSeconds: number)
             for _, site in SITES do
                 local snapshot = owned.launcher.snapshot(site)
                 local model = pickupModel(snapshot.launcherId)
-                local support = workspace:Raycast(
-                    anchor(site).Position,
-                    -Vector3.yAxis * 6,
-                    Geometry.parameters(workspace.World.Battlefield)
-                )
+                local position = anchor(site).Position
+                local floorDirection = -Vector3.yAxis * 6
+                local params = Geometry.parameters(workspace.World.Battlefield)
+                local support = workspace:Raycast(position, floorDirection, params)
                 assert(support, "missing support at " .. site)
                 local contact = marker(model, "GroundContact")
                 local floorGap = (contact.WorldPosition - support.Position):Dot(support.Normal)
@@ -244,19 +249,37 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                     "pickup not aligned to floor"
                 )
                 local bounds, size = model:GetBoundingBox()
-                local axis = bounds:VectorToObjectSpace(support.Normal)
-                local radius = (
-                    math.abs(axis.X) * size.X
-                    + math.abs(axis.Y) * size.Y
-                    + math.abs(axis.Z) * size.Z
-                ) / 2
+                local radius = projectedRadius(bounds, size, support.Normal)
                 local bottomGap = (bounds.Position - support.Position):Dot(support.Normal) - radius
                 assert(
                     math.abs(bottomGap - floorGap) < 0.004,
                     "launcher art penetrates the floor at " .. site
                 )
+                if site == "Depot" then
+                    -- The adjacent cobblestone's rendered relief can hide the
+                    -- prop even when the physics surface tests flat at its center.
+                    assert(
+                        support.Material == Enum.Material.Asphalt,
+                        "Depot pickup is off the parking surface"
+                    )
+                    local halfWidth = projectedRadius(bounds, size, Vector3.xAxis)
+                    local halfLength = projectedRadius(bounds, size, Vector3.zAxis)
+                    for _, dx in { -halfWidth, halfWidth } do
+                        for _, dz in { -halfLength, halfLength } do
+                            local corner =
+                                Vector3.new(bounds.Position.X + dx, position.Y, bounds.Position.Z + dz)
+                            local floor = workspace:Raycast(corner, floorDirection, params)
+                            assert(
+                                floor
+                                    and floor.Material == Enum.Material.Asphalt
+                                    and math.abs(floor.Position.Y - support.Position.Y) < 0.05,
+                                "Depot pickup footprint crossed the parking surface edge"
+                            )
+                        end
+                    end
+                end
                 assert(
-                    (model:GetPivot().Position - anchor(site).Position).Magnitude < 0.001,
+                    (model:GetPivot().Position - position).Magnitude < 0.001,
                     "model altered the gameplay anchor " .. site
                 )
                 assert(
@@ -272,6 +295,7 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                     floorGapStuds = floorGap,
                     artGapStuds = bottomGap,
                     support = support.Instance.Name,
+                    supportMaterial = support.Material.Name,
                 })
                 table.insert(result, model)
                 if not previous and reviewSeconds > 0 then
