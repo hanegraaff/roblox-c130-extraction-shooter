@@ -126,7 +126,12 @@ return function()
                 (Geometry.visualOrigin(map, tool, head, convergence) - muzzle.WorldPosition).Magnitude < 0.001,
                 "unobstructed offset did not use the authored muzzle"
             )
-            handle.Position += Vector3.xAxis * 6
+            handle.Position = head + Vector3.xAxis * 4.9 - muzzle.Position
+            assert(
+                (Geometry.visualOrigin(map, tool, head, convergence) - muzzle.WorldPosition).Magnitude < 0.001,
+                "clear muzzle at the native R15 carry distance did not launch from the prop"
+            )
+            handle.Position = head + Vector3.xAxis * 7 - muzzle.Position
             assert(
                 Geometry.visualOrigin(map, tool, head, convergence) == head,
                 "distant hand moved launch effects"

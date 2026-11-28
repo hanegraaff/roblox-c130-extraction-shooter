@@ -47,6 +47,12 @@ local function marker(owner: Instance, name: string): Attachment
     return item
 end
 
+-- Projects the rotated model bounds onto a world direction in studs.
+local function projectedRadius(frame: CFrame, size: Vector3, direction: Vector3): number
+    local axis = frame:VectorToObjectSpace(direction)
+    return (math.abs(axis.X) * size.X + math.abs(axis.Y) * size.Y + math.abs(axis.Z) * size.Z) / 2
+end
+
 -- Runs a three-client Studio test. SDK mode returns its report through EndTest.
 -- The native UI route leaves the session open for report collection. Optional
 -- bounded pauses expose live pickup/hold poses for rendered device review.
@@ -230,11 +236,10 @@ function Harness.run(automated: boolean, reviewSeconds: number)
             for _, site in SITES do
                 local snapshot = owned.launcher.snapshot(site)
                 local model = pickupModel(snapshot.launcherId)
-                local support = workspace:Raycast(
-                    anchor(site).Position,
-                    -Vector3.yAxis * 6,
-                    Geometry.parameters(workspace.World.Battlefield)
-                )
+                local position = anchor(site).Position
+                local floorDirection = -Vector3.yAxis * 6
+                local params = Geometry.parameters(workspace.World.Battlefield)
+                local support = workspace:Raycast(position, floorDirection, params)
                 assert(support, "missing support at " .. site)
                 local contact = marker(model, "GroundContact")
                 local floorGap = (contact.WorldPosition - support.Position):Dot(support.Normal)
@@ -244,19 +249,37 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                     "pickup not aligned to floor"
                 )
                 local bounds, size = model:GetBoundingBox()
-                local axis = bounds:VectorToObjectSpace(support.Normal)
-                local radius = (
-                    math.abs(axis.X) * size.X
-                    + math.abs(axis.Y) * size.Y
-                    + math.abs(axis.Z) * size.Z
-                ) / 2
+                local radius = projectedRadius(bounds, size, support.Normal)
                 local bottomGap = (bounds.Position - support.Position):Dot(support.Normal) - radius
                 assert(
                     math.abs(bottomGap - floorGap) < 0.004,
                     "launcher art penetrates the floor at " .. site
                 )
+                if site == "Depot" then
+                    -- The adjacent cobblestone's rendered relief can hide the
+                    -- prop even when the physics surface tests flat at its center.
+                    assert(
+                        support.Material == Enum.Material.Asphalt,
+                        "Depot pickup is off the parking surface"
+                    )
+                    local halfWidth = projectedRadius(bounds, size, Vector3.xAxis)
+                    local halfLength = projectedRadius(bounds, size, Vector3.zAxis)
+                    for _, dx in { -halfWidth, halfWidth } do
+                        for _, dz in { -halfLength, halfLength } do
+                            local corner =
+                                Vector3.new(bounds.Position.X + dx, position.Y, bounds.Position.Z + dz)
+                            local floor = workspace:Raycast(corner, floorDirection, params)
+                            assert(
+                                floor
+                                    and floor.Material == Enum.Material.Asphalt
+                                    and math.abs(floor.Position.Y - support.Position.Y) < 0.05,
+                                "Depot pickup footprint crossed the parking surface edge"
+                            )
+                        end
+                    end
+                end
                 assert(
-                    (model:GetPivot().Position - anchor(site).Position).Magnitude < 0.001,
+                    (model:GetPivot().Position - position).Magnitude < 0.001,
                     "model altered the gameplay anchor " .. site
                 )
                 assert(
@@ -272,6 +295,7 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                     floorGapStuds = floorGap,
                     artGapStuds = bottomGap,
                     support = support.Instance.Name,
+                    supportMaterial = support.Material.Name,
                 })
                 table.insert(result, model)
                 if not previous and reviewSeconds > 0 then
@@ -324,13 +348,21 @@ function Harness.run(automated: boolean, reviewSeconds: number)
             )
             local head = avatar:FindFirstChild("Head")
             assert(head and head:IsA("BasePart"), "carrier Head missing")
-            local firedPart: Part? = nil
-            local launch: CFrame? = nil
-            flightListener = effects.ChildAdded:Connect(function(item: Instance)
+            local muzzle = marker(tool, "Muzzle")
+            local launch: { part: Part, frame: CFrame, muzzle: Vector3, head: Vector3 }? = nil
+            local launchListener = effects.ChildAdded:Connect(function(item: Instance)
                 if item:IsA("Part") and item.Name == "Rocket" then
-                    firedPart, launch = item, item.CFrame
+                    -- Sample both poses together because the equipped avatar
+                    -- can animate while the server waits for the intent acknowledgement.
+                    launch = {
+                        part = item,
+                        frame = item.CFrame,
+                        muzzle = muzzle.WorldPosition,
+                        head = head.Position,
+                    }
                 end
             end)
+            flightListener = launchListener
             local epoch = ReplicatedStorage.AircraftState:GetAttribute("EpochSeconds")
             assert(type(epoch) == "number", "aircraft epoch missing")
             local sentAt = workspace:GetServerTimeNow()
@@ -344,16 +376,26 @@ function Harness.run(automated: boolean, reviewSeconds: number)
             waitFor(function()
                 return launch ~= nil and owned.launcher.snapshot("Radar").ammo == 0
             end, "real rocket accepted")
-            local start = assert(launch, "rocket launch appeared without a pose")
-            local muzzle = marker(tool, "Muzzle").WorldPosition
-            local originError = (start.Position - muzzle).Magnitude
-            assert(originError < 0.3, "rocket visual did not start on the authored muzzle")
-            assert((start.Position - head.Position).Magnitude > 0.2, "rocket effect started at the head")
+            local observed = assert(launch, "rocket launch appeared without a pose")
+            launchListener:Disconnect()
+            flightListener = nil
+            local start = observed.frame
+            local originError = (start.Position - observed.muzzle).Magnitude
+            local muzzleOffset = (observed.muzzle - observed.head).Magnitude
             assert(
-                start.LookVector:Dot((target - head.Position).Unit) >= 0.9999,
+                originError < 0.3,
+                string.format(
+                    "rocket visual missed the authored muzzle by %.3f studs (head offset %.3f)",
+                    originError,
+                    muzzleOffset
+                )
+            )
+            assert((start.Position - observed.head).Magnitude > 0.2, "rocket effect started at the head")
+            assert(
+                start.LookVector:Dot((target - observed.head).Unit) >= 0.9999,
                 "rocket visual deviated from the validated target path"
             )
-            local projectile = assert(firedPart, "rocket projectile missing")
+            local projectile = observed.part
             assert(
                 projectile:FindFirstChild("Exhaust") and not projectile.CanQuery and not projectile.CanCollide,
                 "rocket presentation gained gameplay collision or lost its trail"
@@ -374,7 +416,12 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                 local other = owned.launcher.snapshot(site)
                 assert(other.ammo == 1 and other.readyAt == 0, site .. " shared Radar readiness")
             end
-            table.insert(observations, { muzzleErrorStuds = originError, impact = impact, readyAt = readyAt })
+            table.insert(observations, {
+                muzzleErrorStuds = originError,
+                muzzleOffsetStuds = muzzleOffset,
+                impact = impact,
+                readyAt = readyAt,
+            })
             CombatFixture.pose(owned, first, radar + Vector3.xAxis * 1.6)
         end)
         check("A2 drop and teammate handoff retain one cooled launcher", function()

@@ -1,0 +1,48 @@
+{
+  "device": {
+    "details": {
+      "touch": true,
+      "orientation": "Enum.ScreenOrientation.LandscapeLeft",
+      "device": "iPhone 17 Pro",
+      "viewport": "750, 381",
+      "resolution": "874, 402"
+    },
+    "stage": "pickup-Radar",
+    "ok": true
+  },
+  "commit": "46bca08c858091ac29263462e4524741e0484ac1",
+  "captures": [
+    {
+      "kind": "desktop",
+      "file": "depot-after-desktop.jpg",
+      "info": {
+        "touch": false,
+        "viewport": "1081, 653",
+        "role": "Ground",
+        "player": -1,
+        "version": "0.748.0.7481526",
+        "fov": 50,
+        "anchor": "162, 3, 198",
+        "camera": "167, 3.5, 202, 0.624695063, -0.333102405, 0.706256986, 0, 0.904450178, 0.426579237, -0.780868769, -0.266481936, 0.5650056",
+        "stage": "pickup-Depot",
+        "pickup": "162, 3, 198"
+      }
+    },
+    {
+      "kind": "phone",
+      "file": "depot-after-phone.jpg",
+      "info": {
+        "touch": true,
+        "viewport": "750, 381",
+        "role": "Ground",
+        "player": -3,
+        "version": "0.748.0.7481526",
+        "fov": 50,
+        "anchor": "162, 3, 198",
+        "camera": "167, 3.5, 202, 0.624695063, -0.333102405, 0.706256986, 0, 0.904450178, 0.426579237, -0.780868769, -0.266481936, 0.5650056",
+        "stage": "pickup-Depot",
+        "pickup": "162, 3, 198"
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@ Change dimensions and orientation at the object level. Each visual piece uses a 
 | --- | --- |
 | `CarryGrip` | Positions the lower grip in the native Tool hand joint. |
 | `GroundContact` | Rests the pickup on its side. Its up axis points from the contact surface toward the body so the artwork sits above the floor. The gameplay pivot stays at the pickup position. |
-| `Muzzle` | Starts the visible rocket at the nose when the nearby path is clear. The effect blends onto the server's head-origin sweep over 16 studs. |
+| `Muzzle` | Starts the visible rocket at the nose when the muzzle is within six studs of the avatar's head and both nearby cover checks clear. The effect blends onto the server's head-origin sweep over 16 studs. |
 
 ## Rebuild and verify
 
@@ -27,4 +27,4 @@ blender -b --python-exit-code 1 -P scripts/rocket_launcher/reimport.py
 
 Export writes the native model, portable GLB, package audit and review render. Reimport opens the saved master and loads its GLB into a fresh scene to check mesh counts, materials, bounds, outward normals and the position of two asymmetric landmarks. After an intended art or export change, update the affected SHA-256 entries in the asset manifest, refresh the test-source binding with `python3 scripts/p17_harness.py --write` and run `python3 scripts/verify.py`. [Export inventory](../../exports/rocket-launcher/README.md) · [Manifest](../../manifest.json)
 
-Use the synced local Studio test place to check pickups at the four sites. Look at the lower grip and body clearance while equipped, and check the visible effect against the nose from desktop and phone views. Run the three-client transfer and replay checks on the same build. [Launcher Studio procedure](../../../docs/testing.md#verify-the-depot-launcher-model)
+Use the synced local Studio test place to check pickups at the four sites. The Depot pickup rests on the parking asphalt beside the crates and stairs. Check the whole prop against the rendered ground as well as the collision ray. Look at the lower grip and body clearance while equipped, and check the visible effect against the nose from desktop and phone views. Run the three-client transfer and replay checks on the same build. [Launcher Studio procedure](../../../docs/testing.md#verify-the-depot-launcher-model)
