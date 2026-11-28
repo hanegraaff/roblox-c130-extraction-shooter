@@ -1,5 +1,7 @@
 # Salt Flats hangar import
 
+Here the Blender workshop becomes a walkable landmark. Use the placement section to see how the hangar doors and wreck line up with the battlefield. If an avatar catches on a stair or walks over a visual gap, use the walking-surface checks to compare the art with the surfaces that support the player.
+
 The [approved Blender source](../../blender/plane-hangar/salt-flats-hangar.blend)
 and [assembled GLB](../../exports/plane-hangar/salt-flats-hangar.glb) came from
 [artwork PR #54](https://github.com/hanegraaff/roblox-c130-extraction-shooter/pull/54).
@@ -73,6 +75,9 @@ entry as input. It passed 120 tread rays, 51 ramp rays and the cargo deck
 height check in the isolated `salt-flats-integration-tests.rbxlx` document.
 The probe creates temporary Parts and removes them.
 
+<details>
+<summary>Recorded Studio playtest and gallery repair</summary>
+
 ## Studio playtest
 
 The source-built local test place ran in Studio `0.748.0.7481526` on macOS
@@ -131,3 +136,5 @@ gallery with the ordinary third-person camera. The isolated damage check
 also passed for the wall, roof and C-130 wreck, including reset.
 Sampled frames from the walk recording showed the corrected stair edges,
 landings and fourth-floor concrete walking surface.
+
+</details>

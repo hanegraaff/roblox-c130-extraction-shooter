@@ -1,6 +1,6 @@
 # Medkit inspiration
 
-The selected rescue case for [P30](../../../plans/30-single-use-medkits.md) has a stone-gray hard shell, graphite corner bumpers, a ribbed carry handle and an ivory medical cross on a rust-orange panel.
+An artist uses these views to make the health pickup recognizable from either side. The orange cross panel identifies the front and the avatar view establishes the scale of the case. Compare the references with the [editable field medkit](../../../assets/blender/medkit/README.md).
 
 - [Front three-quarter](front-three-quarter.png) shows the orange panel, handle and latches.
 - [Rear three-quarter](rear-three-quarter.png) shows the hinge placement and shell shape.

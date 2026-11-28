@@ -1,17 +1,8 @@
-# Military outpost — Blender review source
+# Military Outpost in Blender
 
-Open [military-outpost.blend](military-outpost.blend) in **Blender 5.3.0**.
-This P16 candidate contains editable meshes, materials, packed textures,
-the assembled two-story outpost, furnished rooms, damage samples and reusable
-props. **The user explicitly approved revision `e8fb840` on 2026-11-13**
-([exact asset hash and response](../../../docs/evidence/p16/human-approval.json)). The P17 candidate now reconstructs the
-smaller Outpost from these approved assets; its native in-game acceptance and
-separate human approval remain open. See the [import reconstruction package](../../imports/military-outpost/README.md).
+The military depot has a workshop downstairs and a command room upstairs. In the [editable Blender scene](military-outpost.blend), switch between the two floor cameras to see how the stairs, balcony and wall panels fit together. The same package includes undamaged furniture, reusable props and samples of each wall material after a hit.
 
-The [acceptance record](../../../docs/evidence/p16/acceptance.md) identifies
-the tested source and feedback. The approval covers the saved exterior,
-both interiors and material-specific damage views. A later visual revision
-requires a new review; this record does not approve changed asset bytes.
+For the game version, continue to the [Studio import guide](../../imports/military-outpost/README.md). The [source approval](../../../docs/evidence/p16/human-approval.json) identifies the reviewed art revision.
 
 ## Open and inspect
 
@@ -99,6 +90,9 @@ Inspect both sides in color and grayscale.
 | Concrete partition | [View](../../../docs/evidence/p16/damage-concrete_partition-front-normal.png) | [View](../../../docs/evidence/p16/damage-concrete_partition-back-normal.png) | [View](../../../docs/evidence/p16/damage-concrete_partition-front-grayscale.png) | [View](../../../docs/evidence/p16/damage-concrete_partition-back-grayscale.png) |
 | Layered roof | [View](../../../docs/evidence/p16/damage-layered_roof-front-normal.png) | [View](../../../docs/evidence/p16/damage-layered_roof-back-normal.png) | [View](../../../docs/evidence/p16/damage-layered_roof-front-grayscale.png) | [View](../../../docs/evidence/p16/damage-layered_roof-back-grayscale.png) |
 
+<details>
+<summary>Dimensions, materials and rebuild commands</summary>
+
 ## Scale, identity and export boundary
 
 One Blender unit is **one stud**. The source is Z-up with its front at −Y.
@@ -107,8 +101,7 @@ FBX uses −Z forward/Y up; the intended Roblox local-coordinate mapping is
 `(144, 0, 164)`. The footprint remains 32×48 studs; floor surfaces are at
 0.125/10.125 studs and the roof center at 20.625. Utilities stay below the
 32-stud aim ceiling. The external balcony/stair extends about 6.4 studs east
-within the recorded site envelope; P17 must validate actual avatar clearance,
-routes and aim/cover behavior.
+within the recorded site envelope. Walk both routes in Studio to check avatar clearance and sight lines.
 
 [panel-catalog.json](panel-catalog.json) records six material/shape families: five
 16×8-stud wall shapes and a 16×16 roof panel, with center pivots, appearances, proxies and
@@ -140,7 +133,7 @@ are visual references only; their creator/license was not supplied, and their
 pixels are not bundled as materials. Twelve original 512×512 baked PNGs are
 packed in the `.blend` and retained at relative export paths. Materials use
 those images with explicit constant roughness/metalness/emission values;
-Roblox appearance, lighting and emissive treatment still need P17 validation.
+Compare the finish in the [integrated Outpost review](../../../plans/17-integrate-military-outpost.md#final-native-outpost-acceptance-2026-11-20).
 
 ## Rebuild and verify
 
@@ -182,7 +175,7 @@ fragments, UV/material references, budgets, authored stair clearance and
 hash-bound Blender/FBX/render reports. Stair auditing samples the internal and
 external routes through treads, landings, turns and the upper door using actual
 mesh support rays and a 4×6×4-stud upright body. This geometric contract is
-separate from P17's actual avatar traversal.
+a complement to walking the stairs with an avatar in Studio.
 It cannot run a fresh Blender reopen/render or prove Roblox runtime behavior.
 
 Initial D64 targets are 250,000 assembled / 400,000 package triangles, 18
@@ -197,3 +190,5 @@ Compressed source, FBX/OBJ exports and PNGs use ordinary Git, with each file
 below 20 MiB; no LFS download is needed. `.blend1` backups, caches and temporary
 working renders are excluded. The manifest covers source/exports and their SHA-256
 hashes. No Roblox asset IDs, upload owner or publication are implied.
+
+</details>

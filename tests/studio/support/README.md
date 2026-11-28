@@ -1,12 +1,8 @@
-# Shared Studio test support
+# Helpers shared by Studio tests
 
-These modules are mapped to ReplicatedStorage only by `test.project.json` and excluded from release artifacts. They provide no gameplay authority, remotes or runtime ownership.
+A server and its simulated players sometimes need to measure the same thing or agree that a scenario works with the current rules. The [test mapping](../../../test.project.json) gives both sides a copy of these helpers.
 
-| API | Contract |
-| --- | --- |
-| `HarnessCompatibility.reason(kind)` | Returns a descriptive reason for an archived pre-P18 selector, otherwise nil. Pure and nonyielding; no state mutation. |
-| `HarnessCompatibility.assertCurrent(kind)` | Raises before an incompatible coordinator allocates runtime/listeners. Rejection is failed/unavailable validation, never a passing or skipped gameplay result. Reproduce historical evidence from its recorded Git revision. |
-| `P11Metrics.frames()` | Creates an independent bounded frame histogram. `record(seconds)` counts positive finite samples and separately counts invalid/overflow values. `summary()` returns counts and upward-rounded nearest-rank p95 in milliseconds; an over-250-ms p95 is absent and cannot pass a budget. |
-| `P11Metrics.retainedMemory(samples)` | Accepts 3–32 positive finite engine-reported MB observations at equivalent reset points, returning growth percent and monotonic-growth status; invalid input returns nil. |
+- [HarnessCompatibility](HarnessCompatibility.luau) checks a scenario name before it starts. For an archived scenario it explains which procedure to use. The [compatibility table](../../../docs/testing.md#staged-fixture-compatibility) lists the supported choices.
+- [P11Metrics](P11Metrics.luau) summarizes frame times and memory readings from repeatable tests. For example, the 95th-percentile frame time describes how long all but the slowest five percent of measured frames took. The [unit tests](../../unit/P11Metrics.spec.luau) show how the helper treats invalid and out-of-range samples.
 
-Current rebalancing acceptance uses P18 with three actual clients and adapted P05 with two, plus ordinary smoke and focused operated checks. Archiving the old P11 local coordinator does not waive the pending live P12 capacity, performance or release gates. [Testing procedures](../../../docs/testing.md#staged-fixture-compatibility)
+Use the [server runner](../server/README.md) or [client runner](../client/README.md) to see where the measurements come from.

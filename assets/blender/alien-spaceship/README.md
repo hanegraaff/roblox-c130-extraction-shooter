@@ -1,5 +1,7 @@
 # Prism Seedship
 
+This is the artist’s source for the alien ship on the southern edge of the battlefield. Start in the recovery bay for a close look at a single prop, then follow the central aisle to see how the two decks fit together. The [import guide](IMPORT.md) picks up where the Blender scene ends.
+
 [Open the editable Blender scene](prism-seedship.blend). It opens in the S-4 recovery bay, where Specimen 07 lies on a cushioned examination slab under a three-lens scanner. The dark eyes, folded sensory fans behind the jaw and long four-fingered hands are visible in the [specimen portrait](../../../docs/images/alien-spaceship/specimen-07.jpg). A numbered Groom Lake case plate and a terminal displaying the cranial scan give the bay its Area 51 character.
 
 Through the south portal, an exposed turbine and three illuminated resonator chambers flank the central aisle. Follow the green deck inlays to the luminous spine, then take either stair to the upper galleries to find the memory-rod rack and suspended helical navigation instrument. The preserved alien is the only figure aboard.

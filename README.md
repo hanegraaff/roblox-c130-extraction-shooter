@@ -8,7 +8,7 @@ One player operates a circling C-130. A team of one to nine Ground players races
 
 1. **Meet in the lobby.** Players spawn facing the stone bust, between the movie theater and art gallery. With the default settings, a match needs at least two players in the same server. The game assigns one operator and puts everyone else on Ground.
 2. **Scatter.** Ground deploys inside Sandbreak bunker and gets 20 seconds to spread out or pick up launchers. The operator watches the same countdown on a black screen. The plane arrives at zero, both sides can fire, and the ten-minute combat clock starts.
-3. **Fight for sight lines.** Ground starts with an M-7 rifle. There are four launchers, one inside Salt Flats Hangar, one outside Vesper Radar’s south gate, one outside the military depot by the parking lot, and one on the Prism Seedship’s lower deck. Keep the rifle when you pick up a launcher. Each launcher reloads in 15 seconds, even if a teammate takes it over. A direct rocket hit deals 150 damage and an M-7 hit deals 5. The aircraft starts with 1,000 health per deployed Ground player. Look for a single-use medkit in or near each of the five landmarks. With the default settings, it restores up to 25 health to an injured teammate.
+3. **Fight for sight lines.** Ground starts with an M-7 rifle. There are four launchers, one inside Salt Flats Hangar, one outside Vesper Radar’s south gate, one outside the military depot by the parking lot, and one on the Prism Seedship’s lower deck. Keep the rifle when you pick up a launcher. Each launcher reloads in 15 seconds, even if a teammate takes it over. A direct rocket hit deals 150 damage and an M-7 hit deals 5. The aircraft starts with 1,000 health per deployed Ground player. Look for a single-use medkit in or near each of the five landmarks. With the default settings, it restores up to 25 health to the injured Ground player who uses it.
 4. **Watch cover change.** The C-130 flies its own orbit while the operator pans and aims the sights. Exposed Ground players appear white against dark grayscale scenery. Solid cover blocks both the highlight and damage. The 30mm chain gun gives a close view and can take down a panel with two seconds of earned hits. Damage stays on the panel when firing pauses. The 105mm howitzer gives a wider view, can destroy a panel with one direct hit, and reloads in 12 seconds. A new opening can expose someone to the next shot.
 5. **Finish and replay.** Ground wins by destroying the aircraft. The C-130 wins by eliminating Ground or running out the clock. Eliminated players return to the lobby and can use **Spectate** at the theater TV to follow living teammates. At the result, everyone returns for a two-minute intermission while the map and equipment reset.
 
@@ -99,6 +99,18 @@ Run `python3 scripts/verify.py` from the repository root after code or configura
 
 For engine smoke tests, select the local **PlayersVsC130Tests** document, choose **Test**, then click **Play**. Open **Output** and wait for the server and client reports from TestEZ, the Luau test runner. Each must discover and pass cases with zero failures, skips or errors. The server waits up to 60 seconds for its first client. Use **Stop** and start a fresh session after a sync. The two-client walkthrough above checks that both clients can play together. [Report fields and deeper Studio scenarios](docs/testing.md#run-the-studio-smoke-suites)
 
+### Use the project skills
+
+The project author created three Codex skills for developing C-130 Assault. A skill is a set of instructions you can invoke by name in a Codex request from this checkout. Choose one based on what you have in hand and what you need next.
+
+| When to use it | What to ask Codex to do |
+| --- | --- |
+| A roadmap feature is ready to build | Ask for `$implement-next-plan`. It follows one eligible plan through implementation, independent testing, documentation and a reviewable pull request. [Feature workflow](.agents/skills/implement-next-plan/SKILL.md) |
+| You have an idea, a sketch or reference photos for a prop or building | Ask for `$author-roblox-assets` and describe the object, its size and what players should be able to do with it. The result is an editable Blender scene, review views and an export. For a building, the workflow checks avatar and camera room before the artist finishes the details. [Asset authoring workflow](.agents/skills/author-roblox-assets/SKILL.md) |
+| You have a finished model and a place for it in the level | Ask for `$import-blender-to-roblox` with the source, export and intended location. It brings the model into Studio, checks scale, materials, collision and placement in Play, and records the files needed to rebuild it from Git. [Studio import workflow](.agents/skills/import-blender-to-roblox/SKILL.md) |
+
+For example, a new hangar starts in Blender with the heights of its doors and galleries. Once the artwork is ready, the import workflow checks whether a Ground player can actually get up the stairs and whether the operator can see through an open door.
+
 ### Publish to Roblox
 
 Start from the clean commit you tested. Run `python3 scripts/prepare_release.py` from the repository root. It rebuilds both files, runs verification and writes `build/release-receipt.json` with the commit, build hashes and asset inventory. Check that `shasum -a 256 build/game.rbxlx` matches `release.sha256` in the receipt.
@@ -110,6 +122,8 @@ Publish only `build/game.rbxlx` from the correct owner or group account. In Crea
 3. **Choose the audience.** Follow the private or public steps below to set and test who can join.
 
 #### Publish for private testing
+
+For a new experience, finishing the initial save keeps access with you, permitted editors and eligible group members. To keep it that way, leave the audience on **Playtest** with **Playtesters** off and keep the early tester invitation list empty. Use the following steps when you want other people to play privately. [Roblox release and audience settings](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience)
 
 1. In [Creator Dashboard](https://create.roblox.com/dashboard/creations), select the experience and open **Publish settings → Manage Audience → Manage access → Playtest**. Save with **Playtesters** enabled for named users you grant Play access. For a small friend preview, use the **Early testers** access in the same tab. [Roblox audience settings](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience)
 2. Grant access using the invitation steps below. Verify that an invited account can join a fresh Roblox app session and that an uninvited account is denied. Check that the lobby opens and a round starts with a second eligible player.
@@ -138,12 +152,12 @@ Walk up to a launcher and press **E**. The Ground input controller sends a reque
 
 ### Code organization
 
-Rojo maps Git paths to named containers called **services** in Studio’s Explorer. Open the game mapping to see what each service receives. [Game mapping](default.project.json) · [Test mapping](test.project.json)
+Rojo maps the [source packages](src/README.md) to named containers called **services** in Studio’s Explorer. Open the game mapping to see what each service receives. [Game mapping](default.project.json) · [Test mapping](test.project.json)
 
-- **`src/server/` → `ServerScriptService.Server`** runs the round, weapons, equipment, damage and map reset on the server. [Server contracts](src/server/README.md)
-- **`src/client/` → `StarterPlayer.StarterPlayerScripts.Client`** starts a script on each player’s client for controls, the HUD and role-specific cameras and effects. [Client contracts](src/client/README.md)
-- **`src/shared/` → `ReplicatedStorage.Shared`** contains definitions and rules both sides can read, including map settings and the balance schema. [Shared contracts](src/shared/README.md)
-- **`assets/world/`, `assets/imports/` and `assets/models/`** supply world definitions and art. Rojo places the battlefield under **Workspace.World** and model templates under **ServerStorage.Assets**. The runtime uses those templates to assemble and reset the battlefield. [World data](assets/world/README.md) · [Asset contracts](assets/README.md)
+- **`src/server/` → `ServerScriptService.Server`** runs the round, weapons, equipment, damage and map reset on the server. [Server package tour](src/server/README.md)
+- **`src/client/` → `StarterPlayer.StarterPlayerScripts.Client`** starts a script on each player’s client for controls, the HUD and role-specific cameras and effects. [Client package tour](src/client/README.md)
+- **`src/shared/` → `ReplicatedStorage.Shared`** contains definitions and rules both sides can read, including map settings and the balance schema. [Shared package tour](src/shared/README.md)
+- **`assets/world/`, `assets/imports/` and `assets/models/`** supply world definitions and art. Rojo places the battlefield under **Workspace.World** and model templates under **ServerStorage.Assets**. The runtime uses those templates to assemble and reset the battlefield. [World data](assets/world/README.md) · [Asset guide](assets/README.md)
 - **`tests/`** contains host rule and service tests and native Studio suites. The test mapping adds test runners, fixtures and the in-game test panel to the local place. [Test organization](tests/README.md)
 
 ### Key scripts
@@ -155,7 +169,25 @@ Rojo maps Git paths to named containers called **services** in Studio’s Explor
 
 ### Blender models
 
-Blender is where artists edit meshes, materials and assemblies. Open the `.blend` masters below with Blender 5.3.0. Export the game-ready geometry, import it into Studio or generate a native Roblox model using the asset’s documented path, and verify scale, pivots and collision in Play. Save the managed model and its source information in Git. Rojo places the model in the build, where the server can clone it or swap damaged pieces. For a walkable building, check stair clearance and camera room, then check cover and openings from both roles. [Asset pipeline and provenance](assets/README.md)
+In Blender, a mesh gives an object its shape and a material gives it its finish. Open the editable `.blend` scenes below in Blender 5.3.0. To bring a scene into the game, the artist exports the pieces the player will see. The import step sets the size, the point the model is placed around (its pivot) and the surfaces that stop an avatar or a shot. The team saves the game-ready model in Git so Rojo can include it the next time someone builds the place. [Asset pipeline and provenance](assets/README.md)
+
+The following renders are examples from three of the battlefield’s editable scenes. The other landmarks and equipment have models too, including the [Sandbreak spawn bunker](assets/blender/spawn-bunker/README.md), [furnished waiting lobby](assets/blender/lobby-interior/README.md), [flying C-130](assets/blender/c130/README.md), [launcher](assets/blender/rocket-launcher/README.md) and [field medkit](assets/blender/medkit/README.md). For stock scenery and objects made directly from Roblox shapes, the [asset guide](assets/README.md) identifies their sources.
+
+![Preserved alien on an examination slab beside a medical scanner and a green diagnostic monitor](docs/images/alien-spaceship/recovery-bay.jpg)
+
+*Prism Seedship, Blender render. The scanner, specimen and diagnostic portrait turn one corner of the ship into a recovery lab.* [Editable scene](assets/blender/alien-spaceship/prism-seedship.blend) · [Tour both decks](assets/blender/alien-spaceship/README.md)
+
+![Fighter with its canopy raised beside a spare turbine on a wheeled cradle, with maintenance galleries behind it](docs/images/plane-hangar/service-bays.jpg)
+
+*Salt Flats Hangar, Blender render. The fighter and spare engine give the service floor its scale. The stairs at the back connect the four gallery levels players can explore.* [Editable scene](assets/blender/plane-hangar/salt-flats-hangar.blend) · [Tour the hangar](assets/blender/plane-hangar/README.md)
+
+![Three-quarter view of a radar dish rising through an open roof above a two-story station and its wraparound gallery](docs/images/radar-outpost/exterior.jpg)
+
+*Vesper Array, Blender render. The copper truss on the back of the dish is visible above the roof. The openings below it lead onto the observation gallery.* [Editable scene](assets/blender/radar-outpost/vesper-array.blend) · [Tour the radar outpost](assets/blender/radar-outpost/README.md)
+
+#### The military Outpost from Blender to Roblox
+
+Compare the balcony opening and exterior stairs in the two views. A Ground player can use both in the imported depot.
 
 ![Blender viewport showing the two-story outpost with teal walls, rooftop equipment, balcony and external stairs](blender_outpost.png)
 
@@ -164,9 +196,3 @@ Blender is where artists edit meshes, materials and assemblies. Open the `.blend
 ![The same two-story Outpost in Roblox, with the teal walls, orange stripe, exterior stairs and walkable balcony](docs/evidence/p17/p17-ee19-render-south-exterior-unobscured.jpg)
 
 *The Outpost in Roblox Studio Play at `ee19deb`. The stairs, balcony and teal wall panels match the Blender viewport above.* [Studio capture record](docs/evidence/p17/native-render-review-ee19deb.md)
-
-![Blender render of the painted C-130 with shark teeth across its nose and four translucent propeller sweeps](assets/exports/c130/c130-painted-preview.png)
-
-*Blender render from the painted C-130 scene. Compare its shark nose and four engines with the Ground arrival shot in Game.* [Editable C-130 scene](assets/blender/c130/c130-painted.blend) · [Aircraft source and export](assets/blender/c130/README.md)
-
-The [furnished lobby](assets/blender/lobby-interior/waiting-lobby.blend), [rocket launcher](assets/blender/rocket-launcher/rocket-launcher.blend) and [field medkit](assets/blender/medkit/medkit.blend) also have editable scenes. See the [game design](game-design.md), [contributor guide](docs/development.md) and [roadmap](roadmap.md) for deeper project context.

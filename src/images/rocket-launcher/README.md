@@ -1,6 +1,6 @@
 # Rocket launcher inspiration
 
-The approved depot design for [P29](../../../plans/29-rocket-launcher-model.md) has a compact sand-and-graphite body, muted teal panels, a raised handle and a padded rear.
+These drawings show the same handheld launcher from three angles. Use the avatar view to judge its size and the side profile to locate the grip and padded rear. The [editable launcher](../../../assets/blender/rocket-launcher/README.md) translates those proportions into the model that players carry.
 
 - [Front three-quarter](front-three-quarter.png) shows the shell, teal nose stripe and the carry handle.
 - [Side profile](side-profile.png) shows the side details, grip and rear pad.

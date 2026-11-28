@@ -1,5 +1,7 @@
 # Depot launcher exports
 
+Use this folder to check the handoff between the artist and the game. The render shows what the launcher should look like. The portable model lets you inspect it from any angle, and the native template supplies the version players actually pick up.
+
 Generate the portable and native models from the same saved [Blender master](../../blender/rocket-launcher/README.md). The geometry uses project-authored shapes and materials. Rojo builds the native template without a cloud mesh asset or texture.
 
 | File | Use |

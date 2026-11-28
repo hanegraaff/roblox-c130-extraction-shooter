@@ -1,5 +1,7 @@
 # Field medkit exports
 
+The export creates two versions of the same health case. Open the GLB in a 3D viewer to inspect the artwork, or open the Roblox place to see the copy Rojo builds from the .rbxmx file. Both rest on the same point on the floor. [Edit the Blender source](../../blender/medkit/README.md)
+
 | File | Purpose |
 | --- | --- |
 | [field-medkit.rbxmx](field-medkit.rbxmx) | Rojo's `FieldMedkit` template. Its visual parts are anchored, noncolliding, nonqueryable and nontouchable. The model has an explicit floor-center pivot. |

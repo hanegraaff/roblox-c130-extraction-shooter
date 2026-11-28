@@ -1,6 +1,6 @@
 # Client engine specs
 
-The test mapping places these specs in `ReplicatedStorage.ClientSpecs` for discovery by the local TestEZ runner. The specs use actual client-side Roblox objects and their production controllers. Use the [Studio smoke procedure](../../../docs/testing.md#run-the-studio-smoke-suites) to collect reports.
+These are the individual checks a simulated player runs in Studio. A spec is a file containing related test cases. For example, the aim tests ask whether tapping where the crosshair appears really produces a ray in the same direction on a phone. The [client runner](../client/README.md) discovers these files and collects the results.
 
 ## Startup and cleanup
 

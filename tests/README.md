@@ -1,6 +1,6 @@
 # Test suites
 
-Use the [root walkthrough](../README.md#run-local-automated-tests) for the host and Studio smoke commands. The [testing guide](../docs/testing.md) documents the individual engine scenarios, their selectors and how to read their reports.
+Choose a test by what you need to learn. For a calculation such as when a wall breaks, run a unit test on your computer. For two rules that interact, such as damage and the round deadline, run an integration test. For a question about a real doorway, camera or what two players see, open the local Studio test place. [Build the two places and run the tests](../README.md#run-local-automated-tests)
 
 | Package | Runtime and responsibility |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Server engine specs
 
-The test mapping places these specs in `ServerStorage.Tests.Studio` for automatic TestEZ discovery. Each suite exercises production modules against Roblox Instances. Use the [Studio smoke procedure](../../../docs/testing.md#run-the-studio-smoke-suites) for current reports.
+Use these cases for questions that depend on Roblox itself. For example, can a shot pass through the opening in a damaged wall, and does the intact wall return on reset? The [server runner](../server/README.md) loads these specs in the local test place. The links below take you from the behavior to the file that checks it.
 
 ## Startup and world
 

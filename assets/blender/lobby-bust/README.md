@@ -1,5 +1,7 @@
 # Waiting-lobby bust
 
+This folder holds the sculpture itself. The [lobby scene](../lobby-interior/README.md) places that sculpture on the dais, so start here to change the face or finish and there to change where newcomers see it.
+
 Open the Blender 5.3.0 sculpture master to inspect the limestone bust in the waiting lobby. It includes the head, cropped shirt and round foot. The wider platform, lighting and height gauges belong to the review scene. The supplied portrait guides the furrowed brow and swept-back hair. The eyes look down toward players on the lobby floor. The bust photograph guides the carved finish, shirt, shoulder crop and small round foot. [Sculpture master](lobby-bust.blend) · [Portrait 1](../../../src/images/redesigned-lobby/portrait-1.jpeg) · [Bust photograph](../../../src/images/redesigned-lobby/main-lobby-bust.jpeg)
 
 ## Inspect the sculpture
@@ -29,7 +31,7 @@ The GLB contains 34 meshes with 78,524 triangles in total. The largest mesh has 
 
 ## Verify or rebuild
 
-Run these commands from the repository root. The verifier reopens the committed scene in a background Blender process, imports the GLB into an empty scene and checks mesh bounds, pivot, materials, packed maps, the facing of the collar and ears, pupil direction, hair sweep and review cameras. A successful run prints `P20_REOPEN_AND_REIMPORT_PASS` with the measured dimensions and both SHA-256 digests. The plan records the exact revision presented for visual approval. [P20 review record](../../../plans/20-lobby-bust.md#completion-record)
+Run these commands from the repository root. The verifier reopens the committed scene in a background Blender process, imports the GLB into an empty scene and checks mesh bounds, pivot, materials, packed maps, the facing of the collar and ears, pupil direction, hair sweep and review cameras. A successful run prints `P20_REOPEN_AND_REIMPORT_PASS` with the measured dimensions and both SHA-256 digests. The plan records the exact revision presented for visual approval. [Sculpture review record](../../../plans/20-lobby-bust.md#completion-record)
 
 ```sh
 blender_bin=/Applications/Blender.app/Contents/MacOS/Blender

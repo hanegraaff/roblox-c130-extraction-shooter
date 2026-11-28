@@ -1,5 +1,7 @@
 # Sandbreak bunker
 
+Sandbreak is where the Ground team deploys. Its source scene brings the playable shelter and the surrounding wrecks together. Use the interior and roof views to see which surfaces protect the spawn and which opening leads back into the battlefield.
+
 The [editable Blender source](sandbreak-bunker.blend) contains the 62.5 × 50-stud bunker, three vehicle wrecks, the relay tower and hut, and the sand banks. Frame 1 shows the site. Frames 21 and 41 show the interior and roof breach. Frames 121, 141, 161 and 181 show the exterior props. The visual references are in [src/images/spawn-building](../../../src/images/spawn-building/).
 
 ## Stage an import
@@ -35,6 +37,9 @@ Sandbreak uses a 0.60 multiplier on the standard 0.45 world tint for a combined 
 
 The reference scene uses the local Studio Operator preview with the camera at `(315, 140, 174)` looking at `(0, 8, 173)` in world studs. Use the same pose and lighting at the 30° chain-gun and 40° howitzer zooms. Compare Sandbreak's wall and roof with Prism Seedship at both zooms. The exposed and doorway targets should appear white, and the target behind the intact wall should remain hidden. Follow the two-client procedure for damage stages and reset. [30° comparison](../../../docs/evidence/p31/thermal-30.jpg) · [40° comparison](../../../docs/evidence/p31/thermal-40.jpg) · [Capture settings and measurements](../../../docs/evidence/p31/rendered-comparison.json) · [P31 Studio procedure](../../../docs/testing.md#verify-sandbreak-thermal-contrast)
 
+<details>
+<summary>Results of the first Studio import checks</summary>
+
 ## Pilot evidence
 
 The material-split derivative preserves the staged geometry and baked color bytes across 33 GLBs and 3,010 named mesh uses, including the five material pieces in the pilot. The Studio Edit inspector in `scripts/sandbreak/inspect_native_pilot.luau` matches those pieces by their import names and records loaded geometry and material channels.
@@ -44,3 +49,5 @@ In the local `tests.rbxlx` Edit document, Studio loaded all nine existing deploy
 Roblox approved the two-panel pilot as model `136622354216675`. Studio loaded version `63520603501315` in the private import place. All five mesh pieces and three unique baked color maps loaded successfully. The two asymmetric panel positions confirmed a 180-degree correction around Roblox +Y and one unit per stud. This pilot uses TextureID for the baked maps. The isolated Edit preview displayed the wall stripe and roof breach edge after anchoring and applying the correction. [Pilot receipt](../../../docs/evidence/sandbreak-pilot.json)
 
 A follow-up ray sweep of the temporary query shapes found 26–30% of the wall silhouette open at 0–75° from horizontal. The roof opened 41–50% at 0–75° from vertical. The native tests used those source shapes in isolation. [Assembled bunker verification](IMPORT.md#studio-verification)
+
+</details>

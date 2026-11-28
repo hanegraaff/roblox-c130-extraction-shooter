@@ -1,8 +1,10 @@
 # Editable C-130
 
+Two Blender files work together here. The base aircraft defines the shape and flight markers. The painted scene supplies the camouflage and shark mouth a Ground player sees overhead. Choose the scene based on which of those you want to change.
+
 Open `c130-painted.blend` in Blender 5.3.0 to inspect the game livery from below the starboard nose. The packed UV atlas carries the olive-and-gray camouflage, panel wear, stencil markings and brushed red shark mouth. Thinner cambered wing sections refine the flight silhouette. The four translucent propeller sweeps show motion in the still render. [Reference views](../../../src/images/c130/README.md) · [Painted Ground-angle render](../../exports/c130/c130-painted-preview.png)
 
-`c130.blend` supplies the original P28 native shape template and flight markers. To regenerate the coating, open that base master and run the following command. This writes a painted Blender master, embedded-texture GLB, atlas, review render and a list of the source pieces replaced by the three skin meshes.
+`c130.blend` supplies the native shape template and flight markers. To regenerate the coating, open that base master and run the following command. This writes a painted Blender master, embedded-texture GLB, atlas, review render and a list of the source pieces replaced by the three skin meshes.
 
 ```sh
 blender -b assets/blender/c130/c130.blend --python-exit-code 1 -P scripts/c130/paint_livery.py -- build/c130-livery-upload

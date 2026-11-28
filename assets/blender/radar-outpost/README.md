@@ -1,6 +1,6 @@
 # Vesper Array · Radar Outpost 07
 
-Open [vesper-array.blend](vesper-array.blend) in Blender 5.3.0. The proposed Warehouse replacement has four ground-level portals, two open stairs, a continuous observation gallery and a tilted 25.7-stud reflector above the courtyard. A yellow sweep circle marks the dish drive on the floor. The warm lights under the gallery mark the sheltered perimeter.
+Open [vesper-array.blend](vesper-array.blend) in Blender 5.3.0. This is the editable source for the radar station on the battlefield. Follow the ground-level walkway around the dish, then climb to the observation gallery to see how much of the courtyard is open to the sky. The building has four ground-level portals, two open stairs, a continuous observation gallery and a tilted 25.7-stud reflector above the courtyard. A yellow sweep circle marks the dish drive on the floor. The warm lights under the gallery mark the sheltered perimeter.
 
 ![Three-quarter Blender view of the radar station, its open gallery and the reflector’s copper back truss](../../../docs/images/radar-outpost/exterior.jpg)
 

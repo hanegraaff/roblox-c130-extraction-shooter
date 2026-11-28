@@ -1,9 +1,9 @@
-# Military-outpost reference images
+# Military depot reference images
 
-These three user-supplied images are visual inputs for [P16 Blender authoring](../../../plans/16-blender-military-outpost-assets.md) and [P17 smaller-Outpost replacement](../../../plans/17-integrate-military-outpost.md):
+These three illustrations supplied by the owner guided the [two-story Blender Outpost](../../../assets/blender/military-outpost/README.md). Start outside to recognize the stairs and balcony, then compare the two rooms to see how the building changes from a workshop to a command post.
 
-- [Exterior](outpust-exterior.png), retaining its supplied filename.
-- [Ground-floor storage/workshop](outpost-interior-floor-1.png).
-- [Upper-floor command room](outpost-interior-floor-2.png).
+- [Exterior](outpust-exterior.png) shows the overall building and its approach.
+- [Ground floor](outpost-interior-floor-1.png) shows the storage racks and workshop.
+- [Upper floor](outpost-interior-floor-2.png) shows the command room.
 
-On 2026-11-13 the user requested a close match to all three and selected the smaller Outpost for replacement. These are reference illustrations, not current gameplay captures, Blender renders or delivered 3D assets. They are outside the Rojo mappings and are not runtime textures. Original creator/license details were not supplied; record actual provenance for derived/authored assets during P16 without guessing authorship or a license.
+These are visual references for original model geometry. They stay outside the Rojo game mapping. Their original creator and license were not supplied. The [art approval record](../../../docs/evidence/p16/human-approval.json) identifies the reviewed Blender source.
