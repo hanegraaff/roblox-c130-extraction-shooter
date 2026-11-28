@@ -40,3 +40,5 @@ The signed-in Creator Dashboard showed the start place’s shared name and descr
 `build/listing-venv/bin/python docs/listing/source/export.py --check` with Pillow 11.3.0 reproduced nine files byte for byte, including all six media exports. A disposable changed export failed the check. The technical writer verified the file-to-slot guide and rebuild instructions, linked the package from the root guide and release runbook, and checked the relative links.
 
 `python3 scripts/verify.py` passed on package commit `12a9427d96d2666d7298b6391909eabd8f85f08e`, with 101 unit, 103 integration, 27 tooling and 81 asset tests. Both generated place hashes matched the P29 Studio candidate. This package changes listing media and documentation. The six-case, three-client P29 acceptance supplies the integrated runtime evidence. [P29 final verification](29-rocket-launcher-model.md#completion-record)
+
+The package is available for review in [PR #96](https://github.com/hanegraaff/roblox-c130-extraction-shooter/pull/96), based on the accepted launcher candidate in PR #95. [Open the local preview](../docs/listing/index.html)
