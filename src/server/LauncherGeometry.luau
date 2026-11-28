@@ -8,6 +8,9 @@
 local ServerStorage = game:GetService("ServerStorage")
 local MapRules = require(game:GetService("ReplicatedStorage").Shared.MapRules)
 local LauncherGeometry = {}
+-- The equipped R15 pose can put the authored muzzle about 4.9 studs from the
+-- head. Allow normal pose variation while bounding the cosmetic displacement.
+local MAX_MUZZLE_OFFSET_STUDS = 6
 local function finite(vector: Vector3): boolean
     return vector.Magnitude == vector.Magnitude and vector.Magnitude < math.huge
 end
@@ -133,7 +136,7 @@ function LauncherGeometry.visualOrigin(
     end
     local muzzle = attachment(handle, "Muzzle").WorldPosition
     local offset = muzzle - head
-    if not finite(offset) or offset.Magnitude > 4 or offset.Magnitude < 0.01 then
+    if not finite(offset) or offset.Magnitude > MAX_MUZZLE_OFFSET_STUDS or offset.Magnitude < 0.01 then
         return head
     end
     local params = LauncherGeometry.parameters(battlefield)

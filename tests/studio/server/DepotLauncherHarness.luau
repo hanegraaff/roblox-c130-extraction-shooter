@@ -324,13 +324,21 @@ function Harness.run(automated: boolean, reviewSeconds: number)
             )
             local head = avatar:FindFirstChild("Head")
             assert(head and head:IsA("BasePart"), "carrier Head missing")
-            local firedPart: Part? = nil
-            local launch: CFrame? = nil
-            flightListener = effects.ChildAdded:Connect(function(item: Instance)
+            local muzzle = marker(tool, "Muzzle")
+            local launch: { part: Part, frame: CFrame, muzzle: Vector3, head: Vector3 }? = nil
+            local launchListener = effects.ChildAdded:Connect(function(item: Instance)
                 if item:IsA("Part") and item.Name == "Rocket" then
-                    firedPart, launch = item, item.CFrame
+                    -- Sample both poses together because the equipped avatar
+                    -- can animate while the server waits for the intent acknowledgement.
+                    launch = {
+                        part = item,
+                        frame = item.CFrame,
+                        muzzle = muzzle.WorldPosition,
+                        head = head.Position,
+                    }
                 end
             end)
+            flightListener = launchListener
             local epoch = ReplicatedStorage.AircraftState:GetAttribute("EpochSeconds")
             assert(type(epoch) == "number", "aircraft epoch missing")
             local sentAt = workspace:GetServerTimeNow()
@@ -344,16 +352,26 @@ function Harness.run(automated: boolean, reviewSeconds: number)
             waitFor(function()
                 return launch ~= nil and owned.launcher.snapshot("Radar").ammo == 0
             end, "real rocket accepted")
-            local start = assert(launch, "rocket launch appeared without a pose")
-            local muzzle = marker(tool, "Muzzle").WorldPosition
-            local originError = (start.Position - muzzle).Magnitude
-            assert(originError < 0.3, "rocket visual did not start on the authored muzzle")
-            assert((start.Position - head.Position).Magnitude > 0.2, "rocket effect started at the head")
+            local observed = assert(launch, "rocket launch appeared without a pose")
+            launchListener:Disconnect()
+            flightListener = nil
+            local start = observed.frame
+            local originError = (start.Position - observed.muzzle).Magnitude
+            local muzzleOffset = (observed.muzzle - observed.head).Magnitude
             assert(
-                start.LookVector:Dot((target - head.Position).Unit) >= 0.9999,
+                originError < 0.3,
+                string.format(
+                    "rocket visual missed the authored muzzle by %.3f studs (head offset %.3f)",
+                    originError,
+                    muzzleOffset
+                )
+            )
+            assert((start.Position - observed.head).Magnitude > 0.2, "rocket effect started at the head")
+            assert(
+                start.LookVector:Dot((target - observed.head).Unit) >= 0.9999,
                 "rocket visual deviated from the validated target path"
             )
-            local projectile = assert(firedPart, "rocket projectile missing")
+            local projectile = observed.part
             assert(
                 projectile:FindFirstChild("Exhaust") and not projectile.CanQuery and not projectile.CanCollide,
                 "rocket presentation gained gameplay collision or lost its trail"
@@ -374,7 +392,12 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                 local other = owned.launcher.snapshot(site)
                 assert(other.ammo == 1 and other.readyAt == 0, site .. " shared Radar readiness")
             end
-            table.insert(observations, { muzzleErrorStuds = originError, impact = impact, readyAt = readyAt })
+            table.insert(observations, {
+                muzzleErrorStuds = originError,
+                muzzleOffsetStuds = muzzleOffset,
+                impact = impact,
+                readyAt = readyAt,
+            })
             CombatFixture.pose(owned, first, radar + Vector3.xAxis * 1.6)
         end)
         check("A2 drop and teammate handoff retain one cooled launcher", function()
