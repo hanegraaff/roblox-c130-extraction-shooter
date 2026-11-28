@@ -1,0 +1,26 @@
+[
+  {
+    "file": "matchup",
+    "refs": [
+      "docs/evidence/c130-livery/flight-port.jpg",
+      "docs/evidence/p33/ground.jpg"
+    ],
+    "prompt": "Make an original 16:9 widescreen arcade game key-art illustration for the Roblox game C-130 Assault. Reference 1 is the in-game aircraft design: dark olive four-engine high-wing propeller C-130, distinctive red and bone shark mouth. Reference 2 shows the game battlefield: sunny desert industrial airfield, Sandbreak angled grey bunker with rust-red stripe and teal accents, a thin radar tower and blue sky. Ignore reference UI and player clothing. Compose a clear face-off: a big readable banking shark-mouth aircraft in the upper right half and two stylized blocky game avatars in the lower center-left, one gripping a compact muted sand and teal launcher while the other takes cover at the bunker doorway. Show all four propeller engines correctly on the single high wing. Keep critical subjects within the middle 80% with space around them and leave the top-left quadrant mostly open deep indigo sky for separate title typesetting. Make an energetic enamel-painted arcade poster: clean sharp angular silhouettes, chunky appealing toy-like game proportions, detailed metal paint, dramatic perspective, cyan/teal sky edge, matte graphite, dusty sand and restrained ember-red accents. Warm dry dust, cool shadows. Readable in a tiny mobile thumbnail, with a single coherent scene. Render no text, HUD, watermark, insignia, gory detail, or realistic people."
+  },
+  {
+    "file": "thermal",
+    "refs": [
+      "docs/evidence/p33/thermal.jpg",
+      "docs/evidence/p33/ground.jpg"
+    ],
+    "prompt": "Create original 16:9 wide secondary promotional banner art for C-130 Assault, a blocky Roblox-style asymmetric arcade game. Use the first reference for the true operator viewpoint and white-hot presentation and second for the desert bunker shape. Illustrated cinematic oblique overhead view of the compact low angular Sandbreak bunker and hangar at the desert airfield. Pure near-black, charcoal and cool silver monochrome world with one unmistakable bright white blocky avatar in the open beside the bunker and a visible blasted wall opening with a few scattering angular fragments. Solid roofs occlude all occupants. Keep the highlighted avatar and open panel large enough for mobile thumbnail recognition and within the central 70% of the composition. Add restrained grain and charcoal shading for a crisp illustrated arcade look with black negative space in the upper left for title typesetting. Render no letters, logos, mock HUD, reticle, second aircraft, aircraft interior, gore or watermarks."
+  },
+  {
+    "file": "icon",
+    "refs": [
+      "docs/evidence/c130-livery/flight-port.jpg",
+      "docs/evidence/p33/ground.jpg"
+    ],
+    "prompt": "Generate an original square 1:1 arcade app icon illustration, using reference 1 only for the dark olive C-130 aircraft silhouette and distinctive red-and-ivory shark mouth, reference 2 only for the desert setting palette. Large dramatic front three-quarter silhouette of a high-wing C-130 with four clearly positioned propeller engines, chunky arcade illustration with strong edges, shark mouth at center and striking cyan rim light from the sky. Behind it a simple cut-paper silhouette of the low angular desert bunker and a thin sliver of rust orange dust. Deep navy/graphite perimeter; high contrast teal, sand and ember palette. One bold subject, no border, no text, no HUD, no lettering, no insignia, no watermarks. Center all essential visual features away from edges. It must still read at 150 pixels square."
+  }
+]

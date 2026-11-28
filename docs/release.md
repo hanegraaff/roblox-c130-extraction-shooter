@@ -104,6 +104,10 @@ older build. [Running place version](https://create.roblox.com/docs/reference/en
   restored version, resulting published version and follow-up smoke.
   [Restore a prior version](https://create.roblox.com/docs/projects/version-history#restore-to-a-previous-version)
 
+## Verify the public listing
+
+For a public launch, record the current title, description, icon and thumbnail ordering for rollback. Apply the owner-approved copy and media to the authorized start place in Creator Dashboard. After moderation, open the live experience detail page on desktop and phone and confirm the title, lead image, carousel order and framing. Save the observed result with the release evidence. [Listing package and slot guide](listing/README.md) · [Public release plan](../plans/35-public-launch.md)
+
 ## Run the 6- and 10-player acceptance sessions
 
 Run with six and with ten connected Roblox player clients in the same server

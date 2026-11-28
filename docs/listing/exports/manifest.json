@@ -1,0 +1,83 @@
+[
+  {
+    "export": "exports/icon.png",
+    "size": [
+      512,
+      512
+    ],
+    "bytes": 312450,
+    "sha256": "007f9258a69cacce48e39608128deeb8451fdd0cb9ee3d8bc3c0aed1919b71c0",
+    "type": "AI promotional art",
+    "alt": "Shark-mouth C-130 banking over Sandbreak bunker",
+    "source": "docs/listing/source/icon.png",
+    "source_sha256": "d1398bdcd92b477d390b503febcc864f8c6d6ac66aab27e0e6e6c94fe51f5ad6"
+  },
+  {
+    "export": "exports/01-matchup.jpg",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 714633,
+    "sha256": "a3f746badebb7e13579178afa3e6d9052b9ac753b6ea3bc2f450ec07a25441f8",
+    "type": "AI promotional art",
+    "alt": "Two Ground players emerge from a desert bunker beneath a banking shark-mouth C-130",
+    "source": "docs/listing/source/matchup.png",
+    "source_sha256": "0e2e6214affc9e64b65ec9e40ccbe3b116bbb24e427ecb544c678bb0ffa0a359"
+  },
+  {
+    "export": "exports/02-ground.jpg",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 431843,
+    "sha256": "7c21e14c9ca3fc648a4b66ec67a5229331d33dd24938094566b7b2519486504c",
+    "type": "Studio gameplay",
+    "alt": "A Ground player looks up at the C-130 outside Sandbreak bunker",
+    "source": "docs/evidence/p33/ground.jpg",
+    "source_sha256": "b8f6e05a0b5d44c14708854db26e404c0b4c0d45f0d9336200ec51d3192e7c45",
+    "revision": "fc8febb13d25189d21d9c28a42f9f4525af5990d"
+  },
+  {
+    "export": "exports/03-thermal.jpg",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 221896,
+    "sha256": "18a3a5001f7b6265ff969b58eb147533d9d520b08e3f182da2f28916ea085c32",
+    "type": "Studio gameplay",
+    "alt": "A white Ground player silhouette stands beside dark, destructible Sandbreak cover in the 30mm sight",
+    "source": "docs/evidence/p33/thermal.jpg",
+    "source_sha256": "d7725b7a5d952b7e03ae4c5c424f9ab3755b0abdae7c148c25e29b90811026d4",
+    "revision": "fc8febb13d25189d21d9c28a42f9f4525af5990d"
+  },
+  {
+    "export": "exports/04-launcher.jpg",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 473322,
+    "sha256": "78dc39c52e2d3bf970d28c6645a3ac277e1dc65f7fe3e3a946b72bc9813777ee",
+    "type": "Studio gameplay",
+    "alt": "A Ground player carries the sand-and-teal rocket launcher outside Vesper Radar with touch controls and a ready rocket",
+    "source": "docs/evidence/p29/equipped-radar-phone.jpg",
+    "source_sha256": "fa8b56402f7d1fc160612b595a885d0d90dd2ac6e49b39da57461198c0ee02d6",
+    "revision": "14e0056f0c01ed8a087e68e870c132e511c98e77"
+  },
+  {
+    "export": "exports/05-gunship.jpg",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 436956,
+    "sha256": "651a95422c60c116ac3dc54d4207c665138b7cb9124b7d95ed0e27d009d2114b",
+    "type": "AI promotional art",
+    "alt": "A white silhouette runs beside an opening in a bunker wall in a monochrome view from above",
+    "source": "docs/listing/source/thermal.png",
+    "source_sha256": "dfb6eac833c930087cba3122b058825707e2ed82e045ed786cac66cb4149c634"
+  }
+]
