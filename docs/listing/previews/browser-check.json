@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-28",
+  "environment": "Chrome 158.0.8127.89, macOS 27.2.1 arm64",
+  "method": "Headless Chrome DevTools emulation of local index.html, followed by visual inspection of the preview and contact sheet",
+  "manifestSha256": "ae94da6af955e4f6dfe324078f218d1c787870095773a0cffda7e0fddfa7d9c9",
+  "title": "C-130 Assault",
+  "iconPixels": [
+    512,
+    512
+  ],
+  "wideMediaPixels": [
+    1920,
+    1080
+  ],
+  "largestExportBytes": 714633,
+  "views": [
+    {
+      "name": "desktop",
+      "viewportCssPixels": [
+        1280,
+        900
+      ],
+      "documentWidthCssPixels": 1280,
+      "imageElementsDecoded": 7,
+      "selectionCasesPassed": 5,
+      "shortestThumbnailControlCssPixels": 114.58,
+      "localFontLoaded": true,
+      "checkedSelectionFields": [
+        "displayed image",
+        "alt text",
+        "source label",
+        "download link",
+        "one pressed control"
+      ]
+    },
+    {
+      "name": "phone",
+      "viewportCssPixels": [
+        390,
+        844
+      ],
+      "documentWidthCssPixels": 390,
+      "imageElementsDecoded": 7,
+      "selectionCasesPassed": 5,
+      "shortestThumbnailControlCssPixels": 60.11,
+      "localFontLoaded": true,
+      "checkedSelectionFields": [
+        "displayed image",
+        "alt text",
+        "source label",
+        "download link",
+        "one pressed control"
+      ]
+    },
+    {
+      "name": "small-phone",
+      "viewportCssPixels": [
+        320,
+        720
+      ],
+      "documentWidthCssPixels": 320,
+      "imageElementsDecoded": 7,
+      "selectionCasesPassed": 5,
+      "shortestThumbnailControlCssPixels": 52.8,
+      "localFontLoaded": true,
+      "checkedSelectionFields": [
+        "displayed image",
+        "alt text",
+        "source label",
+        "download link",
+        "one pressed control"
+      ]
+    }
+  ],
+  "contactSheetPixels": {
+    "square": [
+      150,
+      150
+    ],
+    "detailCard": [
+      224,
+      126
+    ],
+    "wideBanner": [
+      320,
+      180
+    ]
+  },
+  "scope": "Local listing and crop review. Creator Dashboard media upload and live page verification belong to P35."
+}

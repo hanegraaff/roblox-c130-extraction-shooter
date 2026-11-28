@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$hook">
+  <title>$title · Listing preview</title>
+  <link rel="icon" href="exports/$icon">
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <img class="icon" src="exports/$icon" width="88" height="88" alt="$icon_alt">
+      <div>
+        <p class="eyebrow">Roblox listing preview</p>
+        <h1>$title</h1>
+        <p class="hook">$hook</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="gallery" aria-label="Listing image gallery">
+        <figure id="featured">
+          <img class="stage" id="featured-image" src="exports/$lead" width="1920" height="1080" alt="$lead_alt">
+          <figcaption>
+            <div class="selection" aria-live="polite" aria-atomic="true">
+              <span id="featured-type" class="media-type">$lead_type</span>
+              <span id="featured-title" class="media-title">$lead_title</span>
+            </div>
+            <a id="media-export" href="exports/$lead" download>Download image <span aria-hidden="true">↓</span></a>
+          </figcaption>
+        </figure>
+
+        <div class="filmstrip" aria-label="Choose an image">
+          $thumbnails
+        </div>
+      </section>
+
+      <section class="brief" aria-labelledby="brief-title">
+        <h2 id="brief-title">Two ways to win</h2>
+        <div class="role ground">
+          <h3>Ground team</h3>
+          <p>$ground</p>
+        </div>
+        <div class="role gunship">
+          <h3>C-130 operator</h3>
+          <p>$operator</p>
+        </div>
+        <p class="controls">$controls</p>
+      </section>
+    </div>
+
+    <footer class="deliverables">
+      <p>Creator files</p>
+      <a href="listing-copy.txt" download>Listing copy <span aria-hidden="true">↓</span></a>
+      <a href="exports/$icon" download>Square icon <span aria-hidden="true">↓</span></a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "title": "C-130 Assault",
+  "hook": "One gunship. One ground crew. Bring the plane down before it finds you.",
+  "ground": "Race for cover, grab a launcher and bring down the circling C-130. Keep your M-7 ready and look for medkits when you take a hit.",
+  "operator": "Scan the battlefield through thermal sights, then break open cover with the 30mm chain gun or 105mm howitzer. Eliminate the Ground team or run out the clock.",
+  "controls": "2–10 players. Use mouse and keyboard on desktop or touch controls on mobile.",
+  "icon": {
+    "source": "docs/listing/source/icon.png",
+    "export": "icon.png",
+    "alt": "Shark-mouth C-130 banking over Sandbreak bunker"
+  },
+  "media": [
+    {
+      "title": "The matchup",
+      "label": "Matchup",
+      "type": "AI promotional art",
+      "source": "docs/listing/source/matchup.png",
+      "export": "01-matchup.jpg",
+      "alt": "Two Ground players emerge from a desert bunker beneath a banking shark-mouth C-130",
+      "color": "#FFBF66"
+    },
+    {
+      "title": "Under the flight path",
+      "label": "Ground",
+      "type": "Studio gameplay",
+      "source": "docs/evidence/p33/ground.jpg",
+      "export": "02-ground.jpg",
+      "alt": "A Ground player looks up at the C-130 outside Sandbreak bunker",
+      "revision": "fc8febb13d25189d21d9c28a42f9f4525af5990d"
+    },
+    {
+      "title": "Through the thermal sight",
+      "label": "Thermal",
+      "type": "Studio gameplay",
+      "source": "docs/evidence/p33/thermal.jpg",
+      "export": "03-thermal.jpg",
+      "alt": "A white Ground player silhouette stands beside dark, destructible Sandbreak cover in the 30mm sight",
+      "revision": "fc8febb13d25189d21d9c28a42f9f4525af5990d"
+    },
+    {
+      "title": "Launcher ready at Vesper Radar",
+      "label": "Launcher",
+      "type": "Studio gameplay",
+      "source": "docs/evidence/p29/equipped-radar-phone.jpg",
+      "export": "04-launcher.jpg",
+      "alt": "A Ground player carries the sand-and-teal rocket launcher outside Vesper Radar with touch controls and a ready rocket",
+      "revision": "14e0056f0c01ed8a087e68e870c132e511c98e77"
+    },
+    {
+      "title": "Cover breaks",
+      "label": "Gunship art",
+      "type": "AI promotional art",
+      "source": "docs/listing/source/thermal.png",
+      "export": "05-gunship.jpg",
+      "alt": "A white silhouette runs beside an opening in a bunker wall in a monochrome view from above",
+      "color": "#9BE8DF"
+    }
+  ]
+}

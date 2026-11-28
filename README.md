@@ -130,6 +130,8 @@ For a new experience, finishing the initial save keeps access with you, permitte
 
 #### Publish for public play
 
+Review the local listing preview and use the file-to-slot guide when applying the approved title, description, icon and thumbnails in Creator Dashboard. [Listing package](docs/listing/README.md)
+
 1. For the first public release, use a creator account in good standing that is at least two days old and has completed Roblox’s age check. In the linked place, choose **File → Publish → Continue**, answer the content-rating questions based on the game, and click **Publish**. Basic public reach starts with age-checked players 16 and up. Reaching younger players has additional account verification, two-step verification, subscription or fee, questionnaire and game evaluation requirements. [Roblox public release requirements](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements)
 2. In Creator Dashboard open **Publish settings → Manage Audience → Manage access → Public**. Turn **Friends** off for public access and save. Age and region restrictions still apply. [Roblox audience settings](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience)
 3. From the experience tile, choose **⋯ → Copy URL**. Verify that the Roblox listing says **C-130 Assault**. Test joining a fresh server from an eligible account outside your collaborator group, then share the link. [Copy the public experience link](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) · [Live release verification](docs/release.md#publish-and-smoke-test-the-exact-build)
