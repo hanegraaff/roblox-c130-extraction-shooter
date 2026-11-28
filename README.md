@@ -2,6 +2,8 @@
 
 ## Game
 
+[C-130 Assault on Roblox](https://www.roblox.com/games/72732833195348)
+
 One player operates a circling C-130. A team of one to nine Ground players races for cover and rocket launchers, then tries to bring the aircraft down before it eliminates them or the clock expires. The circular battlefield spans 720 studs, Roblox’s unit of distance.
 
 ### Play a round
@@ -39,7 +41,7 @@ Use **Settings** to adjust effects and camera shake. The experience owner and au
 
 ### Availability
 
-**C-130 Assault** was last verified in a private Roblox playtest. Ask the owner for the current invitation and experience link. Sign in to the invited Roblox account, open the link, then choose **Play** to launch the Roblox app. If the lobby says **Waiting for 2 players**, have a second invited player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest)
+Sign in to Roblox, open the game page linked above, and choose **Play** to launch the Roblox app. If the experience requires an invitation, ask the owner for access. If the lobby says **Waiting for 2 players**, have a second player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest)
 
 ## Project / Development Setup
 
