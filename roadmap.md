@@ -8,18 +8,18 @@ The focus then shifted to how a match feels from either side. A protected lobby 
 
 ## MVP completion
 
-The owner can declare the MVP complete with the game, illustrated README and Roblox listing preview accepted. Access may stay private, and the candidate can use its existing balance settings. The final MVP test includes the deferred three-client launcher transfer, firing, recovery and replay cases. The launcher model's desktop and phone fit review also remains open. [Launcher evidence](plans/29-rocket-launcher-model.md#completion-record)
+The owner can declare the MVP complete with the game, illustrated README and Roblox listing preview accepted. Access may stay private, and the candidate can use its existing balance settings. The integrated launcher candidate passed the three-client transfer, firing, recovery and replay checks and the desktop and phone fit review. [Launcher evidence](plans/29-rocket-launcher-model.md#completion-record)
 
 | Plan | Status | Depends on |
 | --- | --- | --- |
 | [P26 · Live balance panel](plans/26-live-balance-panel.md) | Complete | P25 |
 | [P27 · Mouse aiming, mobile controls and compact HUD](plans/27-ground-aim-and-mobile-controls.md) | Complete | P24, P25 |
 | [P28 · C-130 model in flight](plans/28-c130-model.md) | Complete | P24, P25, aircraft references |
-| [P29 · Rocket launcher model in play](plans/29-rocket-launcher-model.md) | Deferred | P25, launcher references |
+| [P29 · Rocket launcher model in play](plans/29-rocket-launcher-model.md) | Complete | P25, launcher references |
 | [P30 · Medkits at each battlefield building](plans/30-single-use-medkits.md) | Complete | P26, P27, medkit references |
 | [P31 · Darker starting bunker](plans/31-bunker-thermal-contrast.md) | Complete | P18, Sandbreak |
 | [P33 · Write the C-130 Assault README](plans/33-rewrite-readmes.md) | Complete | Integrated P26–P31 source |
-| [P34 · Prepare the C-130 Assault Roblox page](plans/34-arcade-game-page.md) | Planned | P27–P31 |
+| [P34 · Prepare the C-130 Assault Roblox page](plans/34-arcade-game-page.md) | Ready | P27–P31 |
 
 ### After MVP completion
 

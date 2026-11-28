@@ -1,0 +1,238 @@
+{
+  "skipped": 0,
+  "smoke": {
+    "clients": {
+      "-3": {
+        "errors": 0,
+        "skipped": 0,
+        "userId": -3,
+        "discovered": 24,
+        "seed": 1,
+        "environment": "Studio",
+        "suite": "P01-client",
+        "failed": 0,
+        "passed": 24
+      },
+      "-2": {
+        "errors": 0,
+        "skipped": 0,
+        "userId": -2,
+        "discovered": 24,
+        "seed": 1,
+        "environment": "Studio",
+        "suite": "P01-client",
+        "failed": 0,
+        "passed": 24
+      },
+      "-1": {
+        "errors": 0,
+        "skipped": 0,
+        "userId": -1,
+        "discovered": 24,
+        "seed": 1,
+        "environment": "Studio",
+        "suite": "P01-client",
+        "failed": 0,
+        "passed": 24
+      }
+    },
+    "server": {
+      "errors": 0,
+      "skipped": 0,
+      "passed": 219,
+      "clientCount": 3,
+      "seed": 1,
+      "discovered": 219,
+      "suite": "P01-server",
+      "failed": 0,
+      "environment": "Studio"
+    }
+  },
+  "passed": 2,
+  "completedRounds": [],
+  "actualClients": 3,
+  "observations": [
+    {
+      "client": -3,
+      "owner": 0,
+      "launcherId": "launcher:1:Radar",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "client": -1,
+      "owner": 0,
+      "launcherId": "launcher:1:Radar",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "artGapStuds": 0.012000203132629395,
+      "site": "Radar",
+      "support": "Terrain",
+      "floorGapStuds": 0.012000024318695068
+    },
+    {
+      "client": -3,
+      "owner": 0,
+      "launcherId": "launcher:1:Hangar",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "client": -1,
+      "owner": 0,
+      "launcherId": "launcher:1:Hangar",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "artGapStuds": 0.012000083923339844,
+      "site": "Hangar",
+      "support": "Foundry_GroundFloor",
+      "floorGapStuds": 0.012000024318695068
+    },
+    {
+      "client": -3,
+      "owner": 0,
+      "launcherId": "launcher:1:Depot",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "client": -1,
+      "owner": 0,
+      "launcherId": "launcher:1:Depot",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "artGapStuds": 0.012000203132629395,
+      "site": "Depot",
+      "support": "Terrain",
+      "floorGapStuds": 0.012000024318695068
+    },
+    {
+      "client": -3,
+      "owner": 0,
+      "launcherId": "launcher:1:Seedship",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "client": -1,
+      "owner": 0,
+      "launcherId": "launcher:1:Seedship",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "artGapStuds": 0.01200014352798462,
+      "site": "Seedship",
+      "support": "SeedshipLauncherPlatform",
+      "floorGapStuds": 0.012000083923339844
+    },
+    {
+      "client": -3,
+      "owner": -3,
+      "launcherId": "launcher:1:Radar",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "client": -1,
+      "owner": -3,
+      "launcherId": "launcher:1:Radar",
+      "detail": {
+        "viewport": [
+          1081,
+          653
+        ],
+        "visibleParts": 126,
+        "count": 1
+      }
+    },
+    {
+      "gripErrorStuds": 0.0000152587890625,
+      "body": "RightHand"
+    }
+  ],
+  "cases": [
+    {
+      "passed": true,
+      "name": "Three actual clients and smoke reports"
+    },
+    {
+      "passed": true,
+      "name": "A1 four native models rest on their existing site floors"
+    },
+    {
+      "name": "A2 both Ground clients see held art and real muzzle-aligned fire",
+      "passed": false,
+      "detail": "ServerScriptService.ServerTests.DepotLauncherHarness:350: rocket visual did not start on the authored muzzle"
+    }
+  ],
+  "environment": "Studio",
+  "clientIds": [
+    -1,
+    -2,
+    -3
+  ],
+  "suite": "P29-depot-launcher",
+  "failed": 1,
+  "discovered": 3
+}

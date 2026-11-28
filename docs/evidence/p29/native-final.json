@@ -1,0 +1,523 @@
+{
+  "ok": true,
+  "report": {
+    "skipped": 0,
+    "smoke": {
+      "clients": {
+        "-3": {
+          "errors": 0,
+          "skipped": 0,
+          "userId": -3,
+          "discovered": 24,
+          "seed": 1,
+          "environment": "Studio",
+          "suite": "P01-client",
+          "failed": 0,
+          "passed": 24
+        },
+        "-2": {
+          "errors": 0,
+          "skipped": 0,
+          "userId": -2,
+          "discovered": 24,
+          "seed": 1,
+          "environment": "Studio",
+          "suite": "P01-client",
+          "failed": 0,
+          "passed": 24
+        },
+        "-1": {
+          "errors": 0,
+          "skipped": 0,
+          "userId": -1,
+          "discovered": 24,
+          "seed": 1,
+          "environment": "Studio",
+          "suite": "P01-client",
+          "failed": 0,
+          "passed": 24
+        }
+      },
+      "server": {
+        "errors": 0,
+        "skipped": 0,
+        "passed": 219,
+        "clientCount": 3,
+        "seed": 1,
+        "discovered": 219,
+        "suite": "P01-server",
+        "failed": 0,
+        "environment": "Studio"
+      }
+    },
+    "passed": 6,
+    "completedRounds": [
+      1,
+      2
+    ],
+    "actualClients": 3,
+    "observations": [
+      {
+        "client": -3,
+        "owner": 0,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Grass",
+        "support": "Terrain",
+        "floorGapStuds": 0.012000024318695068,
+        "artGapStuds": 0.012000203132629395,
+        "site": "Radar"
+      },
+      {
+        "client": -3,
+        "owner": 0,
+        "launcherId": "launcher:1:Hangar",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:1:Hangar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Plastic",
+        "support": "Foundry_GroundFloor",
+        "floorGapStuds": 0.012000024318695068,
+        "artGapStuds": 0.012000083923339844,
+        "site": "Hangar"
+      },
+      {
+        "client": -3,
+        "owner": 0,
+        "launcherId": "launcher:1:Depot",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:1:Depot",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Asphalt",
+        "support": "Terrain",
+        "floorGapStuds": 0.012000024318695068,
+        "artGapStuds": 0.012000203132629395,
+        "site": "Depot"
+      },
+      {
+        "client": -3,
+        "owner": 0,
+        "launcherId": "launcher:1:Seedship",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:1:Seedship",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Metal",
+        "support": "SeedshipLauncherPlatform",
+        "floorGapStuds": 0.012000083923339844,
+        "artGapStuds": 0.01200014352798462,
+        "site": "Seedship"
+      },
+      {
+        "client": -3,
+        "owner": -3,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": -3,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "gripErrorStuds": 0.0000152587890625,
+        "body": "RightHand"
+      },
+      {
+        "muzzleErrorStuds": 0,
+        "readyAt": 1795902519.145197,
+        "muzzleOffsetStuds": 4.002078533172607,
+        "impact": {
+          "y": 135.71871948242188,
+          "x": 357.5697326660156,
+          "z": 27.38452911376953,
+          "aircraftHit": true,
+          "roundId": 1,
+          "userId": -3,
+          "shotId": "rocket:1:1:Radar"
+        }
+      },
+      {
+        "client": -3,
+        "owner": 0,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -3,
+        "owner": -1,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": -1,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -3,
+        "owner": 0,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -3,
+        "owner": -3,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            750,
+            381
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": -3,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -3,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "count": 0
+        }
+      },
+      {
+        "client": -1,
+        "launcherId": "launcher:1:Radar",
+        "detail": {
+          "count": 0
+        }
+      },
+      {
+        "client": -2,
+        "owner": 0,
+        "launcherId": "launcher:2:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:2:Radar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Grass",
+        "support": "Terrain",
+        "floorGapStuds": 0.012000024318695068,
+        "artGapStuds": 0.012000203132629395,
+        "site": "Radar"
+      },
+      {
+        "client": -2,
+        "owner": 0,
+        "launcherId": "launcher:2:Hangar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:2:Hangar",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Plastic",
+        "support": "Foundry_GroundFloor",
+        "floorGapStuds": 0.012000024318695068,
+        "artGapStuds": 0.012000083923339844,
+        "site": "Hangar"
+      },
+      {
+        "client": -2,
+        "owner": 0,
+        "launcherId": "launcher:2:Depot",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:2:Depot",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Asphalt",
+        "support": "Terrain",
+        "floorGapStuds": 0.012000024318695068,
+        "artGapStuds": 0.012000203132629395,
+        "site": "Depot"
+      },
+      {
+        "client": -2,
+        "owner": 0,
+        "launcherId": "launcher:2:Seedship",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "client": -1,
+        "owner": 0,
+        "launcherId": "launcher:2:Seedship",
+        "detail": {
+          "viewport": [
+            1081,
+            653
+          ],
+          "visibleParts": 126,
+          "count": 1
+        }
+      },
+      {
+        "supportMaterial": "Metal",
+        "support": "SeedshipLauncherPlatform",
+        "floorGapStuds": 0.012000083923339844,
+        "artGapStuds": 0.01200014352798462,
+        "site": "Seedship"
+      }
+    ],
+    "cases": [
+      {
+        "passed": true,
+        "name": "Three actual clients and smoke reports"
+      },
+      {
+        "passed": true,
+        "name": "A1 four native models rest on their existing site floors"
+      },
+      {
+        "passed": true,
+        "name": "A2 both Ground clients see held art and real muzzle-aligned fire"
+      },
+      {
+        "passed": true,
+        "name": "A2 drop and teammate handoff retain one cooled launcher"
+      },
+      {
+        "passed": true,
+        "name": "A2 carrier death drops one visible model for teammate recovery"
+      },
+      {
+        "passed": true,
+        "name": "A3 replay clears old equipment and restores the four loaded models"
+      }
+    ],
+    "environment": "Studio",
+    "clientIds": [
+      -1,
+      -2,
+      -3
+    ],
+    "suite": "P29-depot-launcher",
+    "failed": 0,
+    "discovered": 6
+  }
+}

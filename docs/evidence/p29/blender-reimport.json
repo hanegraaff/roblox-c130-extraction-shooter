@@ -1,0 +1,23 @@
+{
+  "case": "P29BlenderReopen",
+  "blender": "5.3.0",
+  "passed": true,
+  "masterMeshObjects": 126,
+  "glbMeshObjects": 126,
+  "materials": [
+    "Graphite",
+    "Graphite edge",
+    "Grip rubber",
+    "Pad rubber",
+    "Sand armor",
+    "Sand edge",
+    "Slate edge",
+    "Slate shell",
+    "Teal edge",
+    "Teal enamel"
+  ],
+  "maximumBoundErrorStuds": 5.960464477539063e-08,
+  "maximumLandmarkErrorStuds": 0,
+  "externalDependencies": 0,
+  "outwardNormals": true
+}

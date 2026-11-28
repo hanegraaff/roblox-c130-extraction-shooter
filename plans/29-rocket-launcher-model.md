@@ -59,3 +59,30 @@ In a one-client local `game.rbxlx` Play session, the production `LauncherGeometr
 The owner directed that multi-client testing happen during the final MVP test. Carry the three-client pickup, aim/fire, held and dropped replication, cooldown handoff, carrier loss/recovery and replay/cleanup cases into that session. Run the existing P29 scenario against the final candidate and record the source, client count and results here.
 
 PR #89 merged the implementation into main at `896902594c5a483eb41e79e2d942fc2fc51a6d53`. The historical automated and one-client floor-fit results above remain the available evidence. The multi-client cases await the final MVP test. Desktop and phone grip, clipping, scale and muzzle presentation review also remains pending.
+
+### 2026-11-28 · Integrated candidate retests
+
+The owner requested closure of the remaining launcher checks before the listing preview. The three-client baseline on integrated source `7c874b95be5eeb59368df71ff0e7e82c5465e06e` stopped after two passing cases. A diagnostic run measured an unobstructed 4.881-stud head-to-muzzle offset, outside the previous four-stud visual limit. The projectile appeared at the head. The correction admits offsets of up to six studs and keeps the validated head-origin sweep and both solid-cover checks. The native regression covers a clear 4.9-stud offset, blocked paths and the distant fallback. [Baseline report](../docs/evidence/p29/native-original.json) · [Muzzle diagnostic](../docs/evidence/p29/muzzle-diagnostic.json)
+
+The next run on `14e0056f0c01ed8a087e68e870c132e511c98e77` passed all six `P29-depot-launcher` cases with three Studio clients and two completed rounds. The rocket appeared at the measured muzzle, hit the aircraft and reduced shared health from 2,000 to 1,850. Rendered review still found the Depot pickup partly buried in visible cobblestone in both views. The Terrain ray hits were flat at Y = 0, which explains why the numerical fit check passed. [Muzzle-fix report](../docs/evidence/p29/native-muzzle-fix.json) · [Depot desktop before](../docs/evidence/p29/depot-before-desktop.jpg) · [Depot phone before](../docs/evidence/p29/depot-before-phone.jpg) · [Equipped Radar launcher on phone](../docs/evidence/p29/equipped-radar-phone.jpg)
+
+### 2026-11-28 · Final Studio verification
+
+The Depot anchor moved five studs east to `(162, 3, 198)` on the parking asphalt beside the same crates and stairs. The other three pickup areas retain their existing positions. The authored layout and generated Battlefield anchor agree. The native regression checks the Depot pickup’s center and four corners against level asphalt at deployment and replay. [Terrain inspection](../docs/evidence/p29/depot-terrain-diagnosis.json)
+
+| Criterion | Verification and observed result |
+| --- | --- |
+| A1 · Asset and fit | Blender 5.3.0 reopened the master and reimported 126 meshes and ten materials with outward normals, matching landmarks and no external dependencies. The native test measured all four initial art gaps at about 0.012 studs. Rendered Ground views covered each pickup and the equipped Radar model on desktop and simulated phone. On the final candidate, the whole Depot prop rested on visible asphalt in both views and the phone showed the touch pickup control. The native grip and muzzle alignment assertions passed. [Blender report](../docs/evidence/p29/blender-reimport.json) · [Depot desktop after](../docs/evidence/p29/depot-after-desktop.jpg) · [Depot phone after](../docs/evidence/p29/depot-after-phone.jpg) · [Visual metadata](../docs/evidence/p29/depot-visual-review.json) |
+| A2 · Transfer and fire | Both Ground clients observed 126 visible held parts and agreed on ownership through the drop, cooldown handoff and carrier-death recovery. The real rocket appeared at the muzzle with zero measured origin error. It hit the aircraft once for 150 damage. The launcher kept its reload deadline on handoff, and the other three launchers remained ready. [Native result](../docs/evidence/p29/native-final.json) |
+| A3 · Replay | Round 2 restored one loaded model at each of the four authored sites and removed the prior held models and projectiles. The Depot’s complete footprint returned to flat asphalt. [Native result](../docs/evidence/p29/native-final.json) |
+
+`python3 scripts/verify.py` passed on macOS 27.2.1 arm64 with 101 unit, 103 integration, 27 tooling and 81 asset tests. It checked 14,726 release and 14,813 test transforms and verified that the release contains 80 runtime scripts and excludes the test harness. Studio 0.748.0.7481526 ran `ExecuteMultiplayerTestAsync(3, { kind = "P29", reviewSeconds = 18 })` in the local `tests.rbxlx`. All six cases passed with three actual clients, two completed rounds, zero failures and zero skips. Server smoke passed 219 cases and each client passed 24. The review used a 1081 × 653 desktop viewport and a 750 × 381 landscape iPhone 17 Pro simulation.
+
+Tested commit `46bca08c858091ac29263462e4524741e0484ac1` and GitHub source commit `c8df7fbe07a42b9321a69b684f7f3e9f78fb1eb4` share tree `a23d2d8219ff73580990a239e7584ecb15dc7d8b`. The local Edit document matched 207 script fingerprints and five anchor transforms, including the moved Depot anchor. The independent tester exercised the corrected candidate and the technical writer reviewed the architecture and asset guide against the visual muzzle rule. [Studio candidate parity](../docs/evidence/p29/final-artifact-parity.json)
+
+The closure fixes and evidence are available for review in [PR #95](https://github.com/hanegraaff/roblox-c130-extraction-shooter/pull/95). The original launcher implementation is already integrated through PR #89.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `build/game.rbxlx` | `0615e7decc396e9df4a3a2f33e3302612c7922e6c137b4634d17ff09b9d69bc2` |
+| `build/tests.rbxlx` | `fb7e48493d7f5fc2add4fc7f063dadc25e7f56bcb72b493806fc298cee89f5db` |
