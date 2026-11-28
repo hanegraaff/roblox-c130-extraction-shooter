@@ -1,5 +1,7 @@
 # Furnished waiting lobby
 
+This scene brings the rooms, furniture, paintings and bust together around the spot where players first arrive. Use the room tour to see how the visitor finds the theater and gallery, then follow the placement guide to locate them in Studio.
+
 Open the furnished lobby in Blender 5.3.0. From the entrance, the stone bust faces you across an inlaid marble floor. The left doorway leads to the movie theater. The right doorway leads to the gallery, where two photographs and four oil portraits hang in individual frames. [Editable lobby](waiting-lobby.blend) · [Roblox import guide](../../imports/lobby-interior/README.md)
 
 ## Tour the rooms
@@ -36,9 +38,9 @@ One Blender unit equals one stud. The lobby pivot is at floor level below the wa
 
 The old deck is 60 × 60 studs. The new floor spans 135 × 63 studs across its widest extents. Its main room is 50 × 62, the theater is 45 × 41 and the gallery is 40 × 40. The two side doors are centered at Blender `(−25, 26, 0)` and `(25, 26, 0)`. With the finished trim, each passage measures 15.74 studs wide at body height and 14.375 studs high at its center. The theater aisle measures 8.98 studs between the armrests at the sampled row. The portrait close-up cameras stand 11.02 studs from the canvases.
 
-The clearance probes use a 4 × 4 × 6-stud body and a camera six studs behind the player, 15° above eye level, with a 0.45-stud clearance radius. A tight turn at Blender XY `(−30, 36.9)` puts this camera against the theater’s east wall. Give the camera room by rounding the corner through `(−29.9, 32.2)`, `(−31.2, 35.7)`, `(−33.8, 37.8)` and `(−36.2, 38.1)`. This wider turn clears in both directions in Blender. Check the turn again with the Roblox camera during P22.
+The clearance probes use a 4 × 4 × 6-stud body and a camera six studs behind the player, 15° above eye level, with a 0.45-stud clearance radius. A tight turn at Blender XY `(−30, 36.9)` puts this camera against the theater’s east wall. Give the camera room by rounding the corner through `(−29.9, 32.2)`, `(−31.2, 35.7)`, `(−33.8, 37.8)` and `(−36.2, 38.1)`. This wider turn clears in both directions in Blender. Check the turn again with the player camera in Studio Play.
 
-One approved P20 bust sits on the dais at Blender `(0, 31.5, 2.65)`, with zero rotation and unit scale. It faces −Y. The editable scene packs its textures and includes cameras, local area lights and placement guides. The static GLB holds the three room shells, furnishing meshes, bust and 15 embedded textures. Four relative PNG links retain the exact oil images while keeping the GLB under 20 MiB. Preserve the repository layout when opening the GLB. The Roblox staging tool embeds those PNGs into its batches. [Bust source](../lobby-bust/README.md) · [Static GLB](../../exports/lobby-interior/waiting-lobby.glb) · [Roblox staging and placement](../../imports/lobby-interior/README.md)
+One bust sits on the dais at Blender `(0, 31.5, 2.65)`, with zero rotation and unit scale. It faces −Y. The editable scene packs its textures and includes cameras, local area lights and placement guides. The static GLB holds the three room shells, furnishing meshes, bust and 15 embedded textures. Four relative PNG links retain the exact oil images while keeping the GLB under 20 MiB. Preserve the repository layout when opening the GLB. The Roblox staging tool embeds those PNGs into its batches. [Bust source](../lobby-bust/README.md) · [Static GLB](../../exports/lobby-interior/waiting-lobby.glb) · [Roblox staging and placement](../../imports/lobby-interior/README.md)
 
 ## Verify or rebuild
 
@@ -49,7 +51,7 @@ blender_bin=/Applications/Blender.app/Contents/MacOS/Blender
 "$blender_bin" -b --python-exit-code 1 --python scripts/lobby_interior/verify.py
 ```
 
-To rebuild in a temporary directory while keeping the reviewed files intact, use a checkout containing the approved P22 artwork. The builder writes the scene, GLB and placement catalog and refreshes their hashes in the temporary manifest. Drop `--no-render` to generate the camera renders there as well.
+To rebuild in a temporary directory while keeping the reviewed files intact, use a checkout containing the reviewed lobby artwork. The builder writes the scene, GLB and placement catalog and refreshes their hashes in the temporary manifest. Drop `--no-render` to generate the camera renders there as well.
 
 ```sh
 lobby_dir=$(mktemp -d)

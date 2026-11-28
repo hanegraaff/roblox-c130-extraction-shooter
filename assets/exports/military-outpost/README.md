@@ -1,12 +1,6 @@
-# Military outpost — game export package
+# Military Outpost exports
 
-These P16 exports accompany the editable
-[Blender source and review guide](../../blender/military-outpost/README.md).
-The user approved their source revision `e8fb840` on 2026-11-13
-([approval record](../../../docs/evidence/p16/human-approval.json)). The P17 candidate uses managed native imports
-of these assets to replace the smaller Outpost. Actual engine/gameplay and human
-acceptance remain open; [import receipts and reconstruction](../../imports/military-outpost/README.md)
-identify the current packages, owner and material-finish limits.
+This folder is the handoff between the [editable Blender depot](../../blender/military-outpost/README.md) and its [Roblox import](../../imports/military-outpost/README.md). Start with the assembled FBX to see the whole building. Open an individual wall family to see how its shape changes under damage. A **proxy** is simpler geometry used to decide where a player or shot can pass.
 
 | Files | Contract |
 | --- | --- |
@@ -41,32 +35,5 @@ The assembly's intended world center is `(144, 0, 164)`. Clean Blender FBX
 round trips check identities, dimensions, triangle/material assignments and
 UVs; this is local format validation, not Roblox import acceptance.
 
-Light preserves each family's pristine blocking surface, including authored
-window/door apertures, while adding measurable earned-scar geometry on both
-faces. Cosmetic weathering alone does not count as Light damage. Heavy removes roughly half the original blocking face
-with material-specific torn/fractured/layered detail. Total has no panel solid.
-Fragment bounds are at most 1.5 studs per axis, four per family. These exports
-do not carry damage authority, hit timing or physics behavior. P17 must assign
-safe collision/query properties, runtime fragment ownership and reset behavior
-through shared systems, preserving the existing thresholds.
 
-Base colors use original baked textures rather than Blender-only procedural
-nodes. Recreate the explicit material constants from `material-map.json` as
-appropriate for Roblox; Blender emission and review lights are not a promise
-of engine appearance. Review-only ground, cameras, lights and scale mannequin
-are excluded from the assembly export. Fixed-open doors and empty cosmetic
-window apertures require the declared cover/navigation migration in P17.
-
-Use the [source guide's rebuild commands](../../blender/military-outpost/README.md#rebuild-and-verify)
-to regenerate all exports from the same source. `python3 scripts/p16_audit.py`
-and the full verifier validate the committed dependencies, real OBJ geometry,
-budget limits and hash-bound tool evidence. Fresh Blender and P17 Studio
-checks remain separate. Hashes are in
-[package-lock.json](../../blender/military-outpost/package-lock.json) and
-[the asset manifest](../../manifest.json).
-
-All meshes/textures were authored locally with seed 1601; supplied images were
-visual references only. Creator/license information for those references was
-not supplied. No reference pixels or third-party meshes are included. P17's separate import
-receipts and manifest record actual uploaded IDs and ownership. Binary source/exports use ordinary Git below the
-documented file/package limits; backups and caches are excluded.
+The [approved source](../../../docs/evidence/p16/human-approval.json) identifies the artwork used for these exports. For exact file sizes, hashes and material assignments, consult the [package lock](../../blender/military-outpost/package-lock.json).

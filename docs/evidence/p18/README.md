@@ -1,5 +1,7 @@
 # P18 native review captures
 
+Use this gallery to see what a Ground player looks like through the operator’s sights, both in the open and behind cover. Start with the white-hot captures. The following sections preserve earlier experiments so a reader can tell which appearance was accepted for the reviewed build.
+
 The [plan completion record](../../../plans/18-game-rebalancing.md#completion-record) owns commands, source identities, results and delivery facts. These are actual local Studio captures with the controlled fixture scope described below. Captures alone do not establish multiplayer replication or release capacity.
 
 ## Current white-hot source 42ae28b

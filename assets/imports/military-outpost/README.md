@@ -1,12 +1,11 @@
-# Military Outpost import reconstruction
+# Rebuilding the military Outpost in Roblox
 
-This P17 package retains the actual native import receipts and deterministic
-construction inputs used by the candidate's managed Outpost/material templates.
-The original approved P16 Blender, FBX, OBJ, PNG and package-lock bytes remain
-unchanged. Source revision `e8fb840` / Blender SHA-256
-`4c1c5264020616b1af3b36c9dd37442919b386655149ee207591cd37da041d8c`
-retains its [P16 approval](../../../docs/evidence/p16/human-approval.json).
-The integrated in-game result has a separate pending A6 approval.
+The finished depot has visible shelves and wall panels, invisible surfaces that block shots, and openings a player can move through. This folder records how Studio imported each piece of the Blender model. An **import receipt** identifies the source file, Roblox asset IDs and measurements, so rebuilding the place brings back the same pieces at the same size.
+
+Start with the assembly receipt to look up a part, then use the material records to find its finish. The [stored templates](../../models/README.md) show how the server uses the finished building. The [Blender tour](../../blender/military-outpost/README.md) shows the original rooms and their art.
+
+<details>
+<summary>Import records and reconstruction commands</summary>
 
 | Record | Purpose |
 | --- | --- |
@@ -81,26 +80,18 @@ python3 scripts/verify.py
 
 `p17_normalize.py --assembly <receipt> --output build/<report>.json` separately
 exposes assembly normalization for review. Regeneration does not upload assets,
-change the approved P16 source or authorize publication. New import receipts or
+change the approved Blender source or authorize publication. New import receipts or
 art revisions need matching manifest provenance and source-specific validation.
 
 The output models live in [`assets/models`](../../models/README.md). Stable
 structure, material panels, panel attachments and non-cover cosmetics have
-explicit classifications. Panels retain 25 original pivots and add one partition;
-the resulting building has 26 panels and the active map has 188. Pristine/Light
+explicit classifications. The depot has 26 panels, including one interior partition. Pristine/Light
 keep panel dressing; Heavy/Total remove it. Only correctly owned PanelAttachment
 MeshParts receive the 64-stud dimension / 32-stud canonical half-envelope
 construction allowance, while ordinary geometry retains the 40-stud default. Exact rectangle proxies own cover,
 and material fragments use the shared bounded lifecycle. The operator thermal
 owner locally hides only non-cover art; ground views retain furnishings.
 
-The private `C130P17Import` workspace is universe **10776653720**, place
-**72732833195348**. Clean integrated draft 11 (source `010289d`) is saved there
-without publication; newer local constructor corrections have not replaced that
-recorded draft.
-The last verified published version 5 contains older primitive `03c9c06` release
-source; saving the current draft did not update that published build.
-Tests and development overrides belong only in separate local test documents.
-Native navigation, damage/openings, fragment contact, thermal readability,
-two-client/reset, performance and human approval remain separate
-[P17 acceptance checks](../../../plans/17-integrate-military-outpost.md).
+[Integrated Studio checks and owner review](../../../plans/17-integrate-military-outpost.md#final-native-outpost-acceptance-2026-11-20)
+
+</details>

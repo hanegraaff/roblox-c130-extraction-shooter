@@ -1,5 +1,7 @@
 # Stock scenery for the battlefield
 
+Use this folder when changing the landscape between the large landmarks. It brings trees, rock formations and roadside objects into the place as one arranged set. For the shape and material of the ground beneath them, see the [world layout](../../world/README.md).
+
 The level uses individual stock models from four free Creator Store packages. The Git assembly retains their existing shapes and surface maps. It contains 306 placements with no scripts or particle controllers.
 
 | Package | Used in the level |

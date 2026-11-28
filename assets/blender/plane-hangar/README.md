@@ -1,5 +1,7 @@
 # Salt Flats twin-bay hangar
 
+This folder holds the editable workshop, its two parked fighters and the walk-in Hercules wreck outside. Use the saved views below to tour the site at eye level. To find the same building on the Roblox map, follow the [hangar placement guide](../../imports/salt-flats/README.md).
+
 Open [the editable scene](salt-flats-hangar.blend) in Blender 5.3. The file opens at the exterior camera with the packed materials and scene lighting enabled. Fighter 071 is parked for maintenance with its canopy raised and an intake cover fitted. From the access steps, you can see into both seats, down to the harnesses, instrument panels and head-up display. Fighter 072 shares the airframe meshes and has its canopy closed. Alongside the aircraft, a complete spare engine sits in a wheeled cradle. A second turbine hangs from a mobile gantry across the shop. The outdoor Hercules has an opened inboard cowling, exposed accessory plumbing and a lowered ramp into the cargo hold.
 
 | Saved view | Detail |

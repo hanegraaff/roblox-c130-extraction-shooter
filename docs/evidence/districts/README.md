@@ -1,5 +1,7 @@
 # Battlefield districts in Studio
 
+Follow the views below as a walking tour of the map. Terrain gives each area its surface and elevation, while placed models supply landmarks such as trees and roadside props. The table shows how those layers look together in Studio Play.
+
 The map uses 306 placements from four Creator Store packs and eight built-in terrain materials. Four survey corners surround the empty 212 × 146-stud south pad. [Stock packages](../../../assets/imports/districts/README.md)
 
 | View in Play | What to look for |
