@@ -398,6 +398,171 @@ return function()
             assert(ok, failure)
         end
     )
+    test(
+        "P39 lobby scope dims native surfaces and local emitters and restores the original interior",
+        function()
+            local live = workspace.World.Battlefield:WaitForChild("LobbyStation", 15)
+            assert(live and live:IsA("Folder"), "mounted lobby is missing")
+            local multiplier = live:GetAttribute("ThermalBrightness")
+            assert(type(multiplier) == "number" and multiplier > 0 and multiplier < 1, "invalid lobby tint")
+            local root = Instance.new("Folder")
+            local scope = Instance.new("Folder")
+            scope.Parent = root
+            for _, name in { "ThermalBrightness", "ThermalSurfacePalette", "ThermalMuteEmitters" } do
+                scope:SetAttribute(name, live:GetAttribute(name))
+            end
+            local function witness(name: string): Instance
+                local source =
+                    assert(live:FindFirstChild(name, true), "missing native lobby fixture: " .. name)
+                local copy = source:Clone()
+                copy.Parent = scope
+                return copy
+            end
+            local wall = witness("P22_Room05_940_01")
+            local roof = witness("P22_Room01_137_01")
+            local cap = witness("P36_DeployCap")
+            local surface = witness("P22_Room05_924_01_Surface")
+            local screen = Instance.new("MeshPart")
+            screen.Parent = scope
+            surface.Parent = screen
+            local structural = witness("LobbyMainCeiling")
+            local key = witness("BustKey")
+            local sign = witness("DeploySign")
+            assert(wall:IsA("MeshPart") and roof:IsA("MeshPart"), "native shell must be meshes")
+            assert(cap:IsA("BasePart") and structural:IsA("BasePart"), "native cap or ceiling is missing")
+            assert(
+                surface:IsA("SurfaceAppearance") and key:IsA("SpotLight") and sign:IsA("SurfaceGui"),
+                "native material, key or sign missing"
+            )
+            local originals = { cap.Color, surface.Color }
+            local colorTemplate = Color3.new(multiplier, multiplier, multiplier)
+            local outsideLight = key:Clone()
+            outsideLight.Parent = root
+            local outsideWall = wall:Clone()
+            outsideWall.Parent = root
+            local owner = cosmetics().start(root)
+            local function near(actual: Color3, expected: Color3): boolean
+                return math.abs(actual.R - expected.R) <= 1 / 255
+                    and math.abs(actual.G - expected.G) <= 1 / 255
+                    and math.abs(actual.B - expected.B) <= 1 / 255
+            end
+            local ok, reason = pcall(function()
+                for _, mesh in { wall, roof } do
+                    local tint = mesh:FindFirstChildOfClass("SurfaceAppearance")
+                    assert(tint and mesh.TextureID == `rbxassetid://{tint.Name}`, "legacy color binding lost")
+                    assert(
+                        near(tint.Color, colorTemplate) and mesh.LocalTransparencyModifier == 0,
+                        "legacy native surface did not tint or lost render depth"
+                    )
+                end
+                assert(
+                    near(cap.Color, originals[1]:Lerp(Color3.new(), 1 - multiplier)),
+                    "pedestal stayed bright"
+                )
+                assert(
+                    near(surface.Color, originals[2]:Lerp(Color3.new(), 1 - multiplier)),
+                    "native map stayed bright"
+                )
+                assert(
+                    structural.CanCollide
+                        and structural.CanQuery
+                        and structural.LocalTransparencyModifier == 0,
+                    "solid ceiling lost cover properties"
+                )
+                assert(
+                    not key.Enabled and not sign.Enabled and outsideLight.Enabled,
+                    "emitter mute escaped scope"
+                )
+                assert(not outsideWall:FindFirstChildOfClass("SurfaceAppearance"), "lobby tint escaped scope")
+            end)
+            owner.stop()
+            owner.stop()
+            local restored = owner.resources() == 0
+                and cap.Color == originals[1]
+                and surface.Color == originals[2]
+                and key.Enabled
+                and sign.Enabled
+                and not wall:FindFirstChildOfClass("SurfaceAppearance")
+                and not roof:FindFirstChildOfClass("SurfaceAppearance")
+            root:Destroy()
+            assert(ok, reason)
+            assert(restored, "original lobby lighting or materials were not restored")
+        end
+    )
+    test("P39 late meshes, texture bindings and emitters enter and leave the tint lease", function()
+        local root = Instance.new("Folder")
+        local scope = Instance.new("Folder")
+        scope:SetAttribute("ThermalBrightness", 0.5)
+        scope:SetAttribute("ThermalSurfacePalette", "LobbyThermalSurfaces")
+        scope:SetAttribute("ThermalMuteEmitters", true)
+        scope.Parent = root
+        local mesh = Instance.new("MeshPart")
+        mesh.Color = Color3.fromRGB(210, 150, 90)
+        local original = mesh.Color
+        local light = Instance.new("PointLight")
+        local sign = Instance.new("SurfaceGui")
+        sign.Enabled = false
+        local surface = Instance.new("SurfaceAppearance")
+        surface.Color = Color3.fromRGB(180, 168, 152)
+        local authoredColor = surface.Color
+        local owner = cosmetics().start(root)
+        local function paletteSurface(name: string): SurfaceAppearance
+            local tint = mesh:FindFirstChildOfClass("SurfaceAppearance")
+            assert(
+                tint and tint.Name == name and tint.Color == Color3.new(0.5, 0.5, 0.5),
+                "late mesh did not acquire its current palette color"
+            )
+            return tint
+        end
+        local ok, reason = pcall(function()
+            mesh.Parent = scope
+            light.Parent, sign.Parent = mesh, mesh
+            task.wait()
+            assert(
+                mesh.Color.R < original.R and not light.Enabled and not sign.Enabled,
+                "late art stayed bright"
+            )
+            mesh.TextureID = "rbxassetid://137566399521495"
+            task.wait()
+            local firstTint = paletteSurface("137566399521495")
+            assert(mesh.Color == original, "prior fallback tint leaked into textured mesh")
+            mesh.TextureID = "rbxassetid://124222374446302"
+            task.wait()
+            paletteSurface("124222374446302")
+            assert(firstTint.Parent == nil, "old texture's tint persisted")
+            surface.Parent = mesh
+            task.wait()
+            assert(
+                #mesh:GetChildren() == 3 and surface.Color.R < authoredColor.R,
+                "authored material did not win"
+            )
+            surface.Parent = nil
+            task.wait()
+            paletteSurface("124222374446302")
+            assert(surface.Color == authoredColor, "detached authored material retained tint")
+            mesh.Parent = nil
+            task.wait()
+            assert(
+                light.Enabled and not sign.Enabled and not mesh:FindFirstChildOfClass("SurfaceAppearance"),
+                "detached late art retained operator presentation"
+            )
+            mesh.Parent = scope
+            task.wait()
+            paletteSurface("124222374446302")
+            assert(not light.Enabled, "reinserted emitter was not muted")
+        end)
+        owner.stop()
+        local restored = owner.resources() == 0
+            and light.Enabled
+            and not sign.Enabled
+            and mesh.Color == original
+            and not mesh:FindFirstChildOfClass("SurfaceAppearance")
+        surface:Destroy()
+        mesh:Destroy()
+        root:Destroy()
+        assert(ok, reason)
+        assert(restored, "late lobby art retained operator state on cleanup")
+    end)
     test("P31 Sandbreak dims native wall and roof color maps across a panel replacement", function()
         local Cosmetics = cosmetics()
         local deadline = os.clock() + 60

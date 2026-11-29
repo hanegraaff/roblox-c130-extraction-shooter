@@ -3034,6 +3034,17 @@
       "sha256": "db1bc61e9f1fa7ace90a97c21c4859c1185053c4c9f03675bbaffcb4be729ef5"
     },
     {
+      "id": "waiting-lobby-thermal-palette",
+      "kind": "material",
+      "source": "Existing native waiting lobby TextureID bindings reused for local operator thermal shading.",
+      "author": "Project contributors and supplied portrait photographs as directed by the project owner",
+      "license": "Original project authoring. Supplied portrait images used by direction of the project owner.",
+      "local_path": "assets/presentation/LobbyThermalSurfaces.model.json",
+      "roblox_asset_id": null,
+      "upload_owner": null,
+      "sha256": "c76a1eade6815fdb66882a82d6e95b787913684fbc4400be023f70e26257090f"
+    },
+    {
       "id": "waiting-lobby-studio-archive",
       "kind": "model",
       "source": "Original Studio-native P21 capture retained to verify the mesh identities and sizes of the furnished P22 lobby.",

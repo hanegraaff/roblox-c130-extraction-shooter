@@ -9,6 +9,7 @@ P12’s legacy implementation handoff is closed by user direction. Live platform
 | Current source path | Actual clients | Scope |
 | --- | --- | --- |
 | Ordinary Play smoke | At least 1 | Current deterministic and engine/client baseline; collect every actual client report |
+| `P39` | 2 | Operator-only lobby surfaces, protected occupants, intact wall and doorway, lobby restoration and role rotation on replay |
 | `P31` | 2 | Sandbreak panel tint, server cover through damage, normal Ground textures, role switch and pristine reset |
 | `P30` | 3 | Five floor-supported medkits, walking approaches, contested use, nearby destruction, touch activation and next-round healing edits |
 | `P29` | 3 | Four supported pickups, equipped model and muzzle, timed handoff, recovery after carrier death and replay cleanup |
@@ -960,6 +961,44 @@ Read `workspace:GetAttribute("P31LastReport")` after Studio returns to Edit. The
 Require two actual clients and four passing cases. The first case waits for passing smoke reports from the server and both clients before deployment. The clients inspect wall panel `SB.W.SE.02` in its Pristine, Light, Heavy and Total states. Both roles check the replicated query proxies and their own view of the wall. The server applies test outcomes at the accepted-impact boundary and measures native cover rays as an opening develops. After reset, the two clients trade roles and check the rebuilt pristine panel. Use the [P05 harness](#run-the-p05-gunship-combat-harness) for the end-to-end weapon input and projectile regression.
 
 For the rendered comparison, use the [Sandbreak reference scene](../assets/blender/spawn-bunker/README.md#operator-thermal-materials) in the local Operator preview. Capture both builds at each weapon zoom with a fixed pose and lighting. Compare representative bunker and Seedship wall and roof regions. Inspect the exposed and doorway targets, the concealed target behind the solid wall, and the bunker silhouette, attached detail and roof breach. Record the source, Studio version, view and capture settings with the multiplayer report. [P31 acceptance criteria](../plans/31-bunker-thermal-contrast.md#acceptance)
+
+## Verify lobby thermal contrast
+
+Run `python3 scripts/verify.py` from the candidate checkout. The artifact inspection resolves all 17 palette entries against the lobby's existing textures in both builds. The Studio client smoke suite checks native surface tint, late textured meshes and lights, and restoration of the original lobby appearance. [Build inspection](../scripts/inspect_build.py) · [Client thermal specs](../tests/studio/specs-client/ThermalCosmetics.spec.luau)
+
+Sync `test.project.json` to the confirmed local `tests.rbxlx` Edit document through **PlayersVsC130Tests** on port **34872**. Verify the candidate source and confirm that the document has place and universe IDs of zero. Start the two-client fixture from the Studio MCP Edit context.
+
+```luau
+workspace:SetAttribute("P39LastReport", nil)
+task.spawn(function()
+    local report = game:GetService("StudioTestService")
+        :ExecuteMultiplayerTestAsync(2, { kind = "P39" })
+    workspace:SetAttribute("P39LastReport", game:GetService("HttpService"):JSONEncode(report))
+end)
+return "P39 lobby thermal test started"
+```
+
+Read `workspace:GetAttribute("P39LastReport")` after the test returns to Edit. In the live Server DataModel, the harness writes `P39MultiplayerReport`. For the manual **Server & Clients** route, set `ServerStorage.DevelopmentSettings.ManualHarness` as an attribute to `P39` in Edit, start two actual clients and save `workspace:GetAttribute("ManualP39Report")` from the Server DataModel. Stop the session and clear `ManualHarness` in Edit.
+
+Require three passing cases with two actual clients and passing smoke reports from the server and both clients. The fixture checks the protected waiting avatars, the operator's local treatment at both weapon zooms, and the other client's original lobby finishes. The native server ray from the southeast orbit position into the hall hits `LobbyMainSouthWall`, while the ray from `(490, 5, −23)` to `(500, 5, −23)` passes through the theater doorway. The fixture also checks the protected aim boundary and lobby protection, then returns both players to the lobby and deploys again with their roles swapped. [Server harness](../tests/studio/server/LobbyThermalHarness.luau) · [Client observations](../tests/studio/client/LobbyThermalHarness.luau)
+
+For the rendered comparison, enter solo Operator preview in the local test mapping. Use the same orbit positions, focus, lighting, graphics settings and viewport across captures. At the southeast pose, use an eye of `(216, 140, 288)` and focus of `(360, 0, 66)`. At the northeast pose, use `(216, 140, −288)` and `(360, 0, −66)`. Place an R15 model tagged `ThermalTarget` at the recorded exposed position for each pose. In the Studio Client context, pin the camera using the controller's orbit frame so the weapon still supplies its own FOV. This example uses the southeast pose.
+
+```luau
+local players = game:GetService("Players")
+local runService = game:GetService("RunService")
+local controller = require(players.LocalPlayer.PlayerScripts.Client.ThermalCameraController)
+local focus = Vector3.new(360, 0, 66)
+local pose = assert(controller.frame(Vector3.new(216, 140, 288), focus))
+
+runService:BindToRenderStep("LobbyThermalComparison", Enum.RenderPriority.Last.Value, function()
+    local camera = workspace.CurrentCamera
+    camera.CFrame = pose
+    camera.Focus = CFrame.new(focus)
+end)
+```
+
+Use **1** and **2** for the 30° and 40° captures. Compare the roof, wall, nearby terrain and exposed target using the recorded same-pose pixel rectangles. Run the baseline from the saved pre-change revision. The northeast supplemental control uses the candidate with the three lobby thermal attributes removed on the local client before reentering Operator preview. Exit the preview and verify the settled bust, red pedestal and theater doorway at the recorded interior pose. Unbind `LobbyThermalComparison` in the Client DataModel after capturing, then stop the disposable Play session to clear the fixture. Save the screenshots and measurements alongside the separate two-client report. [Camera settings and sample rectangles](evidence/p39/rendered-comparison.json) · [P39 acceptance criteria](../plans/39-lobby-thermal.md#work-and-acceptance)
 
 ## Run the P05 gunship combat harness
 

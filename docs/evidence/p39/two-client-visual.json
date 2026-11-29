@@ -1,0 +1,79 @@
+{
+  "commit": "1b35dab96c5d7c9c9349ca79a052994b10c2eff5",
+  "command": "StudioTestService:ExecuteMultiplayerTestAsync(2, { kind = 'P39Visual', label = 'candidate-desktop' })",
+  "context": "Disposable visual fixture using normal Studio Start controls and real Active gameplay. Ground avatar was positioned inside combat bounds to be visible as the white target. Camera poses were pinned independently on the two actual clients to review the outside and the interior during the same round. The operator avatar remained in the protected lobby. The tester hid chat before the final operator capture.",
+  "ok": true,
+  "version": "0.748.0.7481526",
+  "label": "candidate-desktop",
+  "readiness": {
+    "-1": {
+      "errors": 0,
+      "skipped": 0,
+      "passed": 30,
+      "userId": -1,
+      "environment": "Studio",
+      "seed": 1,
+      "suite": "P01-client",
+      "failed": 0,
+      "discovered": 30
+    },
+    "-2": {
+      "errors": 0,
+      "skipped": 0,
+      "passed": 30,
+      "userId": -2,
+      "environment": "Studio",
+      "seed": 1,
+      "suite": "P01-client",
+      "failed": 0,
+      "discovered": 30
+    }
+  },
+  "smoke": {
+    "errors": 0,
+    "skipped": 0,
+    "passed": 224,
+    "clientCount": 2,
+    "environment": "Studio",
+    "seed": 1,
+    "suite": "P01-server",
+    "failed": 0,
+    "discovered": 224
+  },
+  "clients": {
+    "-1": {
+      "camera": "216, 140, 288, 0.718246281, -0.502737761, -0.481016576, 0.695247412, 0.545829535, 0.467655003, 0.0274452846, -0.670316994, 0.741567194",
+      "phase": "Active",
+      "userId": -1,
+      "cap": "0.329412, 0.054902, 0.0666667",
+      "root": "520, 3, -15",
+      "role": "Gunship",
+      "keyEnabled": false,
+      "fov": 30,
+      "viewport": "1081, 653",
+      "thermal": true,
+      "whiteTargets": 1,
+      "roundId": 1
+    },
+    "-2": {
+      "camera": "539, 6.19999981, 10, 0.644135714, 0.0246225689, 0.764514804, 0, 0.999481738, -0.0321901031, -0.764911175, 0.0207347944, 0.643801928",
+      "phase": "Active",
+      "userId": -2,
+      "cap": "0.862745, 0.145098, 0.176471",
+      "root": "278, 2.9980251789093018, 139",
+      "role": "Ground",
+      "keyEnabled": true,
+      "fov": 72,
+      "viewport": "1081, 653",
+      "thermal": false,
+      "whiteTargets": 0,
+      "roundId": 1
+    }
+  },
+  "actualPlayers": 2,
+  "cleanup": {
+    "edit": true,
+    "artifactsRestored": true,
+    "manualSelectorCleared": true
+  }
+}
