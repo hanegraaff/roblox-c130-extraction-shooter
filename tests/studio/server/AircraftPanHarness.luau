@@ -64,7 +64,6 @@ function Harness.run(arrivalRegression: boolean?, finish: ((Report) -> ())?)
         automaticDeployment = false,
         minimumPlayers = 2,
         durationSeconds = 600,
-        lobbySeconds = 0,
         deploymentSeconds = 25,
         resultsSeconds = 4, -- Gives the actual client time to acknowledge its Results view.
         seed = 1,

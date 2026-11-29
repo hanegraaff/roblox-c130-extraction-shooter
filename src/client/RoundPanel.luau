@@ -342,8 +342,6 @@ function RoundPanel.new(
 
                 local active = phase == "Active"
                 local serverSeconds = workspace:GetServerTimeNow()
-                local intermission =
-                    PlayerPresentation.remaining(state:GetAttribute("IntermissionUntil"), serverSeconds)
                 local effectScale = PlayerPresentation.intensity(options.effects)
                 local audioPhase = if active and arrival.blocking()
                     then "Scatter"
@@ -441,40 +439,53 @@ function RoundPanel.new(
                     label.Position = UDim2.new(0.5, 0, 0, if touch then 4 else 112)
                     label.Size = UDim2.new(0.5, 0, 0, if touch then 24 else 76)
                     label.TextSize = if touch then 13 else 19
-                    local waiting = "Waiting for "
-                        .. tostring(state:GetAttribute("MinimumPlayers") or "enough")
-                        .. " players"
-                    label.Text = if nextView == "Waiting"
-                        then (if touch then waiting else title .. "\n" .. waiting)
-                        else title
+                    label.Text = title
                 end
                 local reason: string? = nil
-                if view == "Results" or (intermission and intermission > 0) then
+                if view == "Waiting" or view == "Results" or view == "Resetting" then
                     local value = state:GetAttribute("Result")
                     local encoded = if type(value) == "string" then value else nil
                     if encoded ~= seenResult then
                         seenResult = encoded
                         result = if encoded then readResult(encoded) else nil
                     end
-                    if result and result.roundId == roundId then
+                    local showResult = result and result.roundId == roundId
+                    if showResult and result then
                         reason = result.reason
                     end
-                    label.Text = PlayerPresentation.resultText(result, roundId)
-                    if intermission and intermission > 0 then
-                        if not touch then
-                            label.Size = UDim2.new(0.82, 0, 0, 100)
-                        end
-                        label.Text ..= string.format(
-                            "\nIntermission  %d:%02d",
+                    local intermissionId = state:GetAttribute("IntermissionId")
+                    local intermission = if type(intermissionId) == "number" and intermissionId > 0
+                        then PlayerPresentation.remaining(
+                            state:GetAttribute("IntermissionUntil"),
+                            serverSeconds
+                        )
+                        else nil
+                    local lobbyCount = state:GetAttribute("LobbyPlayerCount")
+                    local minimum = state:GetAttribute("MinimumPlayers")
+                    local waiting = if type(lobbyCount) == "number" and type(minimum) == "number"
+                        then string.format("Waiting for players  %d/%d", lobbyCount, minimum)
+                        else "Waiting for players"
+                    local detail = waiting
+                    if state:GetAttribute("DeploymentRequested") == true or intermission == 0 then
+                        detail = "Preparing deployment"
+                    elseif intermission then
+                        detail = string.format(
+                            "Intermission  %d:%02d",
                             math.floor(intermission / 60),
                             intermission % 60
                         )
                     end
+                    local hasResult = showResult or view == "Results"
+                    label.Text = if hasResult
+                        then PlayerPresentation.resultText(result, roundId) .. "\n" .. detail
+                        else detail
+                    if hasResult and not touch then
+                        label.Size = UDim2.new(0.82, 0, 0, 100)
+                    end
                     if touch then
                         label.AnchorPoint = Vector2.new(0.5, 0)
                         label.Position = UDim2.new(0.5, 0, 0, 4)
-                        label.Size =
-                            UDim2.new(0.62, 0, 0, if intermission and intermission > 0 then 58 else 42)
+                        label.Size = UDim2.new(0.62, 0, 0, if hasResult then 58 else 24)
                         label.TextSize = 13
                         label.TextWrapped = true
                     end

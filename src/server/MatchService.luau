@@ -3,6 +3,7 @@
     MatchService: server-only deterministic round/roster owner. Depends on RoleService,
     RoundRules and an injected monotonic clock. No Instances, transport or yielding.
     All queued work carries round IDs. State leaves this module only as fresh snapshots.
+    One population-gated countdown serves the first match and every replay.
     Ready deployments start the Ground scatter clock separately from combat.
     The adapter submits damage in step. Deadline, damage, outcomes and cleanup use
     one captured server time; departures become competitive facts after damage.
@@ -28,13 +29,17 @@ export type Member = {
     sequence: number,
 }
 -- Round IDs never repeat within one owner; revisions increase on accepted mutation.
--- DeadlineSeconds holds the current phase's deadline in monotonic server seconds.
+-- Deadlines are monotonic server seconds. Intermission ID and deadline are zero
+-- when no countdown exists. A requested start stays pending while setup is gated.
 export type Snapshot = {
     roundId: number,
     revision: number,
     phase: Phase,
     deadlineSeconds: number,
     intermissionUntil: number,
+    intermissionId: number,
+    lobbyPlayerCount: number,
+    deploymentRequested: boolean,
     members: { [number]: Member },
     result: Result?,
 }
@@ -59,7 +64,14 @@ export type Adapters = {
 export type Controller = {
     join: (number) -> (),
     leave: (number) -> (),
-    deploy: () -> (boolean, string?),
+    -- Reconciles live minimum edits and countdown state before frame publication.
+    refreshIntermission: (number?) -> (),
+    -- Latches one press by a connected eligible player. The native adapter owns
+    -- character/proximity validation and supplies the bound prompt generation.
+    requestDeployment: (number, number) -> (boolean, string?),
+    -- Tries the shared timer/early-start path. Leaves the roster unlocked while
+    -- the lobby is underfilled or a nonyielding setup readiness check denies it.
+    deploy: (number?) -> (boolean, string?),
     ready: (number, number) -> boolean,
     -- Activates the ready roster and begins scatter (or combat in a zero-length fixture).
     activate: (number?) -> (boolean, string?),
@@ -73,7 +85,7 @@ export type Controller = {
     abort: (number, string) -> boolean,
     step: (((number) -> ())?, number?) -> (),
     beginReset: () -> boolean,
-    -- Normal cleanup retains the result/deadline. Runtime teardown alone clears them.
+    -- Normal cleanup retains the result and any current countdown.
     finishReset: (boolean?) -> boolean,
     command: (number, unknown) -> (boolean, string?),
     snapshot: () -> Snapshot,
@@ -100,6 +112,9 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
         phase = "Lobby",
         deadlineSeconds = 0,
         intermissionUntil = 0,
+        intermissionId = 0,
+        lobbyPlayerCount = 0,
+        deploymentRequested = false,
         members = {},
         result = nil,
     }
@@ -114,6 +129,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
     local removedCharacters: { [number]: boolean } = {}
     local lastNow = -math.huge
     local damageSeconds: number? = nil
+    local intermissionSerial = 0
     local service: Controller
     local function now(atSeconds: number?): number
         local value = damageSeconds or atSeconds or adapters.now()
@@ -129,6 +145,31 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
     end
     local function changed()
         state.revision += 1
+    end
+    local function minimumPlayers(): number
+        return if adapters.minimumPlayers then adapters.minimumPlayers() else settings.minimumPlayers
+    end
+    local function clearIntermission()
+        state.intermissionId = 0
+        state.intermissionUntil = 0
+        state.deploymentRequested = false
+    end
+    local function refreshIntermission(atSeconds: number?)
+        if state.phase ~= "Lobby" and state.phase ~= "Results" and state.phase ~= "Resetting" then
+            return
+        end
+        if state.lobbyPlayerCount < minimumPlayers() then
+            if state.intermissionId ~= 0 then
+                clearIntermission()
+                changed()
+            end
+        elseif state.intermissionId == 0 then
+            local waitSeconds = if adapters.intermission then adapters.intermission() else intermissionSeconds
+            intermissionSerial += 1
+            state.intermissionId = intermissionSerial
+            state.intermissionUntil = now(atSeconds) + waitSeconds
+            changed()
+        end
     end
     local function transition(phase: Phase): boolean
         if not RoundRules.canTransition(state.phase, phase) then
@@ -153,8 +194,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             return false
         end
         state.result = result
-        local waitSeconds = if adapters.intermission then adapters.intermission() else intermissionSeconds
-        state.intermissionUntil = if waitSeconds > 0 then now(atSeconds) + waitSeconds else 0
+        refreshIntermission(atSeconds)
         table.clear(departingGround)
         table.clear(removedCharacters)
         for _, member in state.members do
@@ -192,6 +232,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
         table.clear(removedCharacters)
         state.deadlineSeconds = 0
         transition("Lobby")
+        refreshIntermission(nil)
     end
     local function snapshot(): Snapshot
         local members: { [number]: Member } = {}
@@ -204,6 +245,9 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             phase = state.phase,
             deadlineSeconds = state.deadlineSeconds,
             intermissionUntil = state.intermissionUntil,
+            intermissionId = state.intermissionId,
+            lobbyPlayerCount = state.lobbyPlayerCount,
+            deploymentRequested = state.deploymentRequested,
             members = members,
             result = if state.result then table.clone(state.result) else nil,
         }
@@ -214,6 +258,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
                 return
             end
             connected[id] = true
+            state.lobbyPlayerCount += 1
             waited[id] = waited[id] or 0
             local member = state.members[id]
             if member then
@@ -230,12 +275,14 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
                 }
             end
             changed()
+            refreshIntermission(nil)
         end,
         leave = function(id)
             if not connected[id] then
                 return
             end
             connected[id] = nil
+            state.lobbyPlayerCount -= 1
             local member = state.members[id]
             if member then
                 member.connected = false
@@ -255,14 +302,45 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             changed()
             if state.phase == "Deploying" and member and member.role ~= "Spectator" then
                 cancelDeployment()
+            else
+                refreshIntermission(nil)
             end
         end,
-        deploy = function()
+        refreshIntermission = refreshIntermission,
+        requestDeployment = function(id, intermissionId)
+            if
+                state.phase ~= "Lobby"
+                or intermissionId == 0
+                or intermissionId ~= state.intermissionId
+                or not connected[id]
+                or state.lobbyPlayerCount < minimumPlayers()
+                or state.deploymentRequested
+            then
+                return false, "unauthorized or stale deployment request"
+            end
+            state.deploymentRequested = true
+            changed()
+            return true, nil
+        end,
+        deploy = function(atSeconds)
             if state.phase ~= "Lobby" then
                 return false, "not in lobby"
             end
-            if state.intermissionUntil > 0 and now() < state.intermissionUntil then
+            refreshIntermission(atSeconds)
+            local intermissionId = state.intermissionId
+            if intermissionId == 0 then
+                return false, "insufficient eligible players"
+            end
+            if not state.deploymentRequested and now(atSeconds) < state.intermissionUntil then
                 return false, "intermission has not elapsed"
+            end
+            if adapters.beforeDeployment and not adapters.beforeDeployment() then
+                return false, "deployment setup is not ready"
+            end
+            -- A setup adapter may adopt a refreshed minimum before locking roles.
+            refreshIntermission(atSeconds)
+            if state.intermissionId ~= intermissionId then
+                return false, "intermission changed while preparing deployment"
             end
             local candidates: { { userId: number, waitedRounds: number } } = {}
             for id in connected do
@@ -270,15 +348,12 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             end
             local assignment, reason = RoleService.assign(
                 candidates,
-                if adapters.minimumPlayers then adapters.minimumPlayers() else settings.minimumPlayers,
+                minimumPlayers(),
                 previousOperator,
                 (settings.seed + state.roundId) % 2147483648
             )
             if not assignment then
                 return false, reason
-            end
-            if adapters.beforeDeployment and not adapters.beforeDeployment() then
-                return false, "refreshing balance settings"
             end
             roundDuration = if adapters.captureDuration
                 then adapters.captureDuration()
@@ -287,7 +362,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             table.clear(state.members)
             state.result = nil
             state.deadlineSeconds = 0
-            state.intermissionUntil = 0
+            clearIntermission()
             aircraftDestroyed = false
             aircraftCredit = nil
             for _, candidate in candidates do
@@ -464,9 +539,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             end
             table.clear(state.members)
             if teardown then
-                state.intermissionUntil = 0
-            end
-            if state.intermissionUntil == 0 then
+                clearIntermission()
                 state.result = nil
             end
             state.deadlineSeconds = 0
@@ -476,7 +549,11 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
                 changed()
                 return true
             end
-            return transition("Lobby")
+            local enteredLobby = transition("Lobby")
+            if not teardown then
+                refreshIntermission(nil)
+            end
+            return enteredLobby
         end,
         command = function(id, value)
             if type(value) ~= "table" then

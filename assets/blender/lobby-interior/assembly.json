@@ -99,6 +99,178 @@
     29,
     0
   ],
+  "deploy_pedestal": {
+    "floor_pivot_blender": [
+      0,
+      -10.45,
+      0
+    ],
+    "front_blender": [
+      0,
+      1,
+      0
+    ],
+    "anchor_blender": [
+      0,
+      -9.729999999999999,
+      4.32
+    ],
+    "pieces": [
+      {
+        "name": "P36_DeployFoot",
+        "shape": "Block",
+        "center_blender": [
+          0,
+          -10.45,
+          0.17
+        ],
+        "size_studs": [
+          3.2,
+          2.85,
+          0.34
+        ],
+        "finish": "DarkEnamel",
+        "srgb": "1d3035",
+        "roblox_material": "SmoothPlastic"
+      },
+      {
+        "name": "P36_DeployFootTrim",
+        "shape": "Block",
+        "center_blender": [
+          0,
+          -10.45,
+          0.37
+        ],
+        "size_studs": [
+          2.95,
+          2.6,
+          0.12
+        ],
+        "finish": "SatinBrass",
+        "srgb": "b38b49",
+        "roblox_material": "Metal"
+      },
+      {
+        "name": "P36_DeployColumn",
+        "shape": "Block",
+        "center_blender": [
+          0,
+          -10.45,
+          1.83
+        ],
+        "size_studs": [
+          2.45,
+          2.06,
+          2.8
+        ],
+        "finish": "DarkEnamel",
+        "srgb": "1d3035",
+        "roblox_material": "SmoothPlastic"
+      },
+      {
+        "name": "P36_DeployFacePlaque",
+        "shape": "Block",
+        "center_blender": [
+          0,
+          -9.4,
+          2.56
+        ],
+        "size_studs": [
+          1.55,
+          0.06,
+          0.47
+        ],
+        "finish": "SatinBrass",
+        "srgb": "b38b49",
+        "roblox_material": "Metal"
+      },
+      {
+        "name": "P36_DeployTop",
+        "shape": "Block",
+        "center_blender": [
+          0,
+          -10.45,
+          3.32
+        ],
+        "size_studs": [
+          2.9,
+          2.48,
+          0.24
+        ],
+        "finish": "SatinBrass",
+        "srgb": "b38b49",
+        "roblox_material": "Metal"
+      },
+      {
+        "name": "P36_DeployCollar",
+        "shape": "Cylinder",
+        "center_blender": [
+          0,
+          -10.45,
+          3.57
+        ],
+        "size_studs": [
+          1.62,
+          1.62,
+          0.26
+        ],
+        "finish": "DarkEnamel",
+        "srgb": "1d3035",
+        "roblox_material": "SmoothPlastic"
+      },
+      {
+        "name": "P36_DeployStem",
+        "shape": "Cylinder",
+        "center_blender": [
+          0,
+          -10.45,
+          3.76
+        ],
+        "size_studs": [
+          0.91,
+          0.91,
+          0.18
+        ],
+        "finish": "SignalRed",
+        "srgb": "dc252d",
+        "roblox_material": "SmoothPlastic"
+      },
+      {
+        "name": "P36_DeployCap",
+        "shape": "Cylinder",
+        "center_blender": [
+          0,
+          -10.45,
+          3.94
+        ],
+        "size_studs": [
+          1.91,
+          1.91,
+          0.22
+        ],
+        "finish": "SignalRed",
+        "srgb": "dc252d",
+        "roblox_material": "SmoothPlastic"
+      },
+      {
+        "name": "P36_DeployCrown",
+        "shape": "Ball",
+        "center_blender": [
+          0,
+          -10.45,
+          4.03
+        ],
+        "size_studs": [
+          1.91,
+          1.91,
+          0.42
+        ],
+        "finish": "SignalRed",
+        "srgb": "dc252d",
+        "roblox_material": "SmoothPlastic"
+      }
+    ]
+  },
   "collision_guidance": "Use continuous finished floor slabs and three room shells. Keep both modeled openings through all layers; reserve the central aisle and passages. Build obstacle proxies for dais, benches, seats and television console at P22 import.",
   "review_guides": {
     "avatar_body_studs": [

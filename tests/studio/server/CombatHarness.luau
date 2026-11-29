@@ -76,7 +76,6 @@ function CombatHarness.run(finish: ((Report) -> ())?, sandbreakThermal: boolean?
             -- The P19 matrix exercises separate M102 reload/contact cycles
             -- and allows bounded searches as the live aircraft orbits.
             durationSeconds = 240,
-            lobbySeconds = 0,
             deploymentSeconds = 25,
             resultsSeconds = 10,
             seed = 1,

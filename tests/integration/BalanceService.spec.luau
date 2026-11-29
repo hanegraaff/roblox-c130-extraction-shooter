@@ -11,11 +11,102 @@ local AircraftHealth = (
         then require(game:GetService("ServerScriptService").Server.AircraftHealth)
         else loadModule("../../src/server/AircraftHealth")
 ) :: typeof(require(game:GetService("ServerScriptService").Server.AircraftHealth))
+local MatchService = (
+    if script
+        then require(game:GetService("ServerScriptService").Server.MatchService)
+        else loadModule("../../src/server/MatchService")
+) :: typeof(require(game:GetService("ServerScriptService").Server.MatchService))
 return function(test: (string, () -> ()) -> (), raw: unknown)
     local api = raw :: API
     local function online(): boolean
         return true
     end
+    test(
+        "P36 saved minimum and time edits reach a waiting lobby without rewriting its current countdown",
+        function()
+            local stored: unknown = nil
+            local balance = api.new({
+                read = function()
+                    return stored
+                end,
+                update = function(change)
+                    local nextValue = change(stored)
+                    if nextValue ~= nil then
+                        stored = nextValue
+                    end
+                    return nextValue
+                end,
+            })
+            local seconds = 100
+            local match = MatchService.new({ minimumPlayers = 2, durationSeconds = 600, seed = 1 }, {
+                now = function()
+                    return seconds
+                end,
+                releaseLife = function() end,
+                minimumPlayers = function()
+                    return balance.latest().settings.minimumPlayers
+                end,
+                intermission = function()
+                    return balance.latest().settings.intermission
+                end,
+                captureDuration = function()
+                    balance.capture()
+                    return balance.round().settings.roundDuration
+                end,
+            })
+            local function apply(minimum: number, intermission: number)
+                local live = balance.latest()
+                local values = table.clone(live.settings)
+                values.minimumPlayers = minimum
+                values.intermission = intermission
+                local request = assert(Record.request({
+                    action = "saveAndApply",
+                    revision = live.revision,
+                    name = "Lobby settings",
+                    settings = values,
+                }))
+                assert(balance.write(request, 1, 1, online))
+                match.refreshIntermission()
+            end
+
+            apply(3, 30)
+            match.join(1)
+            match.join(2)
+            assert(match.snapshot().intermissionId == 0, "preset minimum was ignored")
+            apply(2, 30)
+            local first = match.snapshot()
+            assert(
+                first.intermissionUntil == 130 and first.intermissionId > 0,
+                "first saved duration missing"
+            )
+            seconds = 106
+            apply(2, 10)
+            assert(match.snapshot().intermissionUntil == 130, "duration edit changed established clock")
+            apply(3, 10)
+            assert(match.snapshot().intermissionId == 0, "raised minimum failed to cancel the clock")
+            seconds = 108
+            apply(2, 10)
+            local fresh = match.snapshot()
+            assert(
+                fresh.intermissionId > first.intermissionId and fresh.intermissionUntil == 118,
+                "replacement countdown ignored latest duration"
+            )
+            seconds = 118
+            assert(
+                match.deploy() and balance.round().activeRevision == balance.latest().activeRevision,
+                "deployment did not capture live settings"
+            )
+            assert(match.ready(1, 1) and match.ready(2, 1) and match.activate(), "fixture did not activate")
+            apply(2, 20)
+            assert(balance.round().settings.intermission == 10, "edit leaked into deployed preset")
+            assert(match.abort(1, "FixtureResult"))
+            local replay = match.snapshot()
+            assert(
+                replay.intermissionUntil == 138 and replay.result and replay.result.reason == "FixtureResult",
+                "replay countdown and committed result did not coexist"
+            )
+        end
+    )
     test("Updated Production Settings persist under the same name and apply on deployment", function()
         local stored: unknown = nil
         local storage = {

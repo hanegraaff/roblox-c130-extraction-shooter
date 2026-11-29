@@ -17,6 +17,8 @@ export type Controller = {
     request: (string, string, number) -> (),
     -- Releases the current Ground body after the roster is ready.
     releaseGround: (number) -> (),
+    -- Returns the live root of the owner's current, fully placed lobby avatar.
+    lobbyRoot: () -> BasePart?,
     clear: () -> (),
     stop: () -> (),
     resources: () -> { connections: number, spawnTasks: number },
@@ -36,10 +38,12 @@ function CharacterOwner.new(
     local desired: Request? = nil
     local lobbyRetryAt = 0
     local loading = false
+    local lobbyCharacter: Model? = nil
     local connections: { RBXScriptConnection } = {}
     local lease = HttpService:GenerateGUID(false)
     local owner: Controller
     local function clearExisting()
+        lobbyCharacter = nil
         for _, connection in connections do
             connection:Disconnect()
         end
@@ -57,6 +61,22 @@ function CharacterOwner.new(
     end
     owner = {
         clear = clear,
+        lobbyRoot = function()
+            local character = lobbyCharacter
+            if
+                not running
+                or not character
+                or not desired
+                or desired.role ~= "Waiting"
+                or character ~= player.Character
+                or not character:IsDescendantOf(workspace)
+            then
+                return nil
+            end
+            local humanoid = character:FindFirstChildOfClass("Humanoid")
+            local root = character:FindFirstChild("HumanoidRootPart")
+            return if humanoid and humanoid.Health > 0 and root and root:IsA("BasePart") then root else nil
+        end,
         releaseGround = function(roundId)
             local request = desired
             if not running or not request or request.roundId ~= roundId or request.role ~= "Ground" then
@@ -180,6 +200,9 @@ function CharacterOwner.new(
                         protection.Name = "StationProtection"
                         protection.Visible = false
                         protection.Parent = character
+                    end
+                    if request.role == "Waiting" then
+                        lobbyCharacter = character
                     end
                     -- A character can disappear without Humanoid.Died (for
                     -- example an explicit reset/removal or a departure). A

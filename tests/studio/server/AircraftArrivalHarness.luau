@@ -97,7 +97,6 @@ function AircraftArrivalHarness.run(automated: boolean, art: boolean?)
             minimumPlayers = 2,
             durationSeconds = defaults.durationSeconds,
             scatterSeconds = defaults.scatterSeconds,
-            lobbySeconds = 0,
             deploymentSeconds = 25,
             resultsSeconds = 2,
             intermissionSeconds = 1,

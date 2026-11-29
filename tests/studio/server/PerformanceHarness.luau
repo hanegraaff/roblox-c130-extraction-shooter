@@ -241,7 +241,6 @@ local function runScenario(rawMode: unknown, rawExpected: unknown, finish: ((Rep
         automaticDeployment = false,
         minimumPlayers = expected,
         durationSeconds = duration,
-        lobbySeconds = 0,
         deploymentSeconds = 25,
         resultsSeconds = 3,
         seed = seed,

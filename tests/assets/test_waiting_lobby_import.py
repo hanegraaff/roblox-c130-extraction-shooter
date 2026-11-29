@@ -104,3 +104,13 @@ class WaitingLobbyImport(unittest.TestCase):
         catalog["paintings"][3]["source_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "bytes differ from approved PNG"):
             stage_import.rehydrate_oil_images(doc, binary, catalog)
+
+    def test_deploy_pedestal_native_catalog_matches_glb_transforms(self):
+        catalog = json.loads((stage_import.SOURCE / "assembly.json").read_text())
+        doc, _ = stage_import.decode_glb(stage_import.EXPORT.read_bytes())
+        pedestal = stage_import.pedestal_meshes(doc, catalog)
+        self.assertEqual(len(pedestal), 9)
+        cap = next(doc["nodes"][index] for index in pedestal if doc["nodes"][index]["name"] == "P36_DeployCap")
+        cap["translation"][2] += 0.1
+        with self.assertRaisesRegex(ValueError, "Deploy Now mesh differs from the native catalog: P36_DeployCap"):
+            stage_import.pedestal_meshes(doc, catalog)

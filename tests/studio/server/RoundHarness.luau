@@ -357,14 +357,13 @@ function RoundHarness.run()
         elseif theaterOnly then 45
         elseif automated then 30
         else 60
-    local runtime, reason = GameRuntime.start({
-        automaticDeployment = automated,
+    -- Keep automatic deployment off during this fixture's client baseline.
+    -- Gameplay state must exist for their protected-avatar readiness checks.
+    local roundSettings: MatchRuntime.Settings = {
+        automaticDeployment = false,
         minimumPlayers = 2,
         durationSeconds = combatSeconds,
         scatterSeconds = if automated then 0 else MatchRuntime.defaults.scatterSeconds,
-        -- The first automated deployment follows actual client smoke readiness.
-        -- This is only a guard against an automatic start during that handshake.
-        lobbySeconds = if automated then 180 else 0,
         deploymentSeconds = 25,
         resultsSeconds = if automated then 2 else 3,
         intermissionSeconds = if productionIntermission
@@ -372,7 +371,8 @@ function RoundHarness.run()
             elseif automated then 10
             else nil,
         seed = 1,
-    })
+    }
+    local runtime, reason = GameRuntime.start(roundSettings)
     assert(runtime, reason)
     game:BindToClose(runtime.stop)
     if not automated then
@@ -398,25 +398,6 @@ function RoundHarness.run()
         end
         table.sort(parts)
         return table.concat(parts, "|")
-    end
-    local initialMap = mapSignature()
-    local lobbyStation = workspace.World.Battlefield.LobbyStation
-    local theaterFloor =
-        assert(lobbyStation:FindFirstChild("LobbyFloorTheater", true), "theater floor missing")
-    local initialConnections = 0
-    -- Change real map Instances so an unchanged signature after reset proves rebuild,
-    -- rather than merely observing a map which was never modified.
-    local function perturbMap()
-        local cover = workspace.World.Battlefield.Breakable:GetChildren()[1]
-        assert(cover, "missing breakable reset fixture")
-        cover:Destroy()
-        local debris = Instance.new("Part")
-        debris.Name = "P03TransientResetFixture"
-        debris.Anchored = true
-        debris.CanCollide = false
-        debris.Position = Vector3.new(0, 200, 0)
-        debris.Parent = workspace.World.Battlefield
-        assert(mapSignature() ~= initialMap, "map fixture failed to change geometry")
     end
     local clients = Players:GetPlayers()
     local peakClientCount = #clients
@@ -444,6 +425,25 @@ function RoundHarness.run()
         end
     )
     testRemote.Parent = ReplicatedStorage
+    local initialMap = mapSignature()
+    local lobbyStation = workspace.World.Battlefield.LobbyStation
+    local theaterFloor =
+        assert(lobbyStation:FindFirstChild("LobbyFloorTheater", true), "theater floor missing")
+    local initialConnections = 0
+    -- Change real map Instances so an unchanged signature after reset proves rebuild,
+    -- rather than merely observing a map which was never modified.
+    local function perturbMap()
+        local cover = workspace.World.Battlefield.Breakable:GetChildren()[1]
+        assert(cover, "missing breakable reset fixture")
+        cover:Destroy()
+        local debris = Instance.new("Part")
+        debris.Name = "P03TransientResetFixture"
+        debris.Anchored = true
+        debris.CanCollide = false
+        debris.Position = Vector3.new(0, 200, 0)
+        debris.Parent = workspace.World.Battlefield
+        assert(mapSignature() ~= initialMap, "map fixture failed to change geometry")
+    end
     local function check(name: string, callback: () -> ())
         local ok, message = pcall(function()
             callback()
@@ -547,7 +547,13 @@ function RoundHarness.run()
                 end
                 return true
             end, "all initial clients completed their smoke suites", 90)
-            assert(runtime.rounds.match.deploy(), "first deployment rejected after client smoke")
+            local match = runtime.rounds.match
+            local intermissionId = match.snapshot().intermissionId
+            assert(
+                match.requestDeployment(clients[1].UserId, intermissionId),
+                "first deployment rejected after client smoke"
+            )
+            roundSettings.automaticDeployment = true
             local state = activeAfter(0)
             firstRound = state.roundId
             local operator, ground = roles(state)
@@ -678,7 +684,7 @@ function RoundHarness.run()
                 local deadline = result.intermissionUntil
                 assert(
                     deadline > workspace:GetServerTimeNow() + 90,
-                    "production countdown did not start at result"
+                    "production replay countdown did not start for the full eligible lobby"
                 )
                 assert(
                     not runtime.rounds.match.deploy(),

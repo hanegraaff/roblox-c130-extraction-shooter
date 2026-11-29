@@ -132,7 +132,6 @@ function Session.start(initial: GameRuntime.Controller, scatterSeconds: number?)
                     minimumPlayers = 2,
                     durationSeconds = durationSeconds,
                     scatterSeconds = scatterSeconds or MatchRuntime.defaults.scatterSeconds,
-                    lobbySeconds = 0,
                     deploymentSeconds = 25,
                     resultsSeconds = 3,
                     seed = seed,

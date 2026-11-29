@@ -13,7 +13,7 @@ from functools import lru_cache
 from p17_native_meshes import PAYLOAD_FIELDS, decode_payload, float32_vector
 from radar_outpost.prepare_import import thermal_structure_names
 from lobby_interior.prepare_collision import CATALOG as LOBBY_CATALOG, OUTPUT as LOBBY_COLLISION, collision_model
-from lobby_interior.stage_import import approved_inputs, decode_glb, digest, embedded_color, rehydrate_oil_images
+from lobby_interior.stage_import import approved_inputs, decode_glb, digest, embedded_color, pedestal_meshes, rehydrate_oil_images
 
 ROOT = Path(__file__).resolve().parent.parent
 LOBBY_STATION = "Workspace/World/Battlefield/LobbyStation"
@@ -150,9 +150,10 @@ def approved_lobby_art() -> dict[str, tuple[str, str | None]]:
     (bust_root,) = [node for node in nodes if node["name"] == "Lobby Bust · base center"]
     bust_parts = set(bust_root["children"])
     portrait_names = {painting["canvas"] for painting in catalog["paintings"]}
+    pedestal_parts = pedestal_meshes(doc, catalog)
     expected = {}
     for index, node in enumerate(nodes):
-        if "mesh" not in node:
+        if "mesh" not in node or index in pedestal_parts:
             continue
         name = node["name"]
         (primitive,) = doc["meshes"][node["mesh"]]["primitives"]
@@ -391,11 +392,23 @@ def check_authored_geometry(path: Path) -> int:
                 expected_shape = {"Block": "1", "Ball": "0", "Cylinder": "2"}[properties.get("Shape", "Block")]
                 if item.findtext("Properties/token[@name='shape']", "1") != expected_shape:
                     raise RuntimeError(f"Authored shape reconstruction mismatch: {full}")
+            if "/DeployPedestal/DeployPedestalArt/" in full:
+                expected_color = int.from_bytes(bytes(round(channel * 255) for channel in properties["Color"]), "big")
+                actual_color = int(item.findtext("Properties/Color3uint8[@name='Color3uint8']", "0"))
+                material = {"SmoothPlastic": "272", "Metal": "1088"}[properties["Material"]]
+                if (actual_color & 0xFFFFFF) != expected_color or item.findtext(
+                    "Properties/token[@name='Material']"
+                ) != material or float(item.findtext("Properties/float[@name='Transparency']", "1")) != 0:
+                    raise RuntimeError(f"Deploy pedestal finish reconstruction mismatch: {full}")
             count += 1
         if source["ClassName"] == "Attachment" and full.startswith("ServerStorage/Assets/DepotLauncher/"):
             actual = numeric_property(item, "CoordinateFrame", "CFrame", CFRAME_COMPONENTS, full)
             if any(abs(a - b) > 1e-4 for a, b in zip(actual, source["Properties"]["CFrame"])):
                 raise RuntimeError(f"Depot launcher attachment reconstruction mismatch: {full}")
+        if source["ClassName"] == "Attachment" and full.endswith("/DeployPedestal/DeployNowAnchor"):
+            actual = numeric_property(item, "CoordinateFrame", "CFrame", CFRAME_COMPONENTS, full)
+            if any(abs(a - b) > 1e-4 for a, b in zip(actual, source["Properties"]["CFrame"])):
+                raise RuntimeError(f"Deploy pedestal attachment reconstruction mismatch: {full}")
         if source["ClassName"] == "SurfaceAppearance":
             check_surface_material(item, source, full)
         for child in source.get("Children", []):

@@ -104,7 +104,6 @@ function Harness.run()
         automaticDeployment = false,
         minimumPlayers = 2,
         durationSeconds = 600,
-        lobbySeconds = 0,
         deploymentSeconds = 25,
         resultsSeconds = 1,
         seed = 1,

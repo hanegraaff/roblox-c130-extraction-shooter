@@ -17,6 +17,7 @@ local CharacterOwner = require(script.Parent.CharacterOwner)
 local Config = require(ReplicatedStorage.Shared.Config)
 local RateLimit = require(ReplicatedStorage.Shared.RateLimit)
 local BalanceRuntime = require(script.Parent.BalanceRuntime)
+local LobbyDeploymentPrompt = require(script.Parent.LobbyDeploymentPrompt)
 local MatchRuntime = {}
 
 -- Times are monotonic server-clock seconds. Test-only callers may shorten these settings.
@@ -25,7 +26,6 @@ export type Settings = {
     minimumPlayers: number,
     durationSeconds: number,
     scatterSeconds: number?,
-    lobbySeconds: number,
     deploymentSeconds: number,
     resultsSeconds: number,
     intermissionSeconds: number?,
@@ -36,7 +36,6 @@ MatchRuntime.defaults = table.freeze({
     minimumPlayers = Config.defaults.minPlayers,
     durationSeconds = Config.defaults.roundDurationSeconds,
     scatterSeconds = 20,
-    lobbySeconds = 8,
     deploymentSeconds = 15,
     resultsSeconds = 5,
     intermissionSeconds = 120,
@@ -65,10 +64,7 @@ function MatchRuntime.new(
         settings.automaticDeployment == nil or type(settings.automaticDeployment) == "boolean",
         "invalid deployment mode"
     )
-    assert(
-        settings.lobbySeconds >= 0 and settings.deploymentSeconds > 0 and settings.resultsSeconds >= 0,
-        "invalid phase durations"
-    )
+    assert(settings.deploymentSeconds > 0 and settings.resultsSeconds >= 0, "invalid phase durations")
     local running = false
     local folder: Folder? = nil
     local connections: { RBXScriptConnection } = {}
@@ -83,10 +79,10 @@ function MatchRuntime.new(
     local lastRevision = -1
     local collisionOwned = false
     local function minimumPlayers(): number
-        if balance and balance.latest().activeRevision > 0 then
-            return balance.latest().settings.minimumPlayers
-        end
-        return settings.minimumPlayers
+        local saved = if balance then balance.latest() else nil
+        return if saved and saved.activeRevision > 0
+            then saved.settings.minimumPlayers
+            else settings.minimumPlayers
     end
     local match = MatchService.new(settings, {
         minimumPlayers = minimumPlayers,
@@ -101,10 +97,10 @@ function MatchRuntime.new(
             return settings.durationSeconds
         end,
         intermission = function()
-            if balance and balance.latest().activeRevision > 0 then
-                return balance.latest().settings.intermission
-            end
-            return settings.intermissionSeconds or 0
+            local saved = if balance then balance.latest() else nil
+            return if saved and saved.activeRevision > 0
+                then saved.settings.intermission
+                else settings.intermissionSeconds or 0
         end,
         now = function()
             return workspace:GetServerTimeNow()
@@ -126,6 +122,10 @@ function MatchRuntime.new(
             end
         end,
     })
+    local deployPrompt = LobbyDeploymentPrompt.new(function(player)
+        local owner = owners[player]
+        return if owner then owner.characters.lobbyRoot() else nil
+    end, match.requestDeployment)
     local function disconnect(list: { RBXScriptConnection })
         for _, connection in list do
             connection:Disconnect()
@@ -167,6 +167,9 @@ function MatchRuntime.new(
         status:SetAttribute("Phase", state.phase)
         status:SetAttribute("DeadlineSeconds", state.deadlineSeconds)
         status:SetAttribute("IntermissionUntil", state.intermissionUntil)
+        status:SetAttribute("IntermissionId", state.intermissionId)
+        status:SetAttribute("LobbyPlayerCount", state.lobbyPlayerCount)
+        status:SetAttribute("DeploymentRequested", state.deploymentRequested)
         status:SetAttribute("Winner", if state.result then state.result.winner else "")
         status:SetAttribute("Reason", if state.result then state.result.reason else "")
         if state.result then
@@ -213,6 +216,13 @@ function MatchRuntime.new(
             assert(team, "runtime teams missing")
             player.Team = team
         end
+        deployPrompt.sync(
+            if state.phase == "Lobby"
+                    and not state.deploymentRequested
+                    and settings.automaticDeployment ~= false
+                then state.intermissionId
+                else 0
+        )
         -- Revision is written last as the presentation commit marker.
         status:SetAttribute("Revision", state.revision)
         lastRevision = state.revision
@@ -290,6 +300,7 @@ function MatchRuntime.new(
         if not running then
             return
         end
+        match.refreshIntermission(time)
         local state = match.snapshot()
         if state.phase ~= phase then
             syncPhase(time)
@@ -297,16 +308,8 @@ function MatchRuntime.new(
             state = match.snapshot()
         end
         local elapsed = time - phaseStarted
-        if
-            state.phase == "Lobby"
-            and settings.automaticDeployment ~= false
-            and (
-                if state.intermissionUntil > 0
-                    then time >= state.intermissionUntil
-                    else elapsed >= settings.lobbySeconds
-            )
-        then
-            match.deploy()
+        if state.phase == "Lobby" and settings.automaticDeployment ~= false then
+            match.deploy(time)
         elseif state.phase == "Deploying" then
             local active = match.activate(time)
             if not active and elapsed >= settings.deploymentSeconds then
@@ -337,6 +340,7 @@ function MatchRuntime.new(
         end
         running = false
         disconnect(connections)
+        deployPrompt.clear()
         local state = match.snapshot()
         if state.phase == "Deploying" or state.phase == "Scatter" or state.phase == "Active" then
             match.abort(state.roundId, "RuntimeStopped")
@@ -344,7 +348,6 @@ function MatchRuntime.new(
         if match.snapshot().phase == "Results" then
             match.beginReset()
         end
-        match.finishReset(true)
         for player, owner in owners do
             retire(owner.characters)
             match.leave(player.UserId)
@@ -354,6 +357,7 @@ function MatchRuntime.new(
             end
         end
         table.clear(owners)
+        match.finishReset(true)
         for _, team in ownedTeams do
             team:Destroy()
         end
@@ -471,7 +475,7 @@ function MatchRuntime.new(
         end,
         stop = stop,
         resources = function()
-            local count = #connections
+            local count = #connections + deployPrompt.connections()
             local tasks = drainCount() + if restoringAutoLoads then 1 else 0
             for _, owner in owners do
                 local resources = owner.characters.resources()

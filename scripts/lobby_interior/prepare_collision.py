@@ -10,6 +10,11 @@ import json
 import math
 from pathlib import Path
 
+try:
+    from . import pedestal
+except ImportError:
+    import pedestal
+
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "assets/blender/lobby-interior/assembly.json"
 OUTPUT = ROOT / "assets/imports/lobby-interior/LobbyCollision.model.json"
@@ -157,12 +162,41 @@ def folder(name, items):
     return {"Name": name, "ClassName": "Folder", "Children": items}
 
 
+def deploy_pedestal(layout):
+    """Import the catalog's nine primitives into Roblox and attach the prompt point."""
+    if layout != pedestal.layout():
+        raise ValueError("Deploy pedestal catalog differs from the editable assembly")
+    x, y, floor = layout["floor_pivot_blender"]
+    collider = part("DeployPedestal", (x, y, floor + 1.72), (3.2, 2.85, 3.44))
+    ax, ay, az = layout["anchor_blender"]
+    anchor = {
+        "Name": "DeployNowAnchor",
+        "ClassName": "Attachment",
+        "Properties": {"CFrame": rounded([ax - x, az - floor - 1.72, y - ay, 1, 0, 0, 0, 1, 0, 0, 0, 1])},
+    }
+    visuals = []
+    for row in layout["pieces"]:
+        visual = part(
+            row["name"], row["center_blender"], row["size_studs"],
+            cylinder=row["shape"] == "Cylinder",
+        )
+        visual["Properties"].update(
+            Shape=row["shape"], CanCollide=False, CanQuery=False, CastShadow=True, Transparency=0,
+            Color=[int(row["srgb"][i:i + 2], 16) / 255 for i in (0, 2, 4)],
+            Material=row["roblox_material"],
+        )
+        visuals.append(visual)
+    collider["Children"] = [anchor, folder("DeployPedestalArt", visuals)]
+    return collider
+
+
 def collision_model(catalog):
     floors, shells = floors_and_shells(catalog)
     return {"ClassName": "Folder", "Children": [
         folder("LobbyFloors", floors),
         folder("LobbyShells", shells),
         folder("LobbyFurnishings", furnishings()),
+        deploy_pedestal(catalog["deploy_pedestal"]),
     ]}
 
 

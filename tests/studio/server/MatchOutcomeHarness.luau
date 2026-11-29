@@ -131,7 +131,6 @@ function Harness.run(scenario: string, finish: ((Report) -> ())?)
         automaticDeployment = false,
         minimumPlayers = 2,
         durationSeconds = 30,
-        lobbySeconds = 0,
         deploymentSeconds = 25,
         resultsSeconds = 10,
         seed = 1,

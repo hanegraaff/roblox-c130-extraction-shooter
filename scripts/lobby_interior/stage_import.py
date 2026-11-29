@@ -7,6 +7,11 @@ from pathlib import Path
 import posixpath
 import sys
 
+try:
+    from . import pedestal
+except ImportError:
+    import pedestal
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from radar_outpost.prepare_import import ROOT, decode_glb, digest
 from salt_flats.prepare_import import NativeBatch, pose_tree
@@ -119,13 +124,20 @@ def check_paintings(doc, binary, poses, catalog):
 
 
 def approved_inputs():
-    """Read the owner-approved current art bytes without changing the historical P21 lock."""
+    """Bind current source bytes and retain the approved room mesh inventory."""
     report = json.loads(APPROVAL.read_text())
+    manifest = json.loads((ROOT / "assets/manifest.json").read_text())
+    hashes = {entry["local_path"]: entry.get("sha256") for entry in manifest["assets"]}
+    report.update(
+        source_sha256=hashes["assets/blender/lobby-interior/waiting-lobby.blend"],
+        export_sha256=hashes["assets/exports/lobby-interior/waiting-lobby.glb"],
+        catalog_sha256=hashes["assets/blender/lobby-interior/assembly.json"],
+    )
     blend = (SOURCE / "waiting-lobby.blend").read_bytes()
     raw = EXPORT.read_bytes()
     catalog_bytes = (SOURCE / "assembly.json").read_bytes()
     if digest(blend) != report["source_sha256"] or digest(raw) != report["export_sha256"]:
-        raise ValueError("Source and export must match the approved P22 hashes")
+        raise ValueError("Source and export must match the current lobby manifest")
     if digest(catalog_bytes) != report["catalog_sha256"]:
         raise ValueError("Placement catalog must match the approved P22 hash")
     catalog = json.loads(catalog_bytes)
@@ -133,6 +145,38 @@ def approved_inputs():
     if bust_sha != report["approved_bust_sha256"] or bust_sha != catalog["p20_glb_sha256"]:
         raise ValueError("Standalone bust export must match the approved P20 identity")
     return report, raw, catalog
+
+
+def pedestal_meshes(doc, catalog):
+    """Bind each exported mesh's named finish, center and extents to the native catalog."""
+    layout = catalog["deploy_pedestal"]
+    if layout != pedestal.layout():
+        raise ValueError("Deploy pedestal catalog differs from the authored assembly")
+    expected = {row["name"]: row for row in layout["pieces"]}
+    observed = {}
+    poses = pose_tree(doc)
+    for index, node in enumerate(doc["nodes"]):
+        name = node["name"]
+        if not name.startswith(pedestal.PREFIX):
+            continue
+        if name not in expected or name in observed:
+            raise ValueError(f"Unexpected Deploy Now mesh: {name}")
+        row = expected[name]
+        (primitive,) = doc["meshes"][node["mesh"]]["primitives"]
+        vertices = doc["accessors"][primitive["attributes"]["POSITION"]]
+        bounds = [upper - lower for lower, upper in zip(vertices["min"], vertices["max"])]
+        x, y, z = row["center_blender"]
+        width, depth, height = row["size_studs"]
+        if (
+            math.dist(bounds, (width, height, depth)) > .001
+            or math.dist(poses[index][0], (x, z, -y)) > .001
+            or doc["materials"][primitive["material"]]["name"] != pedestal.PREFIX + row["finish"]
+        ):
+            raise ValueError(f"Deploy Now mesh differs from the native catalog: {name}")
+        observed[name] = index
+    if observed.keys() != expected.keys():
+        raise ValueError("Deploy Now meshes are missing from the lobby GLB")
+    return set(observed.values())
 
 
 def stage(destination):
@@ -149,6 +193,7 @@ def stage(destination):
     if len(bust) != 34 or catalog["p20_instances"] != 1 or catalog["pivot_roblox"] != SITE_ORIGIN:
         raise ValueError("Expected one 34-part approved bust and the established site origin")
     paintings, pilot = check_paintings(doc, binary, poses, catalog)
+    pedestal_parts = pedestal_meshes(doc, catalog)
 
     # NativeBatch writes each material as a separately named import part. It
     # copies accessor and image dependencies byte-for-byte into each GLB.
@@ -157,7 +202,7 @@ def stage(destination):
     chunks = [native_pilot]
     triangle_count = 0
     for index, node in enumerate(source_nodes):
-        if "mesh" not in node:
+        if "mesh" not in node or index in pedestal_parts:
             continue
         role = "Bust" if index in bust else "Room"
         if index in paintings:

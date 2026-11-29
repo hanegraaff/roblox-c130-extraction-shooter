@@ -25,7 +25,6 @@ function CharacterCleanup.run()
     local settings = {
         minimumPlayers = 6,
         durationSeconds = 600,
-        lobbySeconds = 60,
         deploymentSeconds = 25,
         resultsSeconds = 3,
         seed = 1,

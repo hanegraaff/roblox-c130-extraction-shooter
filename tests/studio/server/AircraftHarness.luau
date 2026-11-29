@@ -43,7 +43,6 @@ function AircraftHarness.run()
         automaticDeployment = false,
         minimumPlayers = 2,
         durationSeconds = 180,
-        lobbySeconds = 0,
         deploymentSeconds = 25,
         resultsSeconds = 2,
         seed = 1,
