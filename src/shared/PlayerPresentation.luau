@@ -120,32 +120,32 @@ function PlayerPresentation.arrivalText(deadline: unknown, now: number, compact:
     return if seconds then string.format("C-130 arrives in %d", seconds) else "Preparing deployment"
 end
 
--- Returns the share of aircraft health in [0, 1] or nil while state is incomplete.
--- A replicated destruction flag is decisive even if health is still arriving.
-function PlayerPresentation.aircraftFraction(health: unknown, maximum: unknown, destroyed: boolean): number?
-    if destroyed then
-        return 0
-    end
+-- Returns the share of a finite, nonnegative gauge or nil for incomplete data.
+function PlayerPresentation.gaugeFraction(current: unknown, maximum: unknown): number?
     if
-        type(health) ~= "number"
+        type(current) ~= "number"
         or type(maximum) ~= "number"
-        or maximum < 1
-        or not (maximum < math.huge and health >= 0 and health <= maximum)
+        or not (maximum > 0 and maximum < math.huge and current >= 0 and current <= maximum)
     then
         return nil
     end
-    return health / maximum
+    return current / maximum
 end
 
--- Keeps numeric health or the terminal label available independently of color.
-function PlayerPresentation.aircraftText(health: unknown, maximum: unknown, destroyed: boolean): string?
-    local fraction = PlayerPresentation.aircraftFraction(health, maximum, destroyed)
-    if fraction == nil then
-        return nil
-    elseif fraction == 0 then
-        return "C-130 DESTROYED"
+-- Returns the elapsed portion of a pending cooldown or reload. Time and window
+-- are in seconds; an expired or missing deadline has no pending gauge.
+function PlayerPresentation.readinessFraction(deadline: unknown, duration: unknown, now: number): number?
+    if
+        type(deadline) == "number"
+        and type(duration) == "number"
+        and deadline > now
+        and deadline < math.huge
+        and duration > 0
+        and duration < math.huge
+    then
+        return math.clamp(1 - (deadline - now) / duration, 0, 1)
     end
-    return string.format("C-130 HEALTH  %d / %d", health :: number, maximum :: number)
+    return nil
 end
 
 -- Chooses only from a caller-filtered set of live teammate IDs. With direction
@@ -200,26 +200,6 @@ function PlayerPresentation.title(view: View, eliminated: boolean): string
     return titles[view]
 end
 
--- Required HUD warnings are separate from optional effects. This text
--- translates only presentation-visible launcher state and ownership.
-function PlayerPresentation.launcherText(
-    state: string?,
-    owns: boolean,
-    nearby: boolean,
-    carrier: string?
-): string
-    if state == "Available" then
-        return if nearby then "LAUNCHER • E / PICK UP" else "LAUNCHER • available on the map"
-    elseif state == "Held" then
-        return if owns
-            then "LAUNCHER • yours • G to drop"
-            else "LAUNCHER • carried by " .. (carrier or "teammate")
-    elseif state == "Recovering" then
-        return "LAUNCHER • returning to the map"
-    end
-    return "LAUNCHER • unavailable"
-end
-
 -- Computes UI-only reasons why pressing a Ground action button cannot
 -- currently succeed. Nil leaves the normal authoritative request path intact.
 function PlayerPresentation.groundRejection(
@@ -253,40 +233,6 @@ function PlayerPresentation.groundRejection(
         end
     end
     return nil
-end
-
--- Formats the equipped M-7's loaded rounds and explicit reserve marker on
--- both input layouts, including while the server reload timer is running.
-function PlayerPresentation.rifleText(readiness: Readiness?, now: number, touch: boolean): string
-    if not readiness or not readiness.unlimitedReserve then
-        return "M-7 • Readiness updating"
-    end
-    local magazine = string.format("M-7 • %d / ∞", readiness.ammo)
-    local reload = readiness.reloadUntil - now
-    local cooldown = (readiness.nextFire or 0) - now
-    if reload > 0 then
-        return string.format("%s • Reload %.1fs", magazine, reload)
-    elseif cooldown > 0 and not touch then
-        return string.format("%s • Cooldown %.1fs", magazine, cooldown)
-    end
-    return if touch then magazine else magazine .. " • R reload"
-end
-
--- Replicated ammunition and per-weapon timers are rendered in text so
--- readiness is available independently of sound or color.
-function PlayerPresentation.weaponText(readiness: Readiness?, now: number): string
-    if not readiness then
-        return "Readiness updating"
-    end
-    local reload = readiness.reloadUntil - now
-    local cooldown = (readiness.nextFire or 0) - now
-    local unit = if readiness.ammo == 1 then "round" else "rounds"
-    if reload > 0 then
-        return string.format("Reload %.1fs", reload)
-    elseif cooldown > 0 then
-        return string.format("%d %s • Cooldown %.1fs", readiness.ammo, unit, cooldown)
-    end
-    return string.format("%d %s ready", readiness.ammo, unit)
 end
 
 -- Local settings cycle through a bounded set independently. Wave amplitude

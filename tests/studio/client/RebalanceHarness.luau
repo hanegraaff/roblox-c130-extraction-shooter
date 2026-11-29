@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
+local CombatHudProbe = require(script.Parent.CombatHudProbe)
 local Harness = {}
 type Record = { [string]: unknown }
 type AircraftFacts = {
@@ -127,32 +128,6 @@ function Harness.run()
             assert(typeof(value) == "Vector2", "thermal focus missing")
             return value
         end
-        local function observeText(
-            guiName: string,
-            labelName: string,
-            prefix: string,
-            contains: string?
-        ): TextLabel
-            local function find(): TextLabel?
-                local gui = player.PlayerGui:FindFirstChild(guiName)
-                local label = if gui
-                        and gui:IsA("ScreenGui")
-                        and gui.Enabled
-                    then gui:FindFirstChild(labelName)
-                    else nil
-                return if label and label:IsA("TextLabel") then label else nil
-            end
-            waitFor(function()
-                local label = find()
-                return label ~= nil
-                    and label.Visible
-                    and string.sub(label.Text, 1, #prefix) == prefix
-                    and (not contains or string.find(label.Text, contains, 1, true) ~= nil)
-                    and label.TextBounds.Y > 0
-                    and label.TextFits
-            end, guiName .. "." .. labelName .. " visible and legible: " .. prefix, 4)
-            return assert(find(), "readiness label disappeared")
-        end
         local function number(fields: Record, key: string): number
             local value = fields[key]
             assert(type(value) == "number", "missing numeric field " .. key)
@@ -173,9 +148,7 @@ function Harness.run()
                     end, "health replication")
                     detail.health, detail.maximum = health, maximum
                     if fields.display == true then
-                        local text = string.format("C-130 HEALTH  %d / %d", health, maximum)
-                        local label = observeText("RoundHUD", "AircraftHealth", text)
-                        detail.text = label.Text
+                        detail.fraction = CombatHudProbe.aircraftFraction(player, health / maximum)
                     end
                 elseif action == "Launcher" or action == "Combat" then
                     local folder = if action == "Launcher" then "LauncherState" else "AircraftState"
@@ -215,41 +188,68 @@ function Harness.run()
                     end, "combat Tool equipped", 4)
                 elseif action == "WeaponHUD" then
                     local kind = fields.kind
-                    local prefix = fields.prefix
-                    assert(type(prefix) == "string", "weapon HUD prefix missing")
-                    local label: TextLabel
-                    if kind == "Howitzer" then
-                        local operatorPrefix = if UserInputService.TouchEnabled
-                            then "105mm M102"
-                            else "105mm M102 Howitzer"
-                        label = observeText("ThermalHUD", "Profile", operatorPrefix, prefix)
-                    else
-                        label = observeText("GroundCombatHUD", "RifleStatus", prefix)
+                    local pending = fields.reloading == true
+                    local capacity, count = 1, 0
+                    if kind ~= "Howitzer" then
                         local name = if kind == "Rifle" then "M-7 rifle" else "Rocket launcher"
                         local tool = player.Character and player.Character:FindFirstChild(name)
                         assert(tool and tool:IsA("Tool"), "HUD Tool not equipped")
                         if kind == "Rifle" then
-                            assert(
-                                tool:GetAttribute("UnlimitedReserve") == true,
-                                "unlimited supply not replicated"
-                            )
-                            assert(
-                                tool:GetAttribute("Ammo") == number(fields, "ammo"),
-                                "HUD ammo differs from Tool"
-                            )
+                            capacity, count = 30, number(fields, "ammo")
+                            assert(tool:GetAttribute("UnlimitedReserve") == true, "unlimited supply missing")
+                            assert(tool:GetAttribute("Ammo") == count, "HUD ammo differs from Tool")
                         else
-                            local deadline = number(fields, "deadline")
                             assert(
-                                tool:GetAttribute("ReloadUntil") == deadline,
-                                "HUD Tool changed launcher deadline"
+                                tool:GetAttribute("ReloadUntil") == number(fields, "deadline"),
+                                "launcher deadline changed"
                             )
                         end
                         detail.ammo = tool:GetAttribute("Ammo")
                         detail.deadline = tool:GetAttribute("ReloadUntil")
                     end
-                    detail.text = label.Text
-                    detail.bounds = { label.TextBounds.X, label.TextBounds.Y }
-                    detail.size = { label.AbsoluteSize.X, label.AbsoluteSize.Y }
+                    waitFor(function()
+                        local controls: Instance? = nil
+                        if kind == "Howitzer" then
+                            local thermal = player.PlayerGui:FindFirstChild("ThermalHUD")
+                            local screen = player.PlayerGui:FindFirstChild("OperatorTouchControls") or thermal
+                            controls = if screen then screen:FindFirstChild("M102") else nil
+                            if
+                                not thermal
+                                or thermal:FindFirstChild("Profile")
+                                or not controls
+                                or controls:GetAttribute("Selected") ~= true
+                            then
+                                return false
+                            end
+                        else
+                            local groundHud = player.PlayerGui:FindFirstChild("GroundCombatHUD")
+                            controls = if groundHud
+                                    and groundHud:IsA("ScreenGui")
+                                    and groundHud.Enabled
+                                then groundHud:FindFirstChild("WeaponMeters")
+                                else nil
+                        end
+                        local ammo = if controls then controls:FindFirstChild("Ammo") else nil
+                        local readiness = if controls then controls:FindFirstChild("Readiness") else nil
+                        if
+                            not ammo
+                            or not ammo:IsA("Frame")
+                            or not readiness
+                            or not readiness:IsA("Frame")
+                            or not ammo.Visible
+                            or ammo:GetAttribute("Fraction") ~= count / capacity
+                            or readiness.Visible ~= pending
+                        then
+                            return false
+                        end
+                        local progress = readiness:GetAttribute("Fraction")
+                        if pending and (type(progress) ~= "number" or progress < 0 or progress >= 1) then
+                            return false
+                        end
+                        detail.ammoFraction = ammo:GetAttribute("Fraction")
+                        detail.readinessFraction = progress
+                        return true
+                    end, "visible weapon ammo and readiness meters for " .. tostring(kind), 4)
                     detail.touch = UserInputService.TouchEnabled
                 elseif action == "Panel" then
                     local id, expected = tostring(fields.id), tostring(fields.appearance)

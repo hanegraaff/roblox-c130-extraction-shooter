@@ -116,16 +116,15 @@ return function()
                 end
             end
             assert(owned, "controller did not create HUD")
-            local status = owned:FindFirstChild("RifleStatus")
+            local status = owned:FindFirstChild("WeaponMeters")
             local fire = owned:FindFirstChild("Fire")
             local reload = owned:FindFirstChild("Reload")
-            local launcherStatus = owned:FindFirstChild("LauncherStatus")
-            assert(launcherStatus and launcherStatus:IsA("TextLabel"), "launcher team status missing")
+            assert(not owned:FindFirstChild("LauncherStatus"), "redundant launcher text remains")
             for _, name in { "M7", "Rocket", "Drop", "Pickup" } do
                 local button = owned:FindFirstChild(name)
                 assert(button and button:IsA("TextButton"), "launcher action missing: " .. name)
             end
-            assert(status and status:IsA("TextLabel"), "rifle status missing")
+            assert(status and status:IsA("Frame"), "weapon meters missing")
             assert(fire and fire:IsA("TextButton") and reload and reload:IsA("TextButton"), "buttons missing")
             for _, mode in { false, true, false } do
                 touch = mode
@@ -137,7 +136,6 @@ return function()
                     "readiness did not follow input mode"
                 )
                 assert(status.Parent == owned, "input mode rebuilt the status")
-                assert(launcherStatus.Visible == not mode, "touch retained duplicate launcher text")
                 if not mode then
                     assert(not fire.Visible and not reload.Visible, "desktop exposed touch buttons")
                 end
@@ -146,12 +144,9 @@ return function()
             state:SetAttribute("Phase", "Scatter")
             runService.RenderStepped:Wait()
             runService.RenderStepped:Wait()
-            assert(owned.Enabled and not launcherStatus.Visible, "Scatter did not keep the compact HUD")
+            assert(owned.Enabled, "Scatter did not keep the compact HUD")
             assert(not fire.Visible and not reload.Visible, "Scatter exposed weapon controls")
-            assert(
-                not status.Visible and status.Text == "",
-                "touch Scatter retained the duplicate unlock notice"
-            )
+            assert(not status.Visible, "Scatter exposed weapon meters")
             player:SetAttribute("Life", "Eliminated")
             runService.RenderStepped:Wait()
             runService.RenderStepped:Wait()
@@ -246,17 +241,6 @@ return function()
         local oldCFrame = if camera then camera.CFrame else nil
         local oldFocus = if camera then camera.Focus else nil
         local oldFov = if camera then camera.FieldOfView else nil
-        local aircraft = replicated:FindFirstChild("AircraftState")
-        local ownsAircraft = aircraft == nil
-        if not aircraft then
-            aircraft = Instance.new("Folder")
-            aircraft.Name, aircraft.Parent = "AircraftState", replicated
-            aircraft:SetAttribute("Health", 300)
-            aircraft:SetAttribute("MaxHealth", 300)
-        end
-        local oldHealth = aircraft:GetAttribute("Health")
-        local oldMaximum = aircraft:GetAttribute("MaxHealth")
-        local oldDestroyed = aircraft:GetAttribute("Destroyed")
         local launcherState = replicated:FindFirstChild("LauncherState")
         local ownsLauncherState = launcherState == nil
         if not launcherState then
@@ -383,7 +367,15 @@ return function()
                     })
                 )
             end
-            local readinessAttributes = { "Ammo", "NextFire", "MaxAmmo", "ReloadUntil", "UnlimitedReserve" }
+            local readinessAttributes = {
+                "Ammo",
+                "NextFire",
+                "MaxAmmo",
+                "ReloadUntil",
+                "UnlimitedReserve",
+                "ShotInterval",
+                "ReloadDuration",
+            }
             local oldReadiness = tool:GetAttributes()
             restoreReadiness = function()
                 for _, attribute in readinessAttributes do
@@ -420,29 +412,10 @@ return function()
                 end
             end
             assert(sourceGround and sourceRound, "production HUD sources unavailable")
-            aircraft:SetAttribute("MaxHealth", 300)
-            aircraft:SetAttribute("Destroyed", false)
-            local healthLabel = child(sourceRound, "AircraftHealth")
-            local meter = child(healthLabel, "Meter")
-            local fill = child(meter, "Fill")
-            for _, sample in { { 300, 1 }, { 150, 0.5 }, { 3, 0.01 }, { 0, 0 } } do
-                aircraft:SetAttribute("Health", sample[1])
-                local deadline = os.clock() + 2
-                repeat
-                    frames()
-                until math.abs(fill.Size.X.Scale - sample[2]) <= 0.002 or os.clock() >= deadline
-                assert(
-                    healthLabel.Visible and healthLabel:GetAttribute("Fraction") == sample[2],
-                    "live health label ratio"
-                )
-                assert(math.abs(fill.Size.X.Scale - sample[2]) <= 0.002, "health bar width did not settle")
-                if sample[1] == 300 then
-                    assert(fill.BackgroundColor3.G > fill.BackgroundColor3.R, "full bar is not green")
-                elseif sample[1] < 10 then
-                    assert(fill.BackgroundColor3.R > fill.BackgroundColor3.G, "depleted bar is not red")
-                end
+            assert(not sourceRound:FindFirstChild("AircraftHealth"), "fixed aircraft health panel remains")
+            for _, removed in { "RifleStatus", "GroundHealth", "LauncherStatus" } do
+                assert(not sourceGround:FindFirstChild(removed), "retired Ground HUD remains: " .. removed)
             end
-            aircraft:SetAttribute("Health", 150)
             assert(
                 sourceRound:FindFirstChild("Help") == nil and sourceRound:FindFirstChild("Guide") == nil,
                 "in-round guidance remains"
@@ -487,9 +460,6 @@ return function()
                     -- compact text without injecting a world warning into combat.
                     warning.Text = "INCOMING FIRE"
                     warning.Visible = true
-                    local health = child(groundViewport, "GroundHealth")
-                    assert(health:IsA("TextLabel"), "Ground health readout missing")
-                    health.Text = "HP 1000/1000"
                 end
                 for _, layout in layouts do
                     local size, safeMin = layout.viewport, layout.min
@@ -634,22 +604,29 @@ return function()
                 groundCopy, roundCopy = nil, nil
             end
 
-            local status = child(sourceGround, "RifleStatus")
-            assert(status:IsA("TextLabel"), "readiness label missing")
+            local status = child(sourceGround, "WeaponMeters")
+            local ammo, readiness = child(status, "Ammo"), child(status, "Readiness")
             for _, mode in { false, true } do
                 touch = mode
                 for _, weapon in { "M7", "Rocket" } do
                     local rocket = weapon == "Rocket"
                     tool.Name = if rocket then "Rocket launcher" else "M-7 rifle"
                     alternate.Name = if rocket then "M-7 rifle" else "Rocket launcher"
-                    local remaining = if rocket then 120 else 10
-                    tool:SetAttribute("ReloadUntil", workspace:GetServerTimeNow() + remaining)
+                    local duration = if rocket then 15 else 2
+                    tool:SetAttribute("Ammo", if rocket then 0 else 29)
+                    tool:SetAttribute("ShotInterval", if rocket then duration else 0.15)
+                    tool:SetAttribute("ReloadDuration", duration)
+                    tool:SetAttribute("ReloadUntil", workspace:GetServerTimeNow() + duration * 0.75)
                     setLauncher(rocket)
                     frames()
-                    local prefix = if rocket then "ROCKET • Reload " else "M-7 • 29 / ∞ • Reload "
-                    assert(string.find(status.Text, prefix, 1, true) == 1, "equipped readiness text missing")
+                    assert(status.Visible and ammo.Visible and readiness.Visible, "equipped meters missing")
+                    assert(ammo:GetAttribute("Fraction") == (if rocket then 0 else 29 / 30), "ammo ratio")
+                    local progress = readiness:GetAttribute("Fraction")
+                    assert(
+                        type(progress) == "number" and progress >= 0.25 and progress < 1,
+                        "reload progress"
+                    )
                     assert(sourceGround:FindFirstChild("AircraftHit") == nil, "aircraft hit overlay remains")
-                    assert(not string.find(status.Text, "HIT", 1, true), "old hit text remains")
                     assert(child(sourceGround, "Pickup").Visible ~= rocket, "pickup prompt ignores ownership")
                     assert(
                         playerListEnabled() ~= mode,
@@ -671,6 +648,13 @@ return function()
                         )
                     end
                     checkLayout(weapon, if mode then phone else desktop)
+                    tool:SetAttribute("ReloadUntil", 0)
+                    tool:SetAttribute("Ammo", if rocket then 1 else 30)
+                    frames()
+                    assert(
+                        ammo:GetAttribute("Fraction") == 1 and not readiness.Visible,
+                        "missing ready state"
+                    )
                 end
             end
 
@@ -687,7 +671,7 @@ return function()
             assert(child(sourceGround, "Pickup").Visible, "closed combat hid the actionable launcher pickup")
             assert(not playerListEnabled(), "native player list lies over touch Scatter actions")
             assert(not sourceRound:FindFirstChild("Surrender"), "Ground Scatter HUD still shows Surrender")
-            for _, hidden in { "Reload", "Fire", "RifleStatus", "LauncherStatus", "Reticle" } do
+            for _, hidden in { "Reload", "Fire", "WeaponMeters", "Reticle" } do
                 assert(not child(sourceGround, hidden).Visible, "Scatter exposed " .. hidden)
             end
             checkLayout("Scatter", phone)
@@ -719,10 +703,7 @@ return function()
                     timer:IsA("TextLabel") and not timer.Text:find("C%-130 in"),
                     "arrival timer survived " .. phase
                 )
-                assert(
-                    not sourceGround.Enabled and not child(sourceRound, "AircraftHealth").Visible,
-                    "stale HUD in " .. phase
-                )
+                assert(not sourceGround.Enabled, "stale HUD in " .. phase)
                 assert(playerListEnabled(), "player list not restored in " .. phase)
                 checkLayout(phase, phone)
             end
@@ -771,12 +752,6 @@ return function()
         launcher:SetAttribute("Snapshot", oldLauncher)
         if ownsLauncherState then
             launcher:Destroy()
-        end
-        aircraft:SetAttribute("Health", oldHealth)
-        aircraft:SetAttribute("MaxHealth", oldMaximum)
-        aircraft:SetAttribute("Destroyed", oldDestroyed)
-        if ownsAircraft then
-            aircraft:Destroy()
         end
         player:SetAttribute("Role", oldRole)
         player:SetAttribute("Life", oldLife)

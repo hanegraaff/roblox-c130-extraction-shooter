@@ -1,6 +1,7 @@
 --!strict
 -- Historical pre-P18 staged fixture. Current entry rejects; use RebalanceHarness.
 -- Test-only P06 client transport. Sends real remotes and checks replicated state.
+local CombatHudProbe = require(script.Parent.CombatHudProbe)
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
@@ -45,20 +46,7 @@ function Harness.run()
                         local shot = state:GetAttribute("GroundShot")
                         local decoded = if type(shot) == "string" then HttpService:JSONDecode(shot) else nil
                         local round = ReplicatedStorage:FindFirstChild("RoundState")
-                        local roundHud = Players.LocalPlayer.PlayerGui:FindFirstChild("RoundHUD")
-                        local healthLabel = if roundHud
-                            then roundHud:FindFirstChild("AircraftHealth")
-                            else nil
-                        local hudMatches = expected.hud ~= true
-                            or (
-                                healthLabel ~= nil
-                                and healthLabel:IsA("TextLabel")
-                                and healthLabel.Visible
-                                and string.find(healthLabel.Text, tostring(expected.health), 1, true)
-                                    ~= nil
-                            )
                         return state:GetAttribute("Health") == expected.health
-                            and hudMatches
                             and (expected.destroyed == nil or state:GetAttribute("Destroyed") == expected.destroyed)
                             and (expected.shotSequence == nil or (decoded and decoded.sequence == expected.shotSequence))
                             and (expected.shotAircraftHit == nil or (decoded and decoded.aircraftHit == expected.shotAircraftHit))
@@ -72,6 +60,14 @@ function Harness.run()
                         task.wait(0.03)
                     end
                     assert(matches(), "aircraft state or result replication mismatch")
+                    if expected.hud == true then
+                        local maximum = state:GetAttribute("MaxHealth")
+                        assert(
+                            type(expected.health) == "number" and type(maximum) == "number",
+                            "missing HUD health"
+                        )
+                        CombatHudProbe.aircraftFraction(Players.LocalPlayer, expected.health / maximum)
+                    end
                 elseif kind == "Leave" then
                     assert(StudioTestService:CanLeaveTest(), "actual client cannot leave test")
                 else

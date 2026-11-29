@@ -399,17 +399,12 @@ function AircraftHarness.run()
                         end
                     end
                     assert(hudCount == 1 and effectCount == 1, "duplicate thermal controller ownership")
-                    local caption = gui:FindFirstChild("Profile")
+                    assert(not gui:FindFirstChild("Profile"), "operator text banner remains")
+                    local controls = player.PlayerGui:FindFirstChild("OperatorTouchControls") or gui
+                    local selected = controls:FindFirstChild(weapon :: string)
                     assert(
-                        caption
-                            and caption:IsA("TextLabel")
-                            and string.find(
-                                caption.Text,
-                                if weapon == "GAU23" then "GAU-23/A" else "M102",
-                                1,
-                                true
-                            ),
-                        "profile label disagrees with selection"
+                        selected and selected:IsA("TextButton") and selected:GetAttribute("Selected") == true,
+                        "operator control disagrees with selection"
                     )
                     assert(
                         camera.CFrame.LookVector:Dot(

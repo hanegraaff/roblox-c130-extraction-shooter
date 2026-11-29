@@ -512,6 +512,11 @@ function CombatRuntime.start(
             end
             aircraftState:SetAttribute("GAU23Interval", profiles.GAU23.cadence)
             aircraftState:SetAttribute("M102Interval", math.max(profiles.M102.cadence, profiles.M102.reload))
+            for weapon, profile in profiles do
+                aircraftState:SetAttribute(weapon .. "AmmoCapacity", profile.capacity)
+                aircraftState:SetAttribute(weapon .. "Cadence", profile.cadence)
+                aircraftState:SetAttribute(weapon .. "ReloadDuration", profile.reload)
+            end
             combat = CombatService.new(map, minimumY, maximumY, profiles)
             combat.reset(lastRound)
             publish(time)

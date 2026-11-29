@@ -1,6 +1,6 @@
 --!strict
 --[=[
-    ThermalCameraController: local square-bound operator view, profile HUD and occluded
+    ThermalCameraController: local square-bound operator view, weapon controls and passive meters and occluded
     white-hot thermal presentation. A camera-owned global desaturation grades
     all world pixels, including imported textures, to darker black and white;
     white Ground highlights retain native Occluded cover depth. The grade and
@@ -26,6 +26,7 @@ local PlayerPresentation = require(ReplicatedStorage.Shared.PlayerPresentation)
 local Validation = require(ReplicatedStorage.Shared.Validation)
 local GroundInput = require(script.Parent.GroundInput)
 local ThermalCosmetics = require(script.Parent.ThermalCosmetics)
+local CombatMeter = require(script.Parent.CombatMeter)
 local ThermalCameraController = {}
 export type Controller = {
     ownsCamera: () -> boolean,
@@ -216,7 +217,10 @@ function ThermalCameraController.new(
     local touchRecenter: TextButton? = nil
     local hiddenTouchGui: ScreenGui? = nil
     local previousTouchGuiEnabled: boolean? = nil
-    local label: TextLabel? = nil
+    local weaponControls: {
+        [string]: { button: TextButton, ammo: CombatMeter.Meter, readiness: CombatMeter.Meter },
+    } =
+        {}
     local reticle: TextLabel? = nil
     local projectionOrigin: Frame? = nil
     local correction: ColorCorrectionEffect? = nil
@@ -336,7 +340,7 @@ function ThermalCameraController.new(
         previousTouchGuiEnabled = nil
         touchControlCanvas = nil
         touchRecenter = nil
-        label = nil
+        table.clear(weaponControls)
         reticle = nil
         projectionOrigin = nil
         table.clear(heldPad)
@@ -478,19 +482,6 @@ function ThermalCameraController.new(
                 end)
             )
         end
-        local caption = Instance.new("TextLabel")
-        caption.Name = "Profile"
-        caption.AnchorPoint = if touchControls then Vector2.new(0.5, 0) else Vector2.new(0.5, 1)
-        caption.Position = if touchControls then UDim2.new(0.5, 0, 0, 8) else UDim2.new(0.5, 0, 1, -72)
-        caption.Size = if touchControls then UDim2.fromOffset(166, 24) else UDim2.fromOffset(580, 66)
-        caption.BackgroundColor3 = Color3.fromRGB(12, 15, 16)
-        caption.BackgroundTransparency = 0.15
-        caption.TextColor3 = Color3.new(1, 1, 1)
-        caption.TextSize = if touchControls then 12 else 17
-        caption.TextWrapped = not touchControls
-        caption.Font = Enum.Font.Gotham
-        caption.Parent = screen
-        label = caption
         local origin = Instance.new("Frame")
         origin.Name = "ProjectionOrigin"
         origin.Size = UDim2.fromOffset(0, 0)
@@ -501,17 +492,17 @@ function ThermalCameraController.new(
             local button = Instance.new("TextButton")
             button.Name = weapon
             button.AnchorPoint = Vector2.new(0.5, 1)
-            button.Position = UDim2.new(0.5, (index - 1.5) * (if touchControls then 90 else 290), 1, -28)
-            button.Size =
-                UDim2.fromOffset(if touchControls then 82 else 280, if touchControls then 44 else 36)
-            button.Text = if touchControls
-                then (if weapon == "GAU23" then "30mm" else "105mm")
-                else tostring(index) .. " • " .. AircraftRules.names[weapon]
+            button.Position = UDim2.new(0.5, (index - 1.5) * 90, 1, -28)
+            button.Size = UDim2.fromOffset(82, if touchControls then 44 else 38)
+            local name = if weapon == "GAU23" then "30mm" else "105mm"
+            button.Text = if touchControls then name else tostring(index) .. " · " .. name
             button.Font = Enum.Font.Gotham
             button.TextSize = 16
             button.BackgroundColor3 = Color3.fromRGB(30, 38, 42)
             button.TextColor3 = Color3.new(1, 1, 1)
             button.Parent = buttonParent
+            local ammo, readiness = CombatMeter.weapon(button)
+            weaponControls[weapon] = { button = button, ammo = ammo, readiness = readiness }
             table.insert(
                 buttons,
                 button.Activated:Connect(function()
@@ -860,6 +851,34 @@ function ThermalCameraController.new(
                 if type(minimum) == "number" then minimum else nil,
                 if type(maximum) == "number" then maximum else nil
             )
+        local rawReadiness = state:GetAttribute("Readiness")
+        local encoded = if type(rawReadiness) == "string" then rawReadiness else nil
+        if seenReadiness ~= encoded then
+            seenReadiness = encoded
+            table.clear(weaponReadiness)
+            if encoded then
+                local ok, decoded = pcall(function()
+                    return HttpService:JSONDecode(encoded)
+                end)
+                if ok and type(decoded) == "table" then
+                    for _, id in { "GAU23", "M102" } do
+                        local entry = decoded[id]
+                        if
+                            type(entry) == "table"
+                            and type(entry.ammo) == "number"
+                            and type(entry.reloadUntil) == "number"
+                            and type(entry.nextFire) == "number"
+                        then
+                            weaponReadiness[id] = {
+                                ammo = entry.ammo,
+                                reloadUntil = entry.reloadUntil,
+                                nextFire = entry.nextFire,
+                            }
+                        end
+                    end
+                end
+            end
+        end
         local known = weaponReadiness[weapon]
         local readyAt = if known then math.max(known.nextFire or 0, known.reloadUntil or 0) else 0
         if
@@ -894,80 +913,39 @@ function ThermalCameraController.new(
         end
         frameNumber += 1
         local cross = reticle
-        local caption = label
         local screen = gui
         local origin = projectionOrigin
-        if cross and caption and screen and origin then
+        if cross and screen and origin then
             local guiOrigin = origin.AbsolutePosition + GuiService:GetGuiInset()
             local guiPosition = ThermalCameraController.guiOffset(Vector2.new(x, y), guiOrigin)
             assert(guiPosition, "finite projection pixels and GUI origin must define a reticle offset")
             cross.Position = guiPosition
             cross.Text = if validAim then "+" else "×"
             cross.TextColor3 = if validAim then Color3.new(1, 1, 1) else Color3.fromRGB(255, 140, 90)
-            local rawReadiness = state:GetAttribute("Readiness")
-            local encoded = if type(rawReadiness) == "string" then rawReadiness else nil
-            if seenReadiness ~= encoded then
-                seenReadiness = encoded
-                table.clear(weaponReadiness)
-                if encoded then
-                    local ok, decoded = pcall(function()
-                        return HttpService:JSONDecode(encoded)
-                    end)
-                    if ok and type(decoded) == "table" then
-                        for _, id in { "GAU23", "M102" } do
-                            local entry = decoded[id]
-                            if
-                                type(entry) == "table"
-                                and type(entry.ammo) == "number"
-                                and type(entry.reloadUntil) == "number"
-                                and type(entry.nextFire) == "number"
-                            then
-                                weaponReadiness[id] = {
-                                    ammo = entry.ammo,
-                                    reloadUntil = entry.reloadUntil,
-                                    nextFire = entry.nextFire,
-                                }
-                            end
-                        end
-                    end
-                end
-            end
-            local touch = UserInputService.TouchEnabled
-            local zoom = if weapon == "GAU23" then "Close" else "Wide"
-            local info = weaponReadiness[weapon]
             local now = workspace:GetServerTimeNow()
-            if touch and controlCanvas then
-                -- Profile remains in the projection screen for observers but
-                -- uses the shared safe content rectangle for actual placement.
-                local safeOffset = controlCanvas.AbsolutePosition - origin.AbsolutePosition
-                caption.Position =
-                    UDim2.fromOffset(safeOffset.X + controlCanvas.AbsoluteSize.X * 0.5, safeOffset.Y + 4)
-                local name = if weapon == "GAU23" then "30mm" else "105mm"
-                local detail = if preview
-                    then "Studio preview"
-                    elseif info then (if info.reloadUntil > now
-                        then string.format("Reload %.1fs", info.reloadUntil - now)
-                        elseif info.nextFire > now then string.format(
-                            "%d rounds · %.1fs",
-                            info.ammo,
-                            info.nextFire - now
-                        )
-                        else string.format("%d rounds", info.ammo))
-                    else "Updating"
-                caption.Text = name .. " • " .. detail
-            else
-                local aim = if validAim then "Aim on battlefield" else "Aim outside firing area"
-                local readiness = if preview
-                    then "Studio preview"
-                    else PlayerPresentation.weaponText(info, now)
-                caption.Text = string.format(
-                    "%s  •  %s zoom %d°\n%s  ·  %s",
-                    AircraftRules.names[weapon],
-                    zoom,
-                    fov,
-                    readiness,
-                    aim
-                )
+            for id, control in weaponControls do
+                local selected = id == weapon
+                local info = if selected and not preview then weaponReadiness[id] else nil
+                control.button.BackgroundColor3 = if selected
+                    then Color3.fromRGB(54, 78, 81)
+                    else Color3.fromRGB(30, 38, 42)
+                control.button:SetAttribute("Selected", selected)
+                local ammo, readiness = nil, nil
+                if info then
+                    ammo =
+                        PlayerPresentation.gaugeFraction(info.ammo, state:GetAttribute(id .. "AmmoCapacity"))
+                    readiness = PlayerPresentation.readinessFraction(
+                        info.reloadUntil,
+                        state:GetAttribute(id .. "ReloadDuration"),
+                        now
+                    ) or PlayerPresentation.readinessFraction(
+                        info.nextFire,
+                        state:GetAttribute(id .. "Cadence"),
+                        now
+                    )
+                end
+                CombatMeter.update(control.ammo, ammo)
+                CombatMeter.update(control.readiness, readiness)
             end
             -- Observable projection commit used by engine tests and accessibility tooling.
             screen:SetAttribute("Weapon", weapon)
