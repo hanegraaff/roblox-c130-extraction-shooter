@@ -8,7 +8,7 @@ One player operates a circling C-130. A team of one to nine Ground players races
 
 ### Play a round
 
-These steps describe the v1.1 candidate.
+These steps describe the v1.1 candidate you can build and play in Roblox Studio. Follow the release record to check when it reaches the Roblox experience. [v1.1 release record](plans/40-v1-1-release-candidate.md#completion-record)
 
 1. **Meet in the lobby.** Players spawn facing the stone bust, between the movie theater and art gallery. With the default settings, the two-minute countdown starts when two players are in the same server. To start early, turn toward the wall opposite the bust and follow the Deploy Now sign to the red button. Any eligible player can press **E** or tap **Deploy Now** once to send the whole group into the match. One player becomes the operator and everyone else joins Ground.
 2. **Scatter.** Ground deploys inside Sandbreak bunker and gets 20 seconds to spread out or pick up launchers. The operator watches the same countdown on a black screen. The plane arrives at zero, both sides can fire, and the ten-minute combat clock starts.
@@ -45,7 +45,7 @@ Use **Settings** to adjust effects and camera shake. The experience owner and au
 
 ### Availability
 
-Sign in to Roblox, open the game page linked above, and choose **Play** to launch the Roblox app. If the experience requires an invitation, ask the owner for access. With the default settings, have a second player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. Follow the roadmap for the v1.1 release status. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest) · [v1.1 roadmap](roadmap.md#path-to-version-11-release)
+Creator Dashboard showed **C-130 Assault** as public for players age 16 and older on November 29, 2026, subject to Roblox’s access restrictions. Sign in, open the game link above, and choose **Play** to launch the Roblox app. Have a second player join the same server to meet the default minimum. Desktop mouse and keyboard and touch controls are available. Controller support is future work. [Roblox audience settings](https://create.roblox.com/dashboard/creations/experiences/10776653720/manage-audience) · [v1.1 release record](plans/40-v1-1-release-candidate.md#completion-record)
 
 ## Project / Development Setup
 
@@ -105,7 +105,7 @@ Run `python3 scripts/verify.py` from the repository root after code or configura
 
 For engine smoke tests, select the local **PlayersVsC130Tests** document, choose **Test**, then click **Play**. Open **Output** and wait for the server and client reports from TestEZ, the Luau test runner. Each must discover and pass cases with zero failures, skips or errors. The server waits up to 60 seconds for its first client. Use **Stop** and start a fresh session after a sync. The two-client walkthrough above checks that both clients can play together. [Report fields and deeper Studio scenarios](docs/testing.md#run-the-studio-smoke-suites)
 
-Use the separate deployment walkthrough to exercise the actual pedestal and automatic replay with two clients. **Start round now** in the Studio testing panel is a fixture control for choosing test roles. [Verify the lobby countdown and Deploy Now](docs/testing.md#verify-the-lobby-countdown-and-deploy-now)
+Use the v1.1 candidate walkthrough to exercise the actual pedestal, combat views and automatic replay with two clients. **Start round now** in the Studio testing panel is a fixture control for choosing test roles. [Verify the v1.1 candidate together](docs/testing.md#verify-the-v11-candidate-together)
 
 ### Use the project skills
 

@@ -1,0 +1,41 @@
+{
+  "purpose": "Supplemental ordinary solo startup after the visual preview. Neither this run nor the preview substitutes for the complete paired native smoke reports.",
+  "observed": [
+    {
+      "viewport": "797, 653",
+      "touch": false,
+      "studioTime": 94.57917161704972,
+      "quality": "Enum.QualityLevel.Automatic"
+    },
+    {
+      "clients": 1,
+      "server": {
+        "errors": 0,
+        "clientCount": 1,
+        "passed": 224,
+        "environment": "Studio",
+        "seed": 1,
+        "discovered": 224,
+        "suite": "P01-server",
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "outcome": "Server report passed 224/224. The ordinary solo client had no report at 94.58 seconds, so the extra client check was stopped and is unverified.",
+  "cleanup": {
+    "emulator": "default",
+    "editLaunchErrorAbsent": true,
+    "placeId": 0,
+    "serverTestsEnabled": true,
+    "clientProbeAbsent": true,
+    "targetAbsent": true,
+    "running": false,
+    "version": "0.748.0.7481526",
+    "graphics": "Enum.QualityLevel.Automatic",
+    "clientTestsEnabled": true,
+    "editReportAbsent": true,
+    "serverProbeAbsent": true,
+    "universeId": 0
+  }
+}

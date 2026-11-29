@@ -1,0 +1,30 @@
+{
+    "phases": [],
+    "passed": 0,
+    "nativeTouchPrompt": false,
+    "startedWith": 2,
+    "clientSmoke": [],
+    "expected": 3,
+    "failed": 1,
+    "studioVersion": "0.748.0.7481526",
+    "cases": [
+        {
+            "name": "Studio fixture setup",
+            "passed": false,
+            "failure": "ServerScriptService.P40QualificationServer:119: server timed out: two actual Studio clients"
+        }
+    ],
+    "clientCount": 1,
+    "skipped": 2,
+    "failure": "ServerScriptService.P40QualificationServer:119: server timed out: two actual Studio clients",
+    "suite": "P40-mixed-device-visual",
+    "nativeTriggers": [],
+    "visualIntermissionSeconds": 10,
+    "roundsObserved": [],
+    "discovered": 1,
+    "mapping": "PlayersVsC130Tests",
+    "elapsedSeconds": 45.00976085662842,
+    "environment": "local Studio SDK multiplayer",
+    "nativeClientReady": [],
+    "phone": true
+}

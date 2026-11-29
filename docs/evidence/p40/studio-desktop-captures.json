@@ -1,0 +1,621 @@
+{
+    "phases": [
+        {
+            "name": "Deploying",
+            "observedAt": 1795969224.480975,
+            "roundId": 1
+        },
+        {
+            "name": "Scatter",
+            "observedAt": 1795969225.612089,
+            "roundId": 1
+        },
+        {
+            "name": "Active",
+            "observedAt": 1795969245.629506,
+            "roundId": 1
+        },
+        {
+            "name": "Results",
+            "observedAt": 1795969251.444321,
+            "roundId": 1
+        },
+        {
+            "name": "Lobby",
+            "observedAt": 1795969256.739532,
+            "roundId": 1
+        },
+        {
+            "name": "Deploying",
+            "observedAt": 1795969269.461859,
+            "roundId": 2
+        },
+        {
+            "name": "Scatter",
+            "observedAt": 1795969270.651203,
+            "roundId": 2
+        }
+    ],
+    "passed": 10,
+    "nativeTouchPrompt": false,
+    "startedWith": 1,
+    "clientSmoke": {
+        "-1": {
+            "errors": 0,
+            "skipped": 0,
+            "userId": -1,
+            "discovered": 30,
+            "seed": 1,
+            "environment": "Studio",
+            "suite": "P01-client",
+            "failed": 0,
+            "passed": 30
+        },
+        "-2": {
+            "errors": 0,
+            "skipped": 0,
+            "userId": -2,
+            "discovered": 30,
+            "seed": 1,
+            "environment": "Studio",
+            "suite": "P01-client",
+            "failed": 0,
+            "passed": 30
+        }
+    },
+    "expected": 10,
+    "failed": 0,
+    "studioVersion": "0.748.0.7481526",
+    "cases": [
+        {
+            "observed": {
+                "protected": true,
+                "intermissionId": 0,
+                "phase": "Lobby",
+                "deadline": 0,
+                "population": 1,
+                "role": "Ground",
+                "untilSeconds": 0,
+                "position": "520, 2.9942984580993652, 0",
+                "hud": "Waiting for players  1/2",
+                "trace": [],
+                "life": "Alive",
+                "roundId": 0
+            },
+            "passed": true,
+            "name": "One actual client sees 1/2 waiting and disabled interaction"
+        },
+        {
+            "observed": {
+                "first": {
+                    "protected": true,
+                    "intermissionId": 1,
+                    "distanceFromAnchor": 24.76542854309082,
+                    "phase": "Lobby",
+                    "deadline": 0,
+                    "population": 2,
+                    "role": "Waiting",
+                    "untilSeconds": 1795969325.938959,
+                    "position": "520, 2.9980251789093018, -15",
+                    "hud": "Intermission  1:54",
+                    "trace": [],
+                    "life": "Waiting",
+                    "roundId": 0
+                },
+                "second": {
+                    "protected": true,
+                    "intermissionId": 1,
+                    "phase": "Lobby",
+                    "deadline": 0,
+                    "population": 2,
+                    "role": "Waiting",
+                    "untilSeconds": 1795969325.938959,
+                    "position": "520, 2.9977872371673584, 0",
+                    "hud": "Intermission  2:00",
+                    "trace": [],
+                    "life": "Waiting",
+                    "roundId": 0
+                }
+            },
+            "passed": true,
+            "name": "Both actual clients receive the same first countdown and native cap prompt"
+        },
+        {
+            "observed": {
+                "first": {
+                    "role": "Waiting",
+                    "signEnabled": true,
+                    "camera": {
+                        "touch": false,
+                        "viewport": "1081, 653",
+                        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+                        "uri": "rbxtemp://194",
+                        "fieldOfView": 70
+                    },
+                    "cap": "0.862745, 0.145098, 0.176471",
+                    "keyEnabled": true
+                },
+                "second": {
+                    "role": "Waiting",
+                    "signEnabled": true,
+                    "camera": {
+                        "touch": false,
+                        "viewport": "1081, 653",
+                        "camera": "527, 6.19999981, -5, -0.906183183, -0.0356391743, 0.421381027, 0, 0.996442556, 0.0842761844, -0.422885478, 0.0763696581, -0.902959347",
+                        "uri": "rbxtemp://194",
+                        "fieldOfView": 70
+                    },
+                    "cap": "0.862745, 0.145098, 0.176471",
+                    "keyEnabled": true
+                }
+            },
+            "passed": true,
+            "name": "Both clients load the settled bust, shadow key and native pedestal"
+        },
+        {
+            "observed": {
+                "protected": true,
+                "intermissionId": 1,
+                "walkedStuds": 5.010075092315674,
+                "promptKeyboard": "Enum.KeyCode.E",
+                "role": "Waiting",
+                "deadline": 0,
+                "trace": [
+                    {
+                        "input": "Enum.UserInputType.Keyboard",
+                        "consumed": true,
+                        "key": "Enum.KeyCode.E",
+                        "position": "0, 0, 0"
+                    }
+                ],
+                "activatedAt": 1795969224.456776,
+                "triggerTime": 1795969224.456776,
+                "hud": "Intermission  1:42",
+                "viewport": "1081, 653",
+                "phase": "Lobby",
+                "originalDeadline": 1795969325.938959,
+                "promptViewportPoint": "540.5, 326.5, 12.10349178314209",
+                "nativeDistance": 4.9015631675720215,
+                "population": 2,
+                "life": "Waiting",
+                "untilSeconds": 1795969325.938959,
+                "promptInput": "Enum.ProximityPromptInputType.Keyboard",
+                "triggered": true,
+                "position": "519.9969482421875, 2.998025417327881, 5.010074138641357",
+                "touchEnabled": false,
+                "roundId": 0
+            },
+            "passed": true,
+            "name": "Only the second arrival operates native Deploy Now before expiry"
+        },
+        {
+            "observed": {
+                "first": {
+                    "protected": true,
+                    "intermissionId": 0,
+                    "phase": "Scatter",
+                    "deadline": 1795969245.612023,
+                    "population": 2,
+                    "role": "Gunship",
+                    "untilSeconds": 0,
+                    "position": "520, 3, -15",
+                    "hud": "C-130 OPERATOR",
+                    "trace": [],
+                    "life": "Alive",
+                    "roundId": 1
+                },
+                "second": {
+                    "protected": false,
+                    "intermissionId": 0,
+                    "phase": "Scatter",
+                    "deadline": 1795969245.612023,
+                    "population": 2,
+                    "role": "Ground",
+                    "untilSeconds": 0,
+                    "position": "-19.999948501586914, 2.997791051864624, 108.0006332397461",
+                    "hud": "C-130 arrives in 20",
+                    "trace": [
+                        {
+                            "input": "Enum.UserInputType.Keyboard",
+                            "consumed": true,
+                            "key": "Enum.KeyCode.E",
+                            "position": "0, 0, 0"
+                        }
+                    ],
+                    "life": "Alive",
+                    "roundId": 1
+                }
+            },
+            "passed": true,
+            "name": "Both players deploy once early in distinct roles with synchronized Scatter"
+        },
+        {
+            "observed": {
+                "scatterDeadline": 1795969245.612023,
+                "clients": {
+                    "first": {
+                        "protected": true,
+                        "intermissionId": 0,
+                        "phase": "Active",
+                        "deadline": 1795969845.626928,
+                        "population": 2,
+                        "role": "Gunship",
+                        "untilSeconds": 0,
+                        "position": "520, 3, -15",
+                        "hud": "10:00  \u2022  1 Ground",
+                        "trace": [],
+                        "life": "Alive",
+                        "roundId": 1
+                    },
+                    "second": {
+                        "protected": false,
+                        "intermissionId": 0,
+                        "phase": "Active",
+                        "deadline": 1795969845.626928,
+                        "population": 2,
+                        "role": "Ground",
+                        "untilSeconds": 0,
+                        "position": "-19.999948501586914, 2.9980251789093018, 108.0006332397461",
+                        "hud": "C-130 arrives in 0",
+                        "trace": [
+                            {
+                                "input": "Enum.UserInputType.Keyboard",
+                                "consumed": true,
+                                "key": "Enum.KeyCode.E",
+                                "position": "0, 0, 0"
+                            }
+                        ],
+                        "life": "Alive",
+                        "roundId": 1
+                    }
+                },
+                "serverArrival": {
+                    "name": "Active",
+                    "observedAt": 1795969245.629506,
+                    "roundId": 1
+                }
+            },
+            "passed": true,
+            "name": "Both actual clients reach live combat after the shared arrival deadline"
+        },
+        {
+            "observed": {
+                "camera": {
+                    "touch": false,
+                    "viewport": "1081, 653",
+                    "camera": "5.37271976, 5.69802523, 55.3416786, 0.305598319, -0.1643399, -0.937870979, -0, 0.984992564, -0.172596842, 0.952160537, 0.052745305, 0.301012069",
+                    "uri": "rbxtemp://196",
+                    "fieldOfView": 70
+                },
+                "hud": "9:59  \u2022  1 Ground",
+                "health": {
+                    "Personal": {
+                        "position": "513, 528",
+                        "fraction": 1,
+                        "size": "54, 6"
+                    },
+                    "Aircraft": {
+                        "position": "603, 143",
+                        "fraction": 1,
+                        "size": "70, 6"
+                    }
+                },
+                "metersAfterCapture": {
+                    "Personal": {
+                        "position": "513, 528",
+                        "fraction": 1,
+                        "size": "54, 6"
+                    },
+                    "Aircraft": {
+                        "position": "603, 142",
+                        "fraction": 1,
+                        "size": "70, 6"
+                    }
+                },
+                "root": "22, 2.9980251789093018, 50",
+                "weaponText": [
+                    {
+                        "name": "Reticle",
+                        "text": "+"
+                    }
+                ],
+                "aircraftPosition": "358.3218994140625, 140, 34.719234466552734",
+                "groundViewport": "1081, 653"
+            },
+            "passed": true,
+            "name": "The live Ground view shows both world bars and compact combat HUD"
+        },
+        {
+            "observed": {
+                "otherClientLobby": {
+                    "role": "Ground",
+                    "signEnabled": true,
+                    "camera": {
+                        "viewport": "1081, 653",
+                        "touch": false,
+                        "camera": "278.000031, 7.73328447, 151.074066, 0.99999994, -3.47388891e-07, 1.29646378e-06, 0, 0.965925276, 0.258820772, -1.34219863e-06, -0.258820742, 0.965925336",
+                        "fieldOfView": 70
+                    },
+                    "cap": "0.862745, 0.145098, 0.176471",
+                    "keyEnabled": true
+                },
+                "at30": {
+                    "hud": "9:57  \u2022  1 Ground",
+                    "health": {
+                        "Operator": {
+                            "position": "8, 30",
+                            "fraction": 1,
+                            "size": "64, 6"
+                        }
+                    },
+                    "camera": {
+                        "touch": false,
+                        "viewport": "1081, 653",
+                        "camera": "216, 140, 288, 0.718246281, -0.502737761, -0.481016576, 0.695247412, 0.545829535, 0.467655003, 0.0274452846, -0.670316994, 0.741567194",
+                        "uri": "rbxtemp://196",
+                        "fieldOfView": 30
+                    },
+                    "lobby": {
+                        "cap": "0.329412, 0.054902, 0.0666667",
+                        "wallTint": "0.3825, 0.3825, 0.3825",
+                        "keyEnabled": false,
+                        "signEnabled": false
+                    },
+                    "weaponText": [
+                        {
+                            "name": "GAU23",
+                            "text": "1 \u00b7 30mm"
+                        },
+                        {
+                            "name": "M102",
+                            "text": "2 \u00b7 105mm"
+                        },
+                        {
+                            "name": "Recenter",
+                            "text": "R \u2022 Recenter"
+                        },
+                        {
+                            "name": "Reticle",
+                            "text": "+"
+                        }
+                    ],
+                    "targets": [
+                        -2
+                    ],
+                    "weapon": "GAU23"
+                },
+                "at40": {
+                    "hud": "9:56  \u2022  1 Ground",
+                    "health": {
+                        "Operator": {
+                            "position": "8, 30",
+                            "fraction": 1,
+                            "size": "64, 6"
+                        }
+                    },
+                    "camera": {
+                        "touch": false,
+                        "viewport": "1081, 653",
+                        "camera": "216, 140, 288, 0.718246281, -0.502737761, -0.481016576, 0.695247412, 0.545829535, 0.467655003, 0.0274452846, -0.670316994, 0.741567194",
+                        "uri": "rbxtemp://198",
+                        "fieldOfView": 40
+                    },
+                    "lobby": {
+                        "cap": "0.329412, 0.054902, 0.0666667",
+                        "wallTint": "0.3825, 0.3825, 0.3825",
+                        "keyEnabled": false,
+                        "signEnabled": false
+                    },
+                    "weaponText": [
+                        {
+                            "name": "GAU23",
+                            "text": "1 \u00b7 30mm"
+                        },
+                        {
+                            "name": "M102",
+                            "text": "2 \u00b7 105mm"
+                        },
+                        {
+                            "name": "Recenter",
+                            "text": "R \u2022 Recenter"
+                        },
+                        {
+                            "name": "Reticle",
+                            "text": "+"
+                        }
+                    ],
+                    "targets": [
+                        -2
+                    ],
+                    "weapon": "M102"
+                }
+            },
+            "passed": true,
+            "name": "The live operator sees a dark lobby and a readable HUD at both weapon zooms"
+        },
+        {
+            "observed": {
+                "restored": {
+                    "first": {
+                        "role": "Waiting",
+                        "signEnabled": true,
+                        "camera": {
+                            "viewport": "1081, 653",
+                            "touch": false,
+                            "camera": "520, 7.73326302, 12.0740738, 1, 0, 0, 0, 0.965925932, 0.258819073, 0, -0.258819073, 0.965925932",
+                            "fieldOfView": 70
+                        },
+                        "cap": "0.862745, 0.145098, 0.176471",
+                        "keyEnabled": true
+                    },
+                    "second": {
+                        "role": "Waiting",
+                        "signEnabled": true,
+                        "camera": {
+                            "viewport": "1081, 653",
+                            "touch": false,
+                            "camera": "520, 7.73326302, 12.0740738, 1, 0, 0, 0, 0.965925932, 0.258819073, 0, -0.258819073, 0.965925932",
+                            "fieldOfView": 70
+                        },
+                        "cap": "0.862745, 0.145098, 0.176471",
+                        "keyEnabled": true
+                    }
+                },
+                "intermission": {
+                    "winner": true,
+                    "untilSeconds": 1795969269.443991,
+                    "intermissionId": 2
+                },
+                "lobby": {
+                    "first": {
+                        "protected": true,
+                        "intermissionId": 2,
+                        "phase": "Lobby",
+                        "deadline": 0,
+                        "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:12",
+                        "population": 2,
+                        "role": "Waiting",
+                        "untilSeconds": 1795969269.443991,
+                        "position": "520, 2.9980251789093018, 0",
+                        "life": "Waiting",
+                        "trace": [],
+                        "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+                        "roundId": 1
+                    },
+                    "second": {
+                        "protected": true,
+                        "intermissionId": 2,
+                        "phase": "Lobby",
+                        "deadline": 0,
+                        "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:12",
+                        "population": 2,
+                        "role": "Waiting",
+                        "untilSeconds": 1795969269.443991,
+                        "position": "520, 2.9980251789093018, 0",
+                        "life": "Waiting",
+                        "trace": [
+                            {
+                                "input": "Enum.UserInputType.Keyboard",
+                                "consumed": true,
+                                "key": "Enum.KeyCode.E",
+                                "position": "0, 0, 0"
+                            }
+                        ],
+                        "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+                        "roundId": 1
+                    }
+                },
+                "results": {
+                    "first": {
+                        "protected": false,
+                        "intermissionId": 2,
+                        "phase": "Results",
+                        "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:18",
+                        "population": 2,
+                        "role": "Gunship",
+                        "untilSeconds": 1795969269.443991,
+                        "deadline": 1795969845.626928,
+                        "life": "Eliminated",
+                        "trace": [],
+                        "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+                        "roundId": 1
+                    },
+                    "second": {
+                        "protected": false,
+                        "intermissionId": 2,
+                        "phase": "Results",
+                        "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:18",
+                        "population": 2,
+                        "role": "Ground",
+                        "untilSeconds": 1795969269.443991,
+                        "deadline": 1795969845.626928,
+                        "life": "Eliminated",
+                        "trace": [
+                            {
+                                "input": "Enum.UserInputType.Keyboard",
+                                "consumed": true,
+                                "key": "Enum.KeyCode.E",
+                                "position": "0, 0, 0"
+                            }
+                        ],
+                        "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+                        "roundId": 1
+                    }
+                }
+            },
+            "passed": true,
+            "name": "Result appears and both return to the protected lobby with one replay deadline"
+        },
+        {
+            "observed": {
+                "first": {
+                    "protected": false,
+                    "intermissionId": 0,
+                    "phase": "Scatter",
+                    "deadline": 1795969290.65112,
+                    "population": 2,
+                    "role": "Ground",
+                    "untilSeconds": 0,
+                    "position": "-20.000131607055664, 2.996613025665283, 108.00001525878906",
+                    "hud": "DEPLOYING",
+                    "trace": [],
+                    "life": "Alive",
+                    "roundId": 2
+                },
+                "second": {
+                    "protected": true,
+                    "intermissionId": 0,
+                    "phase": "Scatter",
+                    "deadline": 1795969290.65112,
+                    "population": 2,
+                    "role": "Gunship",
+                    "untilSeconds": 0,
+                    "position": "520, 3, -15",
+                    "hud": "DEPLOYING",
+                    "trace": [
+                        {
+                            "input": "Enum.UserInputType.Keyboard",
+                            "consumed": true,
+                            "key": "Enum.KeyCode.E",
+                            "position": "0, 0, 0"
+                        }
+                    ],
+                    "life": "Alive",
+                    "roundId": 2
+                }
+            },
+            "passed": true,
+            "name": "Without a press both players replay only after timer expiry"
+        }
+    ],
+    "clientCount": 2,
+    "skipped": 0,
+    "suite": "P40-integrated-v1.1",
+    "nativeTriggers": [
+        {
+            "userId": -2,
+            "clientObservedAt": 1795969224.456776
+        }
+    ],
+    "discovered": 10,
+    "elapsedSeconds": 94.86287093162537,
+    "roundsObserved": [
+        1,
+        2
+    ],
+    "environment": "local Studio SDK multiplayer",
+    "mapping": "PlayersVsC130Tests",
+    "serverSmoke": {
+        "errors": 0,
+        "skipped": 0,
+        "discovered": 224,
+        "passed": 224,
+        "failed": 0
+    },
+    "quickReplay": true,
+    "nativeClientReady": {
+        "-1": true,
+        "-2": true
+    },
+    "phone": false
+}

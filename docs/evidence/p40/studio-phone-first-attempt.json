@@ -1,0 +1,105 @@
+{
+    "phases": [],
+    "passed": 2,
+    "nativeTouchPrompt": true,
+    "startedWith": 1,
+    "clientSmoke": {
+        "-1": {
+            "errors": 0,
+            "skipped": 0,
+            "userId": -1,
+            "discovered": 30,
+            "seed": 1,
+            "environment": "Studio",
+            "suite": "P01-client",
+            "failed": 0,
+            "passed": 30
+        }
+    },
+    "expected": 10,
+    "failed": 1,
+    "cases": [
+        {
+            "observed": {
+                "protected": true,
+                "intermissionId": 0,
+                "phase": "Lobby",
+                "deadline": 0,
+                "population": 1,
+                "role": "Ground",
+                "untilSeconds": 0,
+                "position": "520, 3, 0",
+                "hud": "Waiting for players  1/2",
+                "trace": [],
+                "life": "Alive",
+                "roundId": 0
+            },
+            "passed": true,
+            "name": "One actual client sees 1/2 waiting and disabled interaction"
+        },
+        {
+            "observed": {
+                "first": {
+                    "protected": true,
+                    "intermissionId": 1,
+                    "distanceFromAnchor": 24.76542854309082,
+                    "phase": "Lobby",
+                    "deadline": 0,
+                    "population": 2,
+                    "role": "Waiting",
+                    "untilSeconds": 1795969144.261214,
+                    "position": "520, 2.9980251789093018, -15",
+                    "hud": "Intermission  1:54",
+                    "trace": [],
+                    "life": "Waiting",
+                    "roundId": 0
+                },
+                "second": {
+                    "protected": true,
+                    "intermissionId": 1,
+                    "phase": "Lobby",
+                    "deadline": 0,
+                    "population": 2,
+                    "role": "Waiting",
+                    "untilSeconds": 1795969144.261214,
+                    "position": "520, 2.9977495670318604, 0",
+                    "hud": "Intermission  2:00",
+                    "trace": [],
+                    "life": "Waiting",
+                    "roundId": 0
+                }
+            },
+            "passed": true,
+            "name": "Both actual clients receive the same first countdown and native cap prompt"
+        },
+        {
+            "name": "Both clients load the settled bust, shadow key and native pedestal",
+            "passed": false,
+            "failure": "ServerScriptService.P40QualificationServer:183: server timed out: both actual clients finish the native preload and smoke cases"
+        }
+    ],
+    "studioVersion": "0.748.0.7481526",
+    "clientCount": 2,
+    "failure": "ServerScriptService.P40QualificationServer:78: ServerScriptService.P40QualificationServer:183: server timed out: both actual clients finish the native preload and smoke cases",
+    "skipped": 7,
+    "suite": "P40-integrated-v1.1",
+    "nativeTriggers": [],
+    "discovered": 3,
+    "elapsedSeconds": 78.3062949180603,
+    "roundsObserved": [],
+    "environment": "local Studio SDK multiplayer",
+    "mapping": "PlayersVsC130Tests",
+    "serverSmoke": {
+        "errors": 0,
+        "skipped": 0,
+        "discovered": 224,
+        "passed": 224,
+        "failed": 0
+    },
+    "quickReplay": true,
+    "nativeClientReady": {
+        "-1": true,
+        "-2": true
+    },
+    "phone": true
+}
