@@ -20,6 +20,8 @@ Imagine two players reaching the same launcher. [LauncherRuntime](LauncherRuntim
 
 The rifle follows the same division of work. [GroundCombatService](GroundCombatService.luau) tracks ammunition and reloads. [GroundCombatRuntime](GroundCombatRuntime.luau) connects it to the equipped rifle and checks a shot against the world.
 
+When a Ground player reloads, `GroundCombatRuntime` publishes the rifle's loaded ammo, magazine capacity and timing. `CombatRuntime` publishes the operator weapons' readiness and configured capacities. The aircraft health snapshot carries the round ID so the client can match it to the right plane after replay. The client uses these facts to size the bars. [GroundCombatRuntime](GroundCombatRuntime.luau) · [CombatRuntime](CombatRuntime.luau) · [Client combat bars](../client/README.md#read-the-combat-bars)
+
 ## Battlefield medkits
 
 For the five single-use health cases, start with [MedkitService](MedkitService.luau) for who can use a case and [MedkitRuntime](MedkitRuntime.luau) for placement, prompts and restoration.

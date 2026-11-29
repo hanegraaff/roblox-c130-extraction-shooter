@@ -8,6 +8,7 @@ Roblox puts this folder in **ReplicatedStorage**, a container whose contents are
 | --- | --- |
 | The map edge or the plane's path | [MapRules](MapRules.luau) describes the combat circle and samples the orbit at a given angle. [AircraftPanRules](AircraftPanRules.luau) bounds the operator's camera focus within the level square. |
 | A Ground camera or aiming change | [GroundCameraRules](GroundCameraRules.luau) calculates room boundaries, zoom transitions and the screen row for the reticle. The [client camera](../client/GroundIndoorCamera.luau) applies those calculations to the player's actual view. |
+| How a combat bar fills | [PlayerPresentation](PlayerPresentation.luau) converts health and loaded ammunition to fractions of their capacity and computes elapsed reload or cooldown progress from a server deadline. |
 | An adjustable game setting | [BalanceSchema](BalanceSchema.luau) defines fields and limits used by the balance panel and its server handlers. |
 | Starting or stopping a controller | [Lifecycle](Lifecycle.luau) starts a group of components and releases what they own when they stop. |
 

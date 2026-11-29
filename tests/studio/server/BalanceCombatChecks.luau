@@ -9,7 +9,6 @@ local HttpService = game:GetService("HttpService")
 local Server = game:GetService("ServerScriptService").Server
 local Runtime = require(Server.GameRuntime)
 local Schema = require(ReplicatedStorage.Shared.BalanceSchema)
-local Presentation = require(ReplicatedStorage.Shared.PlayerPresentation)
 local Fixture = require(script.Parent.P11CombatFixture)
 local Checks = {}
 type Bag = { [string]: unknown }
@@ -91,7 +90,7 @@ function Checks.panels(ctx: Context)
 end
 
 -- Exercises both Ground weapons and both aircraft weapons at non-default
--- settings. Actual HP, weapon deadlines and role HUD text are the witnesses.
+-- settings. Actual HP, weapon deadlines and the health-meter ratios are the witnesses.
 function Checks.weapons(ctx: Context)
     local runtime, values, probe = ctx.runtime, ctx.values, ctx.probe
     local round = runtime.rounds.match.snapshot().roundId
@@ -101,11 +100,11 @@ function Checks.weapons(ctx: Context)
         probe(player, "Weapon", { remote = remote, body = body })
     end
     local function aircraftHP(hp: number)
-        local text = Presentation.aircraftText(hp, values.aircraftHealthPerGround, false)
+        local fraction = hp / values.aircraftHealthPerGround
         ctx.waitFor(function()
             for _, p in { gunner, ground } do
-                local view = probe(p, "Observe", {}) :: Bag
-                if view.aircraftCurrent ~= hp or view.aircraftHUD ~= text then
+                local view = probe(p, "Observe", { healthFraction = fraction }) :: Bag
+                if view.aircraftCurrent ~= hp or view.aircraftHUD ~= fraction then
                     return false
                 end
             end

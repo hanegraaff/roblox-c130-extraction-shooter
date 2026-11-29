@@ -196,10 +196,12 @@ function CombatHarness.run()
                     local banner = gui:FindFirstChild("FoundationStatus")
                     local thermal = gui:FindFirstChild("ThermalHUD")
                     local round = if roundHud then roundHud:FindFirstChild("Round") else nil
-                    local profile = if thermal then thermal:FindFirstChild("Profile") else nil
+                    assert(round and round:IsA("TextLabel") and thermal, "operator HUD missing")
+                    assert(not thermal:FindFirstChild("Profile"), "operator text banner obscures aiming")
+                    local weaponControls = gui:FindFirstChild("OperatorTouchControls") or thermal
                     assert(
-                        round and round:IsA("TextLabel") and profile and profile:IsA("TextLabel"),
-                        "operator labels missing"
+                        weaponControls:FindFirstChild("GAU23") and weaponControls:FindFirstChild("M102"),
+                        "operator weapon controls missing"
                     )
                     assert(
                         banner and banner:IsA("ScreenGui") and not banner.Enabled,

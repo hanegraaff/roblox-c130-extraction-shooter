@@ -1027,6 +1027,8 @@ def main() -> None:
         "ServerScriptService/Server/Bootstrap": "ModuleScript",
         "StarterPlayer/StarterPlayerScripts/Client": "LocalScript",
         "StarterPlayer/StarterPlayerScripts/Client/StatusPanel": "ModuleScript",
+        "StarterPlayer/StarterPlayerScripts/Client/CombatHealth": "ModuleScript",
+        "StarterPlayer/StarterPlayerScripts/Client/CombatMeter": "ModuleScript",
         "Workspace/World/Battlefield/GroundSpawn": "SpawnLocation",
         "ServerScriptService/Server/BlastGeometry": "ModuleScript",
         "ReplicatedStorage/Shared/BalanceSchema": "ModuleScript",
@@ -1114,6 +1116,12 @@ def main() -> None:
     ):
         if tests.get(name) != "ModuleScript" or name in release:
             raise RuntimeError(f"P30 medkit fixture missing from tests or leaked to release: {name}")
+    for name in (
+        "ReplicatedStorage/ClientSpecs/CombatHealth.spec",
+        "StarterPlayer/StarterPlayerScripts/ClientTests/CombatHudProbe",
+    ):
+        if tests.get(name) != "ModuleScript" or name in release:
+            raise RuntimeError(f"P38 HUD fixture missing from tests or leaked to release: {name}")
     for name in ("ServerStorage/Tests/Studio/LobbyGeometry.spec", "ReplicatedStorage/ClientSpecs/GroundIndoorCamera.spec"):
         if tests.get(name) != "ModuleScript" or name in release:
             raise RuntimeError(f"P22 camera or lobby fixture missing from tests or leaked to release: {name}")

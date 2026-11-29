@@ -165,6 +165,7 @@ function GroundCombatRuntime.start(
         aircraftState:SetAttribute("Health", state.health)
         aircraftState:SetAttribute("MaxHealth", state.maximum)
         aircraftState:SetAttribute("Destroyed", state.destroyed)
+        aircraftState:SetAttribute("HealthRoundId", match.snapshot().roundId)
     end
     local function eligible(player: Player, now: number, allowScatter: boolean): boolean
         local state = match.snapshot()
@@ -268,6 +269,10 @@ function GroundCombatRuntime.start(
         )
         tool:SetAttribute("NextFire", state.nextFire)
         tool:SetAttribute("ReloadUntil", state.reloadUntil)
+        tool:SetAttribute(
+            "ReloadDuration",
+            if getBalance then getBalance().m7Reload else GroundCombatService.reloadSeconds
+        )
     end
     local function spendBudget(player: Player, now: number): boolean
         local bucket = buckets[player]
@@ -692,6 +697,7 @@ function GroundCombatRuntime.start(
             aircraftState:SetAttribute("Health", nil)
             aircraftState:SetAttribute("MaxHealth", nil)
             aircraftState:SetAttribute("Destroyed", nil)
+            aircraftState:SetAttribute("HealthRoundId", nil)
             aircraftState:SetAttribute("GroundShot", nil)
         end,
     },

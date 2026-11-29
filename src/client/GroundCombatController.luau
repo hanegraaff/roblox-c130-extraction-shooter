@@ -17,6 +17,7 @@ local PlayerPresentation = require(ReplicatedStorage.Shared.PlayerPresentation)
 local Validation = require(ReplicatedStorage.Shared.Validation)
 local GroundInput = require(script.Parent.GroundInput)
 local GroundCameraRules = require(ReplicatedStorage.Shared.GroundCameraRules)
+local CombatMeter = require(script.Parent.CombatMeter)
 local GroundCombatController = {}
 local renderOwnerCount = 0
 type LauncherView = {
@@ -46,9 +47,9 @@ end
 -- Phone readiness stays on the top-right edge, clear of the raised aim column.
 function GroundCombatController.statusLayout(touch: boolean): (UDim2, UDim2)
     if touch then
-        return UDim2.new(1, -8, 0, 4), UDim2.fromOffset(178, 20)
+        return UDim2.new(1, -8, 0, 12), UDim2.fromOffset(150, 8)
     end
-    return UDim2.new(0.5, 0, 1, -100), UDim2.fromOffset(330, 36)
+    return UDim2.new(0.5, 0, 1, -100), UDim2.fromOffset(96, 8)
 end
 
 -- Copies the bounded presentation fields before using positions or ownership.
@@ -102,19 +103,14 @@ function GroundCombatController.new(
             projectionOrigin.BackgroundTransparency = 1
             projectionOrigin.Size = UDim2.fromOffset(0, 0)
             projectionOrigin.Parent = gui
-            local label = Instance.new("TextLabel")
-            label.Name = "RifleStatus"
-            label.AnchorPoint = Vector2.new(0.5, 1)
             local function touchEnabled(): boolean
                 return if touchProvider then touchProvider() else UserInputService.TouchEnabled
             end
-            label.Position, label.Size = GroundCombatController.statusLayout(touchEnabled())
-            label.BackgroundColor3 = Color3.fromRGB(16, 23, 31)
-            label.BackgroundTransparency = 0.2
-            label.TextColor3 = Color3.new(1, 1, 1)
-            label.Font = Enum.Font.Gotham
-            label.TextSize = 16
-            label.Parent = gui
+            local weaponMeters = Instance.new("Frame")
+            weaponMeters.Name = "WeaponMeters"
+            weaponMeters.BackgroundTransparency = 1
+            weaponMeters.Parent = gui
+            local ammoMeter, readinessMeter = CombatMeter.weapon(weaponMeters)
             local reticle = Instance.new("TextLabel")
             reticle.Name = "Reticle"
             reticle.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -145,23 +141,14 @@ function GroundCombatController.new(
             reloadButton.BackgroundColor3 = Color3.fromRGB(35, 44, 55)
             reloadButton.TextColor3 = Color3.new(1, 1, 1)
             reloadButton.Parent = gui
-            local launcherLabel = label:Clone()
-            launcherLabel.Name = "LauncherStatus"
-            launcherLabel.Position = UDim2.new(0.5, 0, 1, -204)
-            launcherLabel.Size = UDim2.fromOffset(360, 28)
-            launcherLabel.TextSize = 14
-            launcherLabel.Parent = gui
-            local healthLabel = label:Clone()
-            healthLabel.Name = "GroundHealth"
-            healthLabel.AnchorPoint = Vector2.zero
-            healthLabel.Size = UDim2.fromOffset(188, 28)
-            healthLabel.TextSize = 14
-            healthLabel.Parent = gui
-            local feedback = label:Clone()
+            local feedback = Instance.new("TextLabel")
             feedback.Name = "ActionFeedback"
             feedback.AnchorPoint = Vector2.new(1, 0)
-            feedback.Size = UDim2.fromOffset(320, 34)
-            feedback.TextSize = 14
+            feedback.Size = UDim2.fromOffset(210, 32)
+            feedback.BackgroundColor3 = Color3.fromRGB(16, 23, 31)
+            feedback.BackgroundTransparency = 0.2
+            feedback.Font = Enum.Font.Gotham
+            feedback.TextSize = 13
             feedback.TextColor3 = Color3.fromRGB(255, 218, 155)
             feedback.TextWrapped = true
             feedback.Visible = false
@@ -422,12 +409,10 @@ function GroundCombatController.new(
                         gui.ScreenInsets = if touch
                             then Enum.ScreenInsets.CoreUISafeInsets
                             else Enum.ScreenInsets.DeviceSafeInsets
-                        label.AnchorPoint = if touch then Vector2.new(1, 0) else Vector2.new(0.5, 1)
-                        label.Position, label.Size = GroundCombatController.statusLayout(touch)
-                        label.TextSize = if touch then 13 else 16
-                        healthLabel.Size =
-                            UDim2.fromOffset(if touch then 144 else 218, if touch then 20 else 28)
-                        healthLabel.TextSize = if touch then 13 else 14
+                        weaponMeters.AnchorPoint = if touch then Vector2.new(1, 0) else Vector2.new(0.5, 1)
+                        weaponMeters.Position, weaponMeters.Size = GroundCombatController.statusLayout(touch)
+                        launcherButtons.Drop.Text = if touch then "DROP" else "G  DROP"
+                        launcherButtons.Pickup.Text = if touch then "PICK UP" else "E  PICK UP"
                         fireButton.AnchorPoint = Vector2.new(1, 0)
                         fireButton.Position = UDim2.new(1, -8, 0, 50)
                         fireButton.Size = UDim2.fromOffset(64, 52)
@@ -438,8 +423,9 @@ function GroundCombatController.new(
                     end
                     if not touch then
                         local origin = projectionOrigin.AbsolutePosition
-                        healthLabel.Position = UDim2.fromOffset(12, 169 + layoutInset.Y - origin.Y)
                         feedback.Position = UDim2.new(1, -12, 0, 95 + layoutInset.Y - origin.Y)
+                    else
+                        feedback.Position = UDim2.new(1, -8, 0, 106)
                     end
                     local roundId = roundState:GetAttribute("RoundId")
                     if type(roundId) == "number" and roundId ~= round then
@@ -465,7 +451,7 @@ function GroundCombatController.new(
                     local visible = canFire or eligibleGround(true)
                     local overlay = overlayOpen()
                     gui.Enabled = visible
-                    label.Visible = not touch or canFire
+                    weaponMeters.Visible = canFire and selected ~= nil and not overlay
                     fireButton.Visible = canFire and touch and selected ~= nil and not overlay
                     reloadButton.Visible = fireButton.Visible
                         and selected ~= nil
@@ -500,10 +486,10 @@ function GroundCombatController.new(
                             launcher = view
                         end
                     end
-                    local launcherPhase, owns, near = launcherFacts()
+                    local _, owns, near = launcherFacts()
                     local backpack = player:FindFirstChildOfClass("Backpack")
                     launcherButtons.Pickup.Visible = near and not owns and not GroundInput.menuOpen(playerGui)
-                    launcherButtons.Drop.Visible = owns and touch and not overlay
+                    launcherButtons.Drop.Visible = owns and not overlay
                     launcherButtons.M7.Visible = touch
                         and not overlay
                         and backpack ~= nil
@@ -533,70 +519,43 @@ function GroundCombatController.new(
                         action.Position = UDim2.new(0.5, left + width * 0.5, 1, if touch then -98 else -160)
                         left += width + gap
                     end
-                    launcherLabel.Visible = not touch
-                    if not touch then
-                        local ownerId = if launcher then launcher.ownerId else nil
-                        local carrier = if ownerId
-                            then game:GetService("Players"):GetPlayerByUserId(ownerId)
-                            else nil
-                        launcherLabel.Text = PlayerPresentation.launcherText(
-                            launcherPhase,
-                            owns,
-                            near,
-                            if carrier then string.sub(carrier.DisplayName, 1, 18) else nil
-                        )
-                    end
-                    feedback.Visible = visible and not touch and not overlay and os.clock() < feedbackUntil
-                    local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
-                    healthLabel.Visible = visible and humanoid ~= nil
-                    if touch then
-                        healthLabel.Position = UDim2.fromOffset(8, if canFire then 56 else 6)
-                    end
-                    if humanoid then
-                        local text = string.format(
-                            if touch then "HP %d/%d" else "YOUR HEALTH  %d / %d",
-                            math.ceil(humanoid.Health),
-                            math.ceil(humanoid.MaxHealth)
-                        )
-                        local restored = humanoid:GetAttribute("MedkitHealAmount")
-                        local untilSeconds = humanoid:GetAttribute("MedkitHealUntil")
-                        if
-                            type(restored) == "number"
-                            and type(untilSeconds) == "number"
-                            and workspace:GetServerTimeNow() < untilSeconds
-                        then
-                            healthLabel.Text = text
-                                .. string.format("  +%g HP", math.round(restored * 10) / 10)
-                            healthLabel.TextColor3 = Color3.fromRGB(158, 241, 175)
-                        else
-                            healthLabel.Text = text
-                            healthLabel.TextColor3 = label.TextColor3
-                        end
-                    end
+                    feedback.Visible = visible and not overlay and os.clock() < feedbackUntil
                     if not canFire or overlay then
                         held = false
                         fireTouch = nil
                     end
-                    if not visible then
-                        return
-                    end
                     if not canFire then
-                        label.Text = if touch then "" else "Weapons unlock at aircraft arrival"
                         return
                     end
                     local serverTime = workspace:GetServerTimeNow()
-                    local rocket = if selected and selected.Name == "Rocket launcher" then selected else nil
-                    if rocket then
-                        local reloadUntil = rocket:GetAttribute("ReloadUntil")
-                        label.Text = if type(reloadUntil) == "number" and reloadUntil > serverTime
-                            then string.format("ROCKET • Reload %.1fs", reloadUntil - serverTime)
-                            elseif touch then "ROCKET • 1 ready"
-                            else "ROCKET • 1 ready • G drop"
-                    elseif selected then
-                        label.Text = PlayerPresentation.rifleText(rifleReadiness(selected), serverTime, touch)
-                    else
-                        label.Text = if touch then "" else "Equip M-7 / launcher to fire"
-                        label.Visible = not touch
+                    local equippedTool = selected
+                    local rocket = if equippedTool and equippedTool.Name == "Rocket launcher"
+                        then equippedTool
+                        else nil
+                    if equippedTool then
+                        local interval = equippedTool:GetAttribute("ShotInterval")
+                        local reloadUntil = equippedTool:GetAttribute("ReloadUntil")
+                        local readiness = PlayerPresentation.readinessFraction(
+                            reloadUntil,
+                            if rocket then interval else equippedTool:GetAttribute("ReloadDuration"),
+                            serverTime
+                        )
+                        CombatMeter.update(
+                            ammoMeter,
+                            PlayerPresentation.gaugeFraction(
+                                equippedTool:GetAttribute("Ammo"),
+                                if rocket then 1 else equippedTool:GetAttribute("MaxAmmo")
+                            )
+                        )
+                        CombatMeter.update(
+                            readinessMeter,
+                            readiness
+                                or PlayerPresentation.readinessFraction(
+                                    equippedTool:GetAttribute("NextFire"),
+                                    interval,
+                                    serverTime
+                                )
+                        )
                     end
                     local camera = workspace.CurrentCamera
                     if not camera then

@@ -83,7 +83,7 @@ Spawn one launcher at each of four validated sites at deployment. The hangar pic
 
 The carrier retains their M-7 and can switch weapons or voluntarily drop the launcher. During Scatter and Active, death, character reset or disconnect drops it at the last valid ground position so a teammate can recover it. Terminal-round cleanup takes precedence over recovery. An unreachable or out-of-bounds drop is relocated to the original anchor. Carrying, dropping, rejoining and re-picking cannot clone it or reset its reload progress.
 
-Each launcher starts loaded and holds one rocket. Its server-owned reload deadline stays with its round identity through a handover. The shipped wait is 15 seconds. The M-7 refills an equipped living player's partial or empty magazine from unlimited reserve. The desktop and touch HUDs show the loaded rounds, ∞, and any active reload timer. Elimination or round teardown discards a pending reload. Reset removes the old equipment and creates one loaded launcher at each site and a full magazine for each newly deployed Ground player.
+Each launcher starts loaded and holds one rocket. Its server-owned reload deadline stays with its round identity through a handover. The shipped wait is 15 seconds. The M-7 refills an equipped living player's partial or empty magazine from unlimited reserve. In v1.1, the desktop and touch HUDs show the equipped weapon’s loaded ammunition and reload progress with compact bars. Elimination or round teardown discards a pending reload. Reset removes the old equipment and creates one loaded launcher at each site and a full magazine for each newly deployed Ground player.
 
 ## Combat, cover and destruction
 
@@ -170,7 +170,7 @@ shared P18 one-howitzer/two-second-30mm, persistent credit, real-opening and saf
 Floors, stairs and supports stay stable. Its authored room bounds support closer
 Ground camera framing and restore prior zoom at exit. [Outpost integration and review](plans/17-integrate-military-outpost.md)
 
-In v1.1, a compact health bar and current/maximum value follow the Ground player beneath their avatar. A second bar follows the visible aircraft above its model. Both use live round values. Remove the operator’s persistent weapon/zoom/ammo/aim sentence. Show compact weapon selection, ammunition and readiness at the relevant controls. Give warnings, timers and results space when they affect the player’s next action. Spectator mode closes at result commit. [Combat HUD plan](plans/38-combat-hud.md)
+In v1.1, a compact health bar follows the Ground player beneath their avatar. A second bar follows the visible aircraft above its model. The operator has a small screen meter for aircraft health in the inward-facing view. Health, remaining ammunition and weapon readiness use bar fills driven by live state. Place the weapon bars near the active controls and distinguish ammunition from reload or cooldown progress. Keep text for actions, phase timers, results and brief feedback that affects the player’s next move. Spectator mode closes at result commit. [Combat HUD plan](plans/38-combat-hud.md)
 
 In the normal lobby view the loaded bust retains the shadow definition around its face and clothing. In the operator’s thermal view the protected lobby reads as a dark building and exposed battlefield targets stay white. [Bust shading](plans/37-lobby-bust-shading.md) · [Lobby thermal view](plans/39-lobby-thermal.md)
 

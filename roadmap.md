@@ -12,8 +12,8 @@ Version 1.1 revises how players leave the lobby and what they see during play. O
 | --- | --- | --- |
 | [P36 · Lobby countdown and Deploy Now pedestal](plans/36-lobby-deploy-now.md) | Complete | P21–P24, P26 |
 | [P37 · Restore the bust’s settled appearance](plans/37-lobby-bust-shading.md) | Complete | P20, P22 and P36 lobby assembly |
-| [P38 · World-space health bars and quieter combat HUD](plans/38-combat-hud.md) | Ready | P24–P28 |
-| [P39 · Darken the lobby in the C-130 view](plans/39-lobby-thermal.md) | Planned | P31 and P36–P37 lobby art |
+| [P38 · World-space health bars and quieter combat HUD](plans/38-combat-hud.md) | Complete | P24–P28 |
+| [P39 · Darken the lobby in the C-130 view](plans/39-lobby-thermal.md) | Ready | P31 and P36–P37 lobby art |
 | [P40 · Qualify the v1.1 release candidate](plans/40-v1-1-release-candidate.md) | Planned | P36–P39 on one revision |
 
 Work down the table one increment at a time. P40 verifies the four changes together. Record a Roblox release version when publication to the named place and audience is authorized and verified. For a public launch, use [P35](plans/35-public-launch.md).

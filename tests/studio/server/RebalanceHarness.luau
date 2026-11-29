@@ -466,7 +466,7 @@ function Harness.run(finish: ((unknown) -> ())?)
             local spent = gunshipReadiness("M102")
             local duration = spent.reloadUntil - spent.nextFire + CombatService.profiles.M102.cadence
             assert(math.abs(duration - 12) < 1e-6, "M102 reload is not measured from accepted shot")
-            probe(gunner, "WeaponHUD", { kind = "Howitzer", prefix = "Reload " })
+            probe(gunner, "WeaponHUD", { kind = "Howitzer", reloading = true })
             selectWeapon("GAU23", 4)
             terrainFire("GAU23", 2)
             waitFor(function()
@@ -480,7 +480,7 @@ function Harness.run(finish: ((unknown) -> ())?)
                 after.ammo == 0 and after.reloadUntil == spent.reloadUntil,
                 "switch or early fire refilled M102"
             )
-            probe(gunner, "WeaponHUD", { kind = "Howitzer", prefix = "Reload " })
+            probe(gunner, "WeaponHUD", { kind = "Howitzer", reloading = true })
             local timing: Record = { kind = "howitzer-cooldown", durationSeconds = duration }
             table.insert(observations, timing)
         end)
@@ -534,11 +534,7 @@ function Harness.run(finish: ((unknown) -> ())?)
                     "rocket deadline not 15 seconds from actual fire"
                 )
                 local lastShot = assert(stateRecord("LauncherState", "LastShot"), "accepted rocket identity")
-                probe(
-                    player,
-                    "WeaponHUD",
-                    { kind = "Rocket", prefix = "ROCKET • Reload ", deadline = readyAt }
-                )
+                probe(player, "WeaponHUD", { kind = "Rocket", reloading = true, deadline = readyAt })
                 body:PivotTo(originPose)
                 root.Anchored, root.AssemblyLinearVelocity = anchored, Vector3.zero
                 assert(owned.groundCombat.trustCorrection(player), "return from controlled rocket aim failed")
@@ -560,11 +556,7 @@ function Harness.run(finish: ((unknown) -> ())?)
                     return owned.launcher.snapshot("Seedship").ownerId == recovering.UserId
                 end, "teammate recovery")
                 probe(recovering, "EquipLauncher", {})
-                probe(
-                    recovering,
-                    "WeaponHUD",
-                    { kind = "Rocket", prefix = "ROCKET • Reload ", deadline = readyAt }
-                )
+                probe(recovering, "WeaponHUD", { kind = "Rocket", reloading = true, deadline = readyAt })
                 probe(recovering, "Launcher", {
                     action = "Fire",
                     payload = {
@@ -615,7 +607,7 @@ function Harness.run(finish: ((unknown) -> ())?)
                     local head = character:FindFirstChild("Head")
                     assert(head and head:IsA("BasePart"), "rifle fixture head missing")
                     probe(player, "EquipRifle", {})
-                    probe(player, "WeaponHUD", { kind = "Rifle", prefix = "M-7 • 30 / ∞", ammo = 30 })
+                    probe(player, "WeaponHUD", { kind = "Rifle", ammo = 30 })
                     local target = head.Position + Vector3.yAxis * 300
                     combatIntent(player, CombatFixture.rifle(round, 1, target))
                     waitFor(function()
@@ -632,11 +624,7 @@ function Harness.run(finish: ((unknown) -> ())?)
                     waitFor(function()
                         return owned.groundCombat.readiness(player).reloadUntil > workspace:GetServerTimeNow()
                     end, "M-7 reload accepted", 4)
-                    probe(
-                        player,
-                        "WeaponHUD",
-                        { kind = "Rifle", prefix = "M-7 • 29 / ∞ • Reload ", ammo = 29 }
-                    )
+                    probe(player, "WeaponHUD", { kind = "Rifle", reloading = true, ammo = 29 })
                     combatIntent(player, CombatFixture.rifle(round, 3, target))
                     task.wait(0.2)
                     local pending = owned.groundCombat.readiness(player)
@@ -647,7 +635,7 @@ function Harness.run(finish: ((unknown) -> ())?)
                     waitFor(function()
                         return owned.groundCombat.readiness(player).ammo == 30
                     end, "M-7 reload refills", 4)
-                    probe(player, "WeaponHUD", { kind = "Rifle", prefix = "M-7 • 30 / ∞", ammo = 30 })
+                    probe(player, "WeaponHUD", { kind = "Rifle", ammo = 30 })
                 end
             )
         end
@@ -717,7 +705,7 @@ function Harness.run(finish: ((unknown) -> ())?)
             for _, player in Players:GetPlayers() do
                 if freshRound.members[player.UserId].role == "Ground" then
                     probe(player, "EquipRifle", {})
-                    probe(player, "WeaponHUD", { kind = "Rifle", prefix = "M-7 • 30 / ∞", ammo = 30 })
+                    probe(player, "WeaponHUD", { kind = "Rifle", ammo = 30 })
                 end
             end
             for _, site in { "Radar", "Hangar", "Depot", "Seedship" } do

@@ -1,0 +1,188 @@
+{
+  "p38-corrected-indoor-phone": {
+    "stage": "Indoor",
+    "observed": {
+      "observed": {
+        "snapshot": {
+          "pitch": 0,
+          "aircraft": {
+            "visible": false,
+            "fill": 0,
+            "pos": {
+              "1": 248,
+              "2": 12
+            },
+            "size": {
+              "1": 70,
+              "2": 6
+            }
+          },
+          "ammo": {
+            "visible": true,
+            "fraction": 1,
+            "pos": {
+              "1": 409,
+              "2": 12
+            },
+            "size": {
+              "1": 150,
+              "2": 4
+            },
+            "fill": 1
+          },
+          "cameraDistance": 5,
+          "foot": {
+            "1": 283.5,
+            "2": 286.420654296875,
+            "3": 5,
+            "4": false
+          },
+          "role": "Ground",
+          "reticle": {
+            "1": 272,
+            "2": 20
+          },
+          "camera": "Enum.CameraType.Custom",
+          "anchor": {
+            "1": 6547.99755859375,
+            "2": 1983.170166015625,
+            "3": -16.455764770507812,
+            "4": false
+          },
+          "round": 1,
+          "inset": {
+            "1": 0,
+            "2": 58
+          },
+          "ready": {
+            "visible": false,
+            "fill": 0,
+            "pos": {
+              "1": 409,
+              "2": 18
+            },
+            "size": {
+              "1": 150,
+              "2": 2
+            }
+          },
+          "view": "Ground",
+          "touch": true,
+          "coreHealth": false,
+          "subject": "Player2",
+          "max": 200,
+          "text": {
+            "1": {
+              "1": "Reticle",
+              "2": "+"
+            },
+            "2": {
+              "1": "Fire",
+              "2": "FIRE"
+            },
+            "3": {
+              "1": "Reload",
+              "2": "RELOAD"
+            },
+            "4": {
+              "1": "Round",
+              "2": "2:23  •  1 Ground"
+            },
+            "5": {
+              "1": "Heading",
+              "2": "PRESENTATION SETTINGS"
+            },
+            "6": {
+              "1": "Effects",
+              "2": "›  Effects  ·  Full"
+            },
+            "7": {
+              "1": "CameraShake",
+              "2": "Camera shake  ·  Reduced"
+            },
+            "8": {
+              "1": "Instructions",
+              "2": "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+            }
+          },
+          "own": {
+            "visible": true,
+            "fraction": 0.5323134231567382,
+            "pos": {
+              "1": 256,
+              "2": 175
+            },
+            "size": {
+              "1": 54,
+              "2": 6
+            },
+            "fill": 0.5323134064674377
+          },
+          "operator": {
+            "visible": false,
+            "fill": 0,
+            "pos": {
+              "1": 8,
+              "2": 30
+            },
+            "size": {
+              "1": 64,
+              "2": 6
+            }
+          },
+          "health": 106.46268463134766,
+          "life": "Alive",
+          "name": "Player2",
+          "fov": 70,
+          "viewport": {
+            "1": 567,
+            "2": 299
+          },
+          "body": "143.998291015625, 13.121294021606445, 163.99859619140625",
+          "thermal": [],
+          "aircraftPosition": "-308.5557861328125, 140, 185.45436096191406"
+        },
+        "room": "OutpostCommandRoom"
+      },
+      "passed": true,
+      "name": "indoor native Custom camera and personal health framing"
+    }
+  },
+  "p38-corrected-indoor-desktop": {
+    "pitch": 0,
+    "aircraft": false,
+    "personal": true,
+    "distance": 5,
+    "personalPosition": "514, 434",
+    "feet": "540.5, 687.9771118164062, 5",
+    "fraction": 0.7547966766357422,
+    "coreHealth": false,
+    "viewport": "1081, 653",
+    "feetVisible": false,
+    "max": 200,
+    "health": 150.95933532714844
+  },
+  "p38-native-death-restore": {
+    "stage": "role swap on next actual round",
+    "rows": {
+      "1": {
+        "life": "Eliminated",
+        "name": "Player2",
+        "coreHealth": true,
+        "own": false,
+        "ammo": false,
+        "role": "Ground",
+        "operator": false
+      },
+      "2": {
+        "life": "Eliminated",
+        "name": "Player1",
+        "coreHealth": true,
+        "own": false,
+        "ammo": false,
+        "role": "Gunship",
+        "operator": false
+      }
+    }
+  }
+}

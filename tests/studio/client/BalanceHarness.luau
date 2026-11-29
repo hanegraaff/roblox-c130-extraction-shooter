@@ -1,6 +1,7 @@
 --!strict
 -- P26 client observer in the test mapping. Relays bounded fixture operations over
 -- the real admin and weapon remotes. Every observation is sampled on this client.
+local CombatHudProbe = require(script.Parent.CombatHudProbe)
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GuiService = game:GetService("GuiService")
@@ -152,13 +153,10 @@ function Harness.run()
         assert(kind == "Observe", "unknown client operation")
         local gui = player.PlayerGui:FindFirstChild("BalancePanel")
         local button = if gui then gui:FindFirstChild("OpenBalance") else nil
-        local hud = player.PlayerGui:FindFirstChild("RoundHUD")
-        local hpLabel = if hud then hud:FindFirstChild("AircraftHealth") else nil
+        local expected = payload.healthFraction
         return {
-            aircraftHUD = if hpLabel
-                    and hpLabel:IsA("TextLabel")
-                    and hpLabel.Visible
-                then hpLabel.Text
+            aircraftHUD = if type(expected) == "number"
+                then CombatHudProbe.aircraftFraction(player, expected)
                 else nil,
             phase = state:GetAttribute("Phase"),
             minimum = state:GetAttribute("MinimumPlayers"),

@@ -149,27 +149,30 @@ function Harness.run()
             local humanoid = if player.Character
                 then player.Character:FindFirstChildOfClass("Humanoid")
                 else nil
-            local hud = gui:FindFirstChild("GroundHealth", true)
+            local health = gui:FindFirstChild("CombatHealth")
+            local hud = if health then health:FindFirstChild("Personal") else nil
             local expected, feedbackUntil = data.expectedHeal, data.feedbackUntil
             if expected ~= nil then
                 assert(type(expected) == "number" and type(feedbackUntil) == "number", "invalid heal sample")
-                local suffix = string.format("  +%g HP", math.round(expected * 10) / 10)
                 waitFor(function()
-                    hud = gui:FindFirstChild("GroundHealth", true)
                     return humanoid ~= nil
                         and humanoid:GetAttribute("MedkitHealUntil") == feedbackUntil
                         and humanoid:GetAttribute("MedkitHealAmount") == expected
                         and hud ~= nil
-                        and hud:IsA("TextLabel")
+                        and hud:IsA("Frame")
                         and hud.Visible
-                        and string.sub(hud.Text, -#suffix) == suffix
-                end, "medkit health feedback for " .. site .. suffix, 2)
+                        and hud:GetAttribute("Healing") == true
+                end, "medkit health bar accent for " .. site, 2)
             end
             return {
                 present = false,
                 heal = if humanoid then humanoid:GetAttribute("MedkitHealAmount") else nil,
                 health = if humanoid then humanoid.Health else nil,
-                feedback = if hud and hud:IsA("TextLabel") and hud.Visible then hud.Text else nil,
+                feedback = if hud
+                        and hud:IsA("Frame")
+                        and hud.Visible
+                    then hud:GetAttribute("Healing")
+                    else nil,
                 touch = seenOnTouch[site] == true and UserInputService.TouchEnabled,
             }
         end

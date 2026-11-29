@@ -1,0 +1,32 @@
+{
+  "sourceCommit": "0a2e7b18ad061da32fe7eecb08355207456f9870",
+  "sourceTree": "bbedbb1543dda9c1ca6fdf313007dda5ad9ffd3a",
+  "matchingGitHubCommit": "577e639c8168cbbace5979e2275f0ae8814bc605",
+  "command": "python3 scripts/verify.py",
+  "exitCode": 0,
+  "environment": {
+    "os": "macOS 27.2.1",
+    "architecture": "arm64",
+    "python": "3.15.2",
+    "rojo": "7.7.1"
+  },
+  "luauUnit": {"discovered": 100, "passed": 100, "failed": 0, "skipped": 0},
+  "luauServiceIntegration": {"discovered": 110, "passed": 110, "failed": 0, "skipped": 0},
+  "pythonTooling": {"ran": 27, "failed": 0, "skipped": 0},
+  "pythonAssets": {"ran": 82, "failed": 0, "skipped": 0},
+  "formatLintTypesAndExpectedRejections": "passed",
+  "artifacts": {
+    "build/game.rbxlx": {
+      "sha256": "f8ea2b42776e4719084d423c466bec79186ae1e70dcc005e440c0afe40baac20",
+      "instances": 28139,
+      "authoredPartChecks": 14739,
+      "runtimeScripts": 83
+    },
+    "build/tests.rbxlx": {
+      "sha256": "8abf2619ece0e7921bd80dc49b435408ddfebab3b5e181eaa80127da5afb3666",
+      "instances": 28387,
+      "authoredPartChecks": 14838
+    }
+  },
+  "artifactIsolation": "Both HUD modules appear in the two mappings. The focused test spec and shared HUD probe appear in the test mapping only."
+}

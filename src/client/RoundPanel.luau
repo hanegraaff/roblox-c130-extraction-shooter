@@ -14,6 +14,7 @@ local HttpService = game:GetService("HttpService")
 local Lifecycle = require(ReplicatedStorage.Shared.Lifecycle)
 local PlayerPresentation = require(ReplicatedStorage.Shared.PlayerPresentation)
 local AircraftArrival = require(script.Parent.AircraftArrival)
+local CombatHealth = require(script.Parent.CombatHealth)
 local ThermalCameraController = require(script.Parent.ThermalCameraController)
 local PresentationEffects = require(script.Parent.PresentationEffects)
 local WeaponAudio = require(script.Parent.WeaponAudio)
@@ -32,7 +33,6 @@ local surface = Color3.fromRGB(37, 51, 58)
 local selectedSurface = Color3.fromRGB(55, 78, 81)
 local textColor = Color3.fromRGB(242, 249, 247)
 local attention = Color3.fromRGB(255, 218, 155)
-local emptyTrack = Color3.fromRGB(47, 57, 65)
 
 local function style(item: GuiObject)
     item.BackgroundColor3 = background
@@ -139,23 +139,6 @@ function RoundPanel.new(
             gui.ResetOnSpawn = false
             gui.DisplayOrder = 1
             local label = makeLabel(gui, "Round", UDim2.fromOffset(12, 8), UDim2.fromOffset(300, 38))
-            local health =
-                makeLabel(gui, "AircraftHealth", UDim2.fromOffset(12, 55), UDim2.fromOffset(250, 34))
-            health.TextColor3 = textColor
-            local meter = Instance.new("Frame")
-            meter.Name = "Meter"
-            meter.BackgroundColor3 = emptyTrack
-            meter.BorderSizePixel = 0
-            meter.ClipsDescendants = true
-            meter.Parent = health
-            local fill = Instance.new("Frame")
-            fill.Name = "Fill"
-            fill.BorderSizePixel = 0
-            fill.Parent = meter
-            local displayedHealth: number? = nil
-            local lowHealth = Color3.fromRGB(238, 70, 62)
-            local mediumHealth = Color3.fromRGB(247, 185, 67)
-            local fullHealth = Color3.fromRGB(68, 216, 118)
             local cue = makeLabel(gui, "Cue", UDim2.new(0.5, 0, 0, 8), UDim2.fromOffset(252, 34))
             cue.AnchorPoint = Vector2.new(0.5, 0)
             cue.TextColor3 = attention
@@ -234,10 +217,12 @@ function RoundPanel.new(
             local weaponAudio = WeaponAudio.new(state, player)
             local weaponImpacts = WeaponImpactEffects.new(state)
             local connections: { RBXScriptConnection } = {}
-            local oldRoundId = -1
             local seenResult: string? = nil
             local result: PlayerPresentation.Result? = nil
             local view: View = "Waiting"
+            local stopHealth = CombatHealth.start(player, playerGui, state, function()
+                return view
+            end, thermal.ready)
             local direction = 0
             local canCycle = false
             local settingsOpen = false
@@ -305,7 +290,7 @@ function RoundPanel.new(
                 end
             end
 
-            local function update(deltaSeconds: number?)
+            local function update()
                 local phase = state:GetAttribute("Phase")
                 local role = player:GetAttribute("Role")
                 local life = player:GetAttribute("Life")
@@ -320,10 +305,6 @@ function RoundPanel.new(
                 local watching, theaterInReach = theater.update(roundId, inLobbyDuringRound)
                 local nextView: View = PlayerPresentation.view(phase, role, life, preview, watching)
                 local touch = touchEnabled()
-                if roundId ~= oldRoundId then
-                    oldRoundId = roundId
-                    displayedHealth = nil
-                end
                 if view ~= nextView or (touch and settingsOpen) then
                     settingsOpen = false
                     direction = 0
@@ -349,7 +330,7 @@ function RoundPanel.new(
                     else ""
                 weaponAudio.update(roundId, audioPhase, effectScale, serverSeconds)
                 weaponImpacts.update(roundId, audioPhase, effectScale, view == "Operator", serverSeconds)
-                local compactStats = touch and (view == "Ground" or view == "Operator" or view == "Spectator")
+                local compactStats = view == "Ground" or view == "Operator" or view == "Spectator"
                 local activeDetail = ""
                 if active then
                     local seconds =
@@ -359,44 +340,8 @@ function RoundPanel.new(
                         then string.format("%d:%02d", math.floor(seconds / 60), seconds % 60)
                         else "—"
                     local alive = if type(count) == "number" then tostring(count) else "—"
-                    activeDetail = if compactStats
-                        then timer .. "  •  " .. alive .. " Ground"
-                        else timer .. " remaining • " .. alive .. " Ground alive"
+                    activeDetail = timer .. "  •  " .. alive .. " Ground"
                 end
-                local aircraftState = ReplicatedStorage:FindFirstChild("AircraftState")
-                local aircraftText: string? = nil
-                local fraction: number? = nil
-                if (view == "Ground" or view == "Operator" or view == "Spectator") and aircraftState then
-                    local current = aircraftState:GetAttribute("Health")
-                    local maximum = aircraftState:GetAttribute("MaxHealth")
-                    local destroyed = aircraftState:GetAttribute("Destroyed") == true
-                    aircraftText = PlayerPresentation.aircraftText(current, maximum, destroyed)
-                    fraction = PlayerPresentation.aircraftFraction(current, maximum, destroyed)
-                end
-                health.Visible = fraction ~= nil
-                health.Text = aircraftText or ""
-                health.Position = if compactStats then UDim2.fromOffset(8, 30) else UDim2.fromOffset(12, 55)
-                health.Size = if compactStats then UDim2.fromOffset(160, 22) else UDim2.fromOffset(250, 34)
-                health.TextSize = if compactStats then 12 else 16
-                local thickness = if compactStats then 3 else 6
-                meter.Position = UDim2.new(0, 4, 1, -thickness - 1)
-                meter.Size = UDim2.new(1, -8, 0, thickness)
-                if fraction then
-                    local previousFraction = displayedHealth or fraction
-                    local opacity = 1 - math.exp(-18 * (deltaSeconds or 0))
-                    local displayed = previousFraction + (fraction - previousFraction) * opacity
-                    local value = if math.abs(displayed - fraction) < 0.002 then fraction else displayed
-                    displayedHealth = value
-                    fill.Size = UDim2.fromScale(value, 1)
-                    fill.BackgroundColor3 = if value < 0.5
-                        then lowHealth:Lerp(mediumHealth, value * 2)
-                        else mediumHealth:Lerp(fullHealth, (value - 0.5) * 2)
-                    meter.BackgroundColor3 = if fraction == 0 then lowHealth else emptyTrack
-                else
-                    displayedHealth = nil
-                end
-                health:SetAttribute("Fraction", fraction)
-
                 label.TextWrapped = true
                 if view == "GroundScatter" then
                     label.AnchorPoint = Vector2.new(if touch then 1 else 0.5, 0)
@@ -433,7 +378,7 @@ function RoundPanel.new(
                     label.Position = UDim2.fromOffset(12, 8)
                     label.Size = UDim2.fromOffset(300, 38)
                     label.TextSize = 14
-                    label.Text = if active then title .. "\n" .. activeDetail else title
+                    label.Text = title
                 else
                     label.AnchorPoint = Vector2.new(0.5, 0)
                     label.Position = UDim2.new(0.5, 0, 0, if touch then 4 else 112)
@@ -613,6 +558,7 @@ function RoundPanel.new(
                     connection:Disconnect()
                 end
                 setPlayerListSuppressed(false)
+                stopHealth()
                 effects.stop()
                 weaponAudio.stop()
                 weaponImpacts.stop()

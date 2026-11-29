@@ -1,0 +1,473 @@
+{
+  "sourceCommit": "0a2e7b18ad061da32fe7eecb08355207456f9870",
+  "sourceTree": "bbedbb1543dda9c1ca6fdf313007dda5ad9ffd3a",
+  "matchingGitHubCommit": "577e639c8168cbbace5979e2275f0ae8814bc605",
+  "studioVersion": "0.748.0.7481526",
+  "command": "StudioTestService:ExecuteMultiplayerTestAsync(2, {kind = \"P28\"})",
+  "ok": true,
+  "result": {
+    "initialClientCount": 2,
+    "skipped": 0,
+    "passed": 13,
+    "cases": [
+      {
+        "passed": true,
+        "name": "A3 round 1 replicates scatter on both actual clients"
+      },
+      {
+        "passed": true,
+        "name": "A2 round 1 permits movement and launcher transfers but blocks all fire"
+      },
+      {
+        "passed": true,
+        "name": "A1 A3 round 1 reveals once at canonical start and preserves Ground"
+      },
+      {
+        "passed": true,
+        "name": "P28 A2 authored aircraft reveals once on both actual clients"
+      },
+      {
+        "passed": true,
+        "name": "P28 A2 both zooms mask the rig and fire from the matching visible bore"
+      },
+      {
+        "passed": true,
+        "name": "P28 A2 real Ground client sees four moving rotors and the entire 90-second orbit"
+      },
+      {
+        "passed": true,
+        "name": "P28 A2 real Ground rifle damages a visible solid and misses outside the silhouette"
+      },
+      {
+        "passed": true,
+        "name": "P28 A3 native rocket sweeps destroy the aircraft and commit Ground victory"
+      },
+      {
+        "passed": true,
+        "name": "A3 round 2 replicates scatter on both actual clients"
+      },
+      {
+        "passed": true,
+        "name": "A2 round 2 permits movement and launcher transfers but blocks all fire"
+      },
+      {
+        "passed": true,
+        "name": "A1 A3 round 2 reveals once at canonical start and preserves Ground"
+      },
+      {
+        "passed": true,
+        "name": "P28 A3 fresh artwork and both roles replay at full health"
+      },
+      {
+        "passed": true,
+        "name": "A2 actual Scatter death cancels arrival, consumes one life and returns both avatars to lobby"
+      }
+    ],
+    "observations": [
+      {
+        "viewport": [
+          1081,
+          653
+        ],
+        "touch": false,
+        "seconds": 20,
+        "deadline": 1795965912.886576
+      },
+      {
+        "viewport": [
+          1081,
+          653
+        ],
+        "touch": false,
+        "seconds": 20,
+        "deadline": 1795965912.886576
+      },
+      {
+        "groundDisplacementStuds": 9.547913551330566,
+        "operatorId": -1,
+        "roundId": 1
+      },
+      {
+        "projection": {
+          "originErrorStuds": 0,
+          "projectionFrame": 1,
+          "replicaErrorStuds": 0
+        },
+        "aircraftReveal": {
+          "firstActiveDelaySeconds": 0.23870611190795898,
+          "preDeadlineAircraftFrames": 0,
+          "preDeadlineVisibleFrames": 0,
+          "deadline": 1795965912.886576,
+          "preDeadlineQueryableFrames": 0,
+          "stalePhaseAircraftFrames": 1,
+          "firstAircraftDelaySeconds": 0.03958702087402344,
+          "preDeadlineFrames": 297
+        },
+        "blackout": {
+          "leaks": 0,
+          "thermalFrames": 0,
+          "frames": 303,
+          "aircraftFrames": 0
+        }
+      },
+      {
+        "ground": true,
+        "aircraftReveal": {
+          "firstActiveDelaySeconds": 0.08949899673461914,
+          "preDeadlineAircraftFrames": 0,
+          "preDeadlineVisibleFrames": 0,
+          "deadline": 1795965912.886576,
+          "preDeadlineQueryableFrames": 0,
+          "stalePhaseAircraftFrames": 0,
+          "firstAircraftDelaySeconds": 0.08949899673461914,
+          "preDeadlineFrames": 296
+        }
+      },
+      {
+        "revealLateSeconds": 0.0046329498291015625,
+        "poseErrorStuds": 0.4208739697933197,
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 0.8165490627288818,
+        "position": [
+          359.462158203125,
+          140,
+          19.671321868896484
+        ],
+        "heading": [
+          -0.05462145060300827,
+          0,
+          0.9985074996948242
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Gunship",
+        "rotating": 4,
+        "fov": 30,
+        "elapsedSeconds": 1.365936040878296,
+        "position": [
+          358.4019775390625,
+          140,
+          33.88247299194336
+        ],
+        "heading": [
+          -0.09415888041257858,
+          0,
+          0.9955571889877319
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Gunship",
+        "rotating": 4,
+        "fov": 30,
+        "elapsedSeconds": 1.9663619995117188,
+        "position": [
+          356.6685791015625,
+          140,
+          48.86239242553711
+        ],
+        "heading": [
+          -0.13572841882705688,
+          0,
+          0.9907464981079102
+        ],
+        "roundId": 1
+      },
+      {
+        "matchedMuzzleErrorStuds": 0.009339279495179653,
+        "weapon": "GAU23"
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Gunship",
+        "rotating": 4,
+        "fov": 40,
+        "elapsedSeconds": 2.6333651542663574,
+        "position": [
+          354.0097351074219,
+          140,
+          65.39952850341797
+        ],
+        "heading": [
+          -0.18163830041885376,
+          0,
+          0.9833654165267944
+        ],
+        "roundId": 1
+      },
+      {
+        "matchedMuzzleErrorStuds": 0.004008070565760136,
+        "weapon": "M102"
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 15.548333168029785,
+        "position": [
+          168.64622497558594,
+          140,
+          318.0541687011719
+        ],
+        "heading": [
+          -0.8834697008132935,
+          0,
+          0.46848857402801514
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 30.565659999847412,
+        "position": [
+          -191.81375122070312,
+          140,
+          304.6432189941406
+        ],
+        "heading": [
+          -0.8462352752685547,
+          0,
+          -0.5328094363212585
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 45.5662522315979,
+        "position": [
+          -359.7359924316406,
+          140,
+          -13.784378051757812
+        ],
+        "heading": [
+          0.03831993788480759,
+          0,
+          -0.9992654919624329
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 60.56364321708679,
+        "position": [
+          -168.3203125,
+          140,
+          -318.2267761230469
+        ],
+        "heading": [
+          0.8839411735534668,
+          0,
+          -0.467598021030426
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 75.56315112113953,
+        "position": [
+          191.77650451660156,
+          140,
+          -304.6666564941406
+        ],
+        "heading": [
+          0.8462877869606018,
+          0,
+          0.5327260494232178
+        ],
+        "roundId": 1
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 90.54746603965759,
+        "position": [
+          359.7535705566406,
+          140,
+          13.318319320678711
+        ],
+        "heading": [
+          -0.03702579438686371,
+          0,
+          0.9993143081665039
+        ],
+        "roundId": 1
+      },
+      {
+        "health": 0,
+        "reason": "AircraftDestroyed"
+      },
+      {
+        "viewport": [
+          1081,
+          653
+        ],
+        "touch": false,
+        "seconds": 20,
+        "deadline": 1795966028.657499
+      },
+      {
+        "viewport": [
+          1081,
+          653
+        ],
+        "touch": false,
+        "seconds": 20,
+        "deadline": 1795966028.657499
+      },
+      {
+        "groundDisplacementStuds": 9.814579963684082,
+        "operatorId": -2,
+        "roundId": 2
+      },
+      {
+        "projection": {
+          "originErrorStuds": 0,
+          "projectionFrame": 1,
+          "replicaErrorStuds": 0
+        },
+        "aircraftReveal": {
+          "firstActiveDelaySeconds": 0.2705988883972168,
+          "preDeadlineAircraftFrames": 0,
+          "preDeadlineVisibleFrames": 0,
+          "deadline": 1795966028.657499,
+          "preDeadlineQueryableFrames": 0,
+          "stalePhaseAircraftFrames": 1,
+          "firstAircraftDelaySeconds": 0.07979989051818848,
+          "preDeadlineFrames": 288
+        },
+        "blackout": {
+          "leaks": 0,
+          "thermalFrames": 0,
+          "frames": 295,
+          "aircraftFrames": 0
+        }
+      },
+      {
+        "ground": true,
+        "aircraftReveal": {
+          "firstActiveDelaySeconds": 0.11157798767089844,
+          "preDeadlineAircraftFrames": 0,
+          "preDeadlineVisibleFrames": 0,
+          "deadline": 1795966028.657499,
+          "preDeadlineQueryableFrames": 0,
+          "stalePhaseAircraftFrames": 1,
+          "firstAircraftDelaySeconds": 0.046872854232788086,
+          "preDeadlineFrames": 288
+        }
+      },
+      {
+        "revealLateSeconds": 0.012944936752319336,
+        "poseErrorStuds": 0.41240110993385315,
+        "roundId": 2
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Ground",
+        "rotating": 4,
+        "fov": 70,
+        "elapsedSeconds": 0.8314199447631836,
+        "position": [
+          359.4153137207031,
+          140,
+          20.509471893310547
+        ],
+        "heading": [
+          -0.05694941058754921,
+          0,
+          0.9983772039413452
+        ],
+        "roundId": 2
+      },
+      {
+        "maskErrors": 0,
+        "visiblePieces": 93,
+        "paintedMeshes": 3,
+        "aircraftReplicas": 1,
+        "role": "Gunship",
+        "rotating": 4,
+        "fov": 30,
+        "elapsedSeconds": 1.38167405128479,
+        "position": [
+          358.4029541015625,
+          140,
+          33.87203598022461
+        ],
+        "heading": [
+          -0.0940728485584259,
+          0,
+          0.9955652952194214
+        ],
+        "roundId": 2
+      }
+    ],
+    "clientSmoke": {
+      "-1": "{\"errors\":0,\"skipped\":0,\"passed\":28,\"userId\":-1,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-client\",\"failed\":0,\"discovered\":28}",
+      "-2": "{\"errors\":0,\"skipped\":0,\"passed\":28,\"userId\":-2,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-client\",\"failed\":0,\"discovered\":28}"
+    },
+    "completedRoundIds": [
+      1,
+      2
+    ],
+    "serverSmoke": "{\"errors\":0,\"skipped\":0,\"passed\":224,\"clientCount\":2,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-server\",\"failed\":0,\"discovered\":224}",
+    "suite": "P28-multiplayer",
+    "failed": 0,
+    "discovered": 13
+  }
+}

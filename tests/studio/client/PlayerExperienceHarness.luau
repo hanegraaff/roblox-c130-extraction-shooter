@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
+local CombatHudProbe = require(script.Parent.CombatHudProbe)
 local player = Players.LocalPlayer
 local Harness = {}
 
@@ -146,26 +147,31 @@ local function verifyView(expected: Expected): unknown
         expectText(roundText, expected.result)
     elseif expected.view == "Ground" or expected.view == "Operator" then
         assert(string.match(roundText.Text, "%d+:%d%d"), "round timer missing: " .. roundText.Text)
-        expectText(label(round, "AircraftHealth"), "300")
-        local health = label(round, "AircraftHealth")
-        local fill = object(health, "Fill")
-        assert(
-            health:GetAttribute("Fraction") == 1 and fill.Size.X.Scale == 1,
-            "fresh round health bar not full"
-        )
+        CombatHudProbe.aircraftFraction(player, 1)
     end
     if expected.view == "Ground" then
         local ground = hud("GroundCombatHUD")
-        expectText(label(ground, "RifleStatus"), "M-7")
+        assert(
+            not ground:FindFirstChild("RifleStatus") and not ground:FindFirstChild("LauncherStatus"),
+            "persistent weapon text remains"
+        )
         if expected.ammo then
-            expectText(label(ground, "RifleStatus"), "30")
+            waitFor(function()
+                local track = object(ground, "Ammo")
+                return track.Visible and track:GetAttribute("Fraction") == 1
+            end, "equipped rifle ammo meter did not fill")
         end
-        expectText(label(ground, "LauncherStatus"), "available")
     elseif expected.profile then
-        local profile = label(hud("ThermalHUD"), "Profile")
-        expectText(profile, expected.profile)
+        local thermal = hud("ThermalHUD")
+        local controls = player.PlayerGui:FindFirstChild("OperatorTouchControls") or thermal
+        local button = object(controls, if expected.fov == 30 then "GAU23" else "M102")
+        assert(
+            not thermal:FindFirstChild("Profile") and button:GetAttribute("Selected") == true,
+            "operator selected weapon meter did not match its camera"
+        )
         if expected.readiness then
-            expectText(profile, expected.readiness)
+            local ammo, pending = object(button, "Ammo"), object(button, "Readiness")
+            assert(ammo:GetAttribute("Fraction") == 1 and not pending.Visible, "weapon was not ready")
         end
     elseif expected.view == "Spectator" or expected.view == "Results" or expected.view == "Waiting" then
         assert(player.PlayerGui:FindFirstChild("ThermalHUD") == nil, "thermal controls persisted")
@@ -174,7 +180,7 @@ local function verifyView(expected: Expected): unknown
             return not ground.Enabled
         end, "spectator rifle actions visible")
     end
-    for _, name in { "RoundHUD", "GroundCombatHUD", "ThermalHUD" } do
+    for _, name in { "RoundHUD", "GroundCombatHUD", "ThermalHUD", "CombatHealth" } do
         local total = 0
         for _, item in player.PlayerGui:GetChildren() do
             if item.Name == name then
@@ -201,6 +207,7 @@ local function perform(action: string, payload: unknown): unknown
             return player.PlayerGui:FindFirstChild("RoundHUD") == nil
                 and player.PlayerGui:FindFirstChild("GroundCombatHUD") == nil
                 and player.PlayerGui:FindFirstChild("ThermalHUD") == nil
+                and player.PlayerGui:FindFirstChild("CombatHealth") == nil
                 and (camera == nil or camera:FindFirstChild("RoundOverviewSubject") == nil)
         end, "HUD or camera subject was not destroyed after runtime stop")
         return { removed = true }

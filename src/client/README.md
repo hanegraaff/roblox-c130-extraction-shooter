@@ -11,3 +11,9 @@ The client entrypoint attaches the local controllers to the round state that the
 - **After an impact**, [WeaponImpactEffects](WeaponImpactEffects.luau) turns a server-reported contact into a local effect. [WeaponAudio](WeaponAudio.luau) handles the sound. The hit and its damage are decided in the [server package](../server/README.md).
 
 If a touch button is hard to reach, follow it from the on-screen control to its input handler here. If the button works but the server rejects the action, follow the request into the corresponding server runtime. The [client Studio tests](../../tests/studio/specs-client/README.md) exercise actual interfaces and cameras.
+
+## Read the combat bars
+
+Start with `CombatHealth` to trace what happens when a medkit heals you. It reads the local Ground avatar's current and maximum health, then projects a bar below the avatar. If the feet are clipped in a close view, it looks for room below the visible torso and above the inventory. The bar brightens briefly on confirmed healing. The controller suppresses the native Roblox health display while it owns personal health and restores the previous setting when that ownership ends. [CombatHealth](CombatHealth.luau) · [Server medkit runtime](../server/MedkitRuntime.luau)
+
+`CombatHealth` also follows the circling aircraft above its model while it is visible and clear of cover. The inward-facing operator has a small fixed aircraft meter. `CombatMeter` turns a fraction into a passive fill. The Ground and thermal controllers use it for loaded ammo and the thin readiness bar that fills during a cooldown or reload. Readiness follows the selected weapon's server timing when the operator switches sights. [CombatMeter](CombatMeter.luau) · [GroundCombatController](GroundCombatController.luau) · [ThermalCameraController](ThermalCameraController.luau)

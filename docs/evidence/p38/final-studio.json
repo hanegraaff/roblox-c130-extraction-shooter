@@ -1,0 +1,337 @@
+{
+  "sourceCommit": "0a2e7b18ad061da32fe7eecb08355207456f9870",
+  "sourceTree": "bbedbb1543dda9c1ca6fdf313007dda5ad9ffd3a",
+  "matchingGitHubCommit": "577e639c8168cbbace5979e2275f0ae8814bc605",
+  "studioVersion": "0.748.0.7481526",
+  "placeId": 0,
+  "command": "StudioTestService:ExecuteMultiplayerTestAsync(2, {kind = \"P38Visual\", label = \"final-phone\", device = \"P27 compact phone\"})",
+  "result": "passed",
+  "actualClients": 2,
+  "sourceParity": [
+    {
+      "bytes": 16509,
+      "actualDjb2": 3199145400,
+      "djb2": 3199145400,
+      "actualBytes": 16509,
+      "file": "tests/studio/specs-client/CombatHealth.spec.luau",
+      "path": {
+        "1": "ReplicatedStorage",
+        "2": "ClientSpecs",
+        "3": "CombatHealth.spec"
+      },
+      "match": true
+    },
+    {
+      "bytes": 63383,
+      "actualDjb2": 2312288866,
+      "djb2": 2312288866,
+      "actualBytes": 63383,
+      "file": "tests/studio/server/P17Metadata.luau",
+      "path": {
+        "1": "ServerScriptService",
+        "2": "ServerTests",
+        "3": "P17Metadata"
+      },
+      "match": true
+    },
+    {
+      "bytes": 13427,
+      "actualDjb2": 261215651,
+      "djb2": 261215651,
+      "actualBytes": 13427,
+      "file": "src/client/CombatHealth.luau",
+      "path": {
+        "1": "StarterPlayer",
+        "2": "StarterPlayerScripts",
+        "3": "Client",
+        "4": "CombatHealth"
+      },
+      "match": true
+    }
+  ],
+  "serverSmoke": {
+    "errors": 0,
+    "skipped": 0,
+    "passed": 224,
+    "clientCount": 2,
+    "environment": "Studio",
+    "seed": 1,
+    "suite": "P01-server",
+    "failed": 0,
+    "discovered": 224
+  },
+  "deviceSetup": [
+    {
+      "viewport": "567, 299",
+      "touch": true,
+      "resolution": "568, 320",
+      "user": "Player1"
+    },
+    {
+      "viewport": "567, 299",
+      "touch": true,
+      "resolution": "568, 320",
+      "user": "Player2"
+    }
+  ],
+  "clients": [
+    {
+      "aircraftVisible": false,
+      "fieldOfView": 30,
+      "aircraft": "357.0046691894531, 140, 46.34288787841797",
+      "userId": -1,
+      "touchOperator": true,
+      "role": "Gunship",
+      "touch": true,
+      "phase": "Active",
+      "camera": "357.004669, 140, 46.3428879, 0.128730252, -0.359430611, 0.924250066, -2.70043521e-09, 0.93200469, 0.362446278, -0.991679668, -0.0466578044, 0.119977191",
+      "inset": "0, 58",
+      "root": "520, 3, -15",
+      "viewport": "567, 299",
+      "operatorHealthVisible": true,
+      "personalVisible": false,
+      "roundId": 1,
+      "smoke": {
+        "errors": 0,
+        "skipped": 0,
+        "passed": 28,
+        "userId": -1,
+        "environment": "Studio",
+        "seed": 1,
+        "suite": "P01-client",
+        "failed": 0,
+        "discovered": 28
+      }
+    },
+    {
+      "aircraftVisible": true,
+      "fieldOfView": 70,
+      "aircraft": "357.0046691894531, 140, 46.34288787841797",
+      "userId": -2,
+      "touchOperator": false,
+      "role": "Ground",
+      "touch": true,
+      "phase": "Active",
+      "camera": "5.0010128, 5.69802523, 50.1855698, 0.010916139, -0.177142441, -0.98412466, -0, 0.984183431, -0.177152976, 0.999940515, 0.00193382648, 0.0107434811",
+      "inset": "0, 58",
+      "root": "22, 2.9980251789093018, 50",
+      "viewport": "567, 299",
+      "operatorHealthVisible": false,
+      "personalVisible": true,
+      "roundId": 1,
+      "smoke": {
+        "errors": 0,
+        "skipped": 0,
+        "passed": 28,
+        "userId": -2,
+        "environment": "Studio",
+        "seed": 1,
+        "suite": "P01-client",
+        "failed": 0,
+        "discovered": 28
+      }
+    }
+  ],
+  "layoutSamples": [
+    {
+      "readiness": {
+        "visible": false,
+        "rect": {
+          "top": 211,
+          "right": 279.5,
+          "left": 197.5,
+          "bottom": 213
+        },
+        "fill": 0
+      },
+      "aircraft": "25.574127197265625, 140, 359.0904541015625",
+      "playerHealth": {
+        "1": 100,
+        "2": 100
+      },
+      "ammo": {
+        "visible": true,
+        "rect": {
+          "top": 205,
+          "right": 279.5,
+          "left": 197.5,
+          "bottom": 209
+        },
+        "fraction": 1,
+        "fill": 1
+      },
+      "role": "Gunship",
+      "aircraftHealth": {
+        "1": 1000,
+        "2": 1000
+      },
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "weapon": "30mm",
+      "root": "520, 3, -15",
+      "personal": {
+        "visible": false,
+        "rect": {
+          "top": 0,
+          "right": 54,
+          "left": 0,
+          "bottom": 6
+        },
+        "fill": 0
+      },
+      "plane": {
+        "visible": false,
+        "rect": {
+          "top": 0,
+          "right": 70,
+          "left": 0,
+          "bottom": 6
+        },
+        "fill": 0
+      },
+      "operator": {
+        "visible": true,
+        "rect": {
+          "top": 30,
+          "right": 72,
+          "left": 8,
+          "bottom": 36
+        },
+        "fraction": 1,
+        "fill": 1
+      },
+      "phase": "Active",
+      "viewport": {
+        "1": 567,
+        "2": 299
+      },
+      "nativeHealthEnabled": true,
+      "fov": 30,
+      "deviceTouch": true,
+      "frame": "26.4037743, 140, 359.030426, 0.997306764, -0.0265831947, 0.0683567822, 2.70043521e-09, 0.93200475, 0.362446278, -0.0733438134, -0.361470133, 0.92949456",
+      "reticle": {
+        "top": 75,
+        "right": 301,
+        "left": 267,
+        "bottom": 109
+      },
+      "roundId": 1
+    },
+    {
+      "readiness": {
+        "visible": false,
+        "rect": {
+          "top": 18,
+          "right": 559,
+          "left": 409,
+          "bottom": 20
+        },
+        "fill": 0
+      },
+      "aircraft": "27.24090003967285, 140, 358.9678649902344",
+      "playerHealth": {
+        "1": 100,
+        "2": 100
+      },
+      "ammo": {
+        "visible": true,
+        "rect": {
+          "top": 12,
+          "right": 559,
+          "left": 409,
+          "bottom": 16
+        },
+        "fraction": 1,
+        "fill": 1
+      },
+      "role": "Ground",
+      "aircraftHealth": {
+        "1": 1000,
+        "2": 1000
+      },
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "weapon": "M-7 rifle",
+      "root": "22, 2.9980251789093018, 50",
+      "personal": {
+        "visible": true,
+        "rect": {
+          "top": 218,
+          "right": 310,
+          "left": 256,
+          "bottom": 224
+        },
+        "fraction": 1,
+        "fill": 1
+      },
+      "plane": {
+        "visible": true,
+        "rect": {
+          "top": 6,
+          "right": 318,
+          "left": 248,
+          "bottom": 12
+        },
+        "fraction": 1,
+        "fill": 1
+      },
+      "operator": {
+        "visible": false,
+        "rect": {
+          "top": 30,
+          "right": 72,
+          "left": 8,
+          "bottom": 36
+        },
+        "fill": 0
+      },
+      "phase": "Active",
+      "viewport": {
+        "1": 567,
+        "2": 299
+      },
+      "nativeHealthEnabled": false,
+      "fov": 70,
+      "deviceTouch": true,
+      "frame": "21.6657848, 5.69802523, 33.0032883, -0.999806762, -0.00348279416, -0.0193488542, 0, 0.984183311, -0.177152991, 0.0196598098, -0.177118763, -0.983993053",
+      "reticle": {
+        "top": 20,
+        "right": 296,
+        "left": 272,
+        "bottom": 44
+      },
+      "roundId": 1
+    }
+  ],
+  "captures": [
+    "ground-after-phone-final.jpg",
+    "operator-after-phone-final.jpg"
+  ],
+  "notes": [
+    "Fresh smoke tests ran at the default desktop viewport before the device was selected. Both clients applied the compact device before deployment to exercise the touch layout at camera acquisition.",
+    "The visual probe used the normal local test deployment controls and captured one Active round. The Ground M-7 was equipped and the client camera tracked the aircraft from roughly 17 studs behind the avatar. The operator view used the unmodified 30mm thermal camera. The Ground comparison uses a slightly higher pitch to keep the aircraft bar inside the safe area.",
+    "The screen copies use Studio's scaled 1300 × 732 capture. Layout samples were collected in 567 × 299 GUI coordinates after the capture and reflect a later point in the orbit.",
+    "Profile switching, accepted shots, healing, death, replay and theater are covered by the separate independent gameplay report on 666fc2f."
+  ],
+  "restoration": {
+    "clients": [
+      {
+        "viewport": "1081, 653",
+        "touch": false,
+        "name": "Player1"
+      },
+      {
+        "viewport": "1081, 653",
+        "touch": false,
+        "name": "Player2"
+      }
+    ],
+    "layoutSimulationActive": false,
+    "orientation": "Enum.ScreenOrientation.LandscapeLeft",
+    "runtimeLeft": false
+  }
+}

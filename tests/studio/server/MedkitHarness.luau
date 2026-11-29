@@ -30,7 +30,7 @@ type Observation = {
     walkedStuds: number?,
     serverRangeStuds: number?,
     healed: number?,
-    feedback: string?,
+    feedback: boolean?,
     touch: boolean?,
 }
 
@@ -266,11 +266,7 @@ function Harness.run(automated: boolean, touchReview: boolean)
                 type(witness.health) == "number" and witness.health > expected,
                 "the recipient's health did not replicate"
             )
-            local suffix = string.format("  +%g HP", math.round(expected * 10) / 10)
-            assert(
-                type(witness.feedback) == "string" and witness.feedback:sub(-#suffix) == suffix,
-                "the local +HP label showed the wrong amount"
-            )
+            assert(witness.feedback == true, "collector missed the health bar healing accent")
             if touchReview and site == "MedkitHangar" and activeRound == 1 then
                 assert(witness.touch == true, "Hangar pickup was not activated from a shown phone prompt")
             end
@@ -280,7 +276,7 @@ function Harness.run(automated: boolean, touchReview: boolean)
                     site = site,
                     healed = expected,
                     userId = first.UserId,
-                    feedback = witness.feedback,
+                    feedback = witness.feedback == true,
                     touch = witness.touch == true,
                 } :: Observation
             )
