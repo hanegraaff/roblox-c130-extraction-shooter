@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-The P25 checks build on the three-client P18 harness for weapon switching, launcher handover, shared damage, rifle reload feedback and replay. P24 checks the Ground head start and transition to combat. P23 checks lobby return, theater interaction and the two-minute intermission. Collect native evidence from the synced source under test. Use the recorded Git revision to reproduce earlier evidence. `HarnessCompatibility` rejects archived balance and camera selectors before allocating the runtime or listeners. [P25 weapon balance](#verify-p25-weapon-balance) · [P24 aircraft arrival](#run-the-p24-aircraft-arrival-harness) · [P23 lobby](#run-the-p23-lobby-and-intermission-harness)
+The P36 checks exercise the first lobby countdown, the native Deploy Now prompt and timer-only replay. P23 checks protected lobby return, theater interaction and a full two-minute replay countdown. P24 checks the Ground head start and transition to combat. The P25 checks build on the three-client P18 harness for weapon switching, launcher handover, shared damage, rifle reload feedback and replay. Collect native evidence from the synced source under test. Use the recorded Git revision to reproduce earlier evidence. `HarnessCompatibility` rejects archived balance and camera selectors before allocating the runtime or listeners. [P36 deployment](#verify-the-lobby-countdown-and-deploy-now) · [P23 lobby](#run-the-p23-lobby-and-intermission-harness) · [P24 aircraft arrival](#run-the-p24-aircraft-arrival-harness) · [P25 weapon balance](#verify-p25-weapon-balance)
 
 P12’s legacy implementation handoff is closed by user direction. Live platform/access, capacity, performance and soak checks remain unverified in the [future release checklist](release.md).
 
@@ -75,6 +75,8 @@ end)
 ```
 
 Read `workspace:GetAttribute("P26LastReport")` after the run. For manual **Server & Clients**, set `game.ServerStorage.DevelopmentSettings:SetAttribute("ManualHarness", "P26")` in Edit, start two clients and read the server’s `Workspace.P26MultiplayerReport` attribute before stopping. Clear the selector in Edit afterward. The fixture exercises real Roblox clients and game systems with a session-only settings store.
+
+In the lobby timing case, the first result leaves both clients waiting below the live minimum. Applying a lower minimum starts a shared 30-second countdown. Editing the duration to eight seconds preserves that deadline. Raising the minimum cancels it, and restoring eligibility in the client editor starts a fresh eight-second countdown. Both clients observe the next round, and a subsequent eligible replay uses eight seconds from result commit.
 
 The P26 published check uses two players in one new Roblox server. Apply a change in the balance panel, play multiple rounds and observe the new values on a subsequent deployment. [Owner playtest](../plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest)
 
@@ -527,9 +529,21 @@ The harness checks elapsed readiness time, matching client countdowns, opaque op
 
 For operated review, start two actual clients through ordinary **Server & Clients** and use **Start round now** from the Studio testing panel. Check both countdown views on desktop and under phone emulation. Move as Ground while reading the timer and check for overlap with chat and touch controls. On the operator client, confirm the black cover fills the viewport and that thermal controls only appear at arrival. Then confirm both players can use their normal combat controls. Record viewport and input mode with the observations, and restore the emulator and test place to their original settings.
 
+## Verify the lobby countdown and Deploy Now
+
+Run `python3 scripts/verify.py` on the source under test. The match integration suite covers population and deadline boundaries, an eligible second arrival starting groups of two and three, a departure during setup, stale and simultaneous presses, and expiry on the same tick as a press. The balance integration suite exercises those rules through saved settings edits. The Studio lobby geometry spec checks cap placement, the attachment, collision and two supported approaches. [Match integration](../tests/integration/MatchService.spec.luau) · [Balance integration](../tests/integration/BalanceService.spec.luau) · [Lobby geometry](../tests/studio/specs-server/LobbyGeometry.spec.luau) · [P36 acceptance](../plans/36-lobby-deploy-now.md#work-and-acceptance)
+
+For a hands-on check, use the local `build/game.rbxlx` document on the production mapping. Start a solo **Test** session first. With the default preset, expect **Waiting for players 1/2** and an inactive pedestal. Stop the session. Start **Server & Clients** with two actual clients and wait for both to show the same countdown. For ordered-arrival evidence in an SDK test, start one actual client and record the waiting state before calling `StudioTestService:AddPlayers(1)` from the server.
+
+1. Leave the first client across the room. On the second client, turn away from the bust, walk up to the pedestal, and press **E** once on its native **Deploy Now** prompt. Confirm that both clients enter the same round before the lobby deadline, with one operator and a shared Scatter deadline.
+2. After aircraft arrival, finish the round or reset the Ground avatar. Confirm that both clients return to the protected lobby and see the same result. Leave both connected and let the replay countdown expire. Confirm both enter the next round together.
+3. In a fresh two-client session, use the Studio device emulator on the second client and tap the native prompt while walking within reach. Record the device and input mode. Capture the pedestal close up and in a room view with the bust, and record each client's round ID and deadlines. Restore the emulator after ending the session.
+
+Use the ordinary test panel's **Start round now** for test role selection. Use the production mapping or a dedicated automated fixture running the usual deployment path for pedestal and timer evidence. [Test and game mappings](../README.md#the-two-studio-files)
+
 ## Run the P23 lobby and intermission harness
 
-From the source under test, run `python3 scripts/verify.py` and sync `test.project.json` to the confirmed local `PlayersVsC130Tests` document on port 34872. With Play stopped, use the connected Studio MCP Edit context to launch three actual Studio clients. The harness starts the first deployment after the initial clients pass their smoke suites. It uses 85-second combat rounds and adds one actual late-arriving client during the first round. Automatic replay uses the production 120-second intermission from result commit.
+From the source under test, run `python3 scripts/verify.py` and sync `test.project.json` to the confirmed local `PlayersVsC130Tests` document on port 34872. With Play stopped, use the connected Studio MCP Edit context to launch three actual Studio clients. After client smoke, the harness makes a trusted service request to start the populated lobby early. It uses 85-second combat rounds and adds one actual late-arriving client during the first round. All four players stay connected through result commit so the replay countdown starts immediately with the production duration of 120 seconds. Leave the pedestal untouched for the replay.
 
 ```luau
 task.spawn(function()

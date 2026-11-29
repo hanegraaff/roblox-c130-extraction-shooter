@@ -2,7 +2,7 @@
 
 This scene brings the rooms, furniture, paintings and bust together around the spot where players first arrive. Use the room tour to see how the visitor finds the theater and gallery, then follow the placement guide to locate them in Studio.
 
-Open the furnished lobby in Blender 5.3.0. From the entrance, the stone bust faces you across an inlaid marble floor. The left doorway leads to the movie theater. The right doorway leads to the gallery, where two photographs and four oil portraits hang in individual frames. [Editable lobby](waiting-lobby.blend) · [Roblox import guide](../../imports/lobby-interior/README.md)
+Open the furnished lobby in Blender 5.3.0. From the entrance, the stone bust faces you across an inlaid marble floor. The left doorway leads to the movie theater. The right doorway leads to the gallery, where two photographs and four oil portraits hang in individual frames. Turn around to find the red **Deploy Now** pedestal against the opposite wall. [Editable lobby](waiting-lobby.blend) · [Roblox import guide](../../imports/lobby-interior/README.md)
 
 ## Tour the rooms
 
@@ -42,9 +42,11 @@ The clearance probes use a 4 × 4 × 6-stud body and a camera six studs behind t
 
 One bust sits on the dais at Blender `(0, 31.5, 2.65)`, with zero rotation and unit scale. It faces −Y. The editable scene packs its textures and includes cameras, local area lights and placement guides. The static GLB holds the three room shells, furnishing meshes, bust and 15 embedded textures. Four relative PNG links retain the exact oil images while keeping the GLB under 20 MiB. Preserve the repository layout when opening the GLB. The Roblox staging tool embeds those PNGs into its batches. [Bust source](../lobby-bust/README.md) · [Static GLB](../../exports/lobby-interior/waiting-lobby.glb) · [Roblox staging and placement](../../imports/lobby-interior/README.md)
 
+The Deploy Now pedestal stands on a floor pivot at Blender `(0, −10.45, 0)`. Its brass face plaque points into the room along +Y, and the red cap is 1.91 studs across. The wall sign directly above it reads **Deploy Now**, with a downward arrow pointing to the cap. In the Outliner, search for `P36_Deploy` to find the nine pedestal meshes and four sign meshes in **Main saloon**. For example, edit the cap dimensions in the pedestal recipe to update the Blender scene and the catalog together. The import guide shows how to rebuild the native shapes, sign, collider and prompt anchor. [Pedestal recipe](../../../scripts/lobby_interior/pedestal.py) · [Placement catalog](assembly.json) · [Native pedestal](../../imports/lobby-interior/README.md#deploy-now-pedestal)
+
 ## Verify or rebuild
 
-Run the following from the repository root. The verifier reopens the saved scene and reimports the GLB. It checks the bust against the approved sculpt, the six canvases against their exact image files, and body and camera clearance in both copies. It prints `P22_OIL_REOPEN_REIMPORT_AND_CLEARANCE_PASS` on success. [Package verifier](../../../scripts/lobby_interior/verify.py)
+Run the following from the repository root. The verifier reopens the saved scene and reimports the GLB. It checks the bust against the approved sculpt, the six canvases against their exact image files, the catalog-bound pedestal meshes, and body and camera clearance in both copies. It prints `P22_OIL_REOPEN_REIMPORT_AND_CLEARANCE_PASS` on success. [Package verifier](../../../scripts/lobby_interior/verify.py)
 
 ```sh
 blender_bin=/Applications/Blender.app/Contents/MacOS/Blender
@@ -55,7 +57,7 @@ To rebuild in a temporary directory while keeping the reviewed files intact, use
 
 ```sh
 lobby_dir=$(mktemp -d)
-git archive HEAD scripts/lobby_interior assets/manifest.json assets/world/Battlefield.model.json assets/exports/lobby-bust/lobby-bust.glb assets/blender/lobby-interior/aerial-screen.png assets/blender/lobby-interior/oil-portraits src/images/redesigned-lobby | tar -x -C "$lobby_dir"
+git archive HEAD scripts/lobby_interior scripts/radar_outpost/prepare_import.py scripts/salt_flats/prepare_import.py scripts/salt_flats/placement.py scripts/salt_flats/walk_surfaces.py assets/manifest.json assets/world/Battlefield.model.json assets/exports/lobby-bust/lobby-bust.glb assets/blender/lobby-interior/aerial-screen.png assets/blender/lobby-interior/oil-portraits src/images/redesigned-lobby | tar -x -C "$lobby_dir"
 "$blender_bin" -b --python-exit-code 1 --python "$lobby_dir/scripts/lobby_interior/build.py" -- --no-render
 "$blender_bin" -b --python-exit-code 1 --python "$lobby_dir/scripts/lobby_interior/verify.py"
 ```

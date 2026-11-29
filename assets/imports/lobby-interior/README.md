@@ -1,6 +1,6 @@
 # Waiting lobby import
 
-The player first appears facing a stone bust between the theater and gallery. This folder supplies two layers of that space. The [art assembly](LobbyArt.rbxm) shows the rooms and furnishings. The [collision model](LobbyCollision.model.json) supplies the surfaces a character can walk on or bump into. Both appear under **Workspace → World → Battlefield → LobbyStation**. To move a doorway, check that its visible frame and its walkable opening still line up.
+The player first appears facing a stone bust between the theater and gallery. Turn around to find the red **Deploy Now** button. This folder supplies the native lobby artwork and the collision model. Both appear under **Workspace → World → Battlefield → LobbyStation**. To move a doorway, check that its visible frame and its walkable opening still line up. To move the pedestal, check its art, body collider and prompt attachment together. [Art assembly](LobbyArt.rbxm) · [Collision model](LobbyCollision.model.json)
 
 <a name="approved-source-and-placement"></a>
 
@@ -8,13 +8,14 @@ The player first appears facing a stone bust between the theater and gallery. Th
 
 | Input | SHA-256 |
 | --- | --- |
-| [Lobby Blender scene](../../blender/lobby-interior/waiting-lobby.blend) | `f2769d2323296bd4ae175d4e273a6b04d7afeb529125a76b475952bbd4688452` |
-| [Lobby GLB](../../exports/lobby-interior/waiting-lobby.glb) | `c4be55228c48be218e54b4a305197750ae14c40560d61a0dc114d5ae1312ffcf` |
-| [Lobby placement catalog](../../blender/lobby-interior/assembly.json) | `c54b2367c4ec1a7e419cdc382f861e0285c4de9d5f685d1a360ec0602a08bf34` |
+| [Lobby Blender scene](../../blender/lobby-interior/waiting-lobby.blend) | `cc51db4d870b632a778d17645a8a535c6b181c1b464ac0c1ba78166a53f3a035` |
+| [Lobby GLB](../../exports/lobby-interior/waiting-lobby.glb) | `0a8d13a81792af61d12d083e12c1f5122a8bbed1128282ad0a92531beed0a62c` |
+| [Lobby placement catalog](../../blender/lobby-interior/assembly.json) | `c2232736a26c6c968b14b9c73e5f54ccbc29dd1c118017acb48b9230e8fbe301` |
 | [Bust GLB at `62cd82c`](../../exports/lobby-bust/lobby-bust.glb) | `842661e46702b8730fc334026941069bb1c34341a74fb3fcb280aaff1ee7ad90` |
 | [Native lobby model](LobbyArt.rbxm) | `9b4e2fbf9a3c84b3c4ea6459b6f20b655f371f6b4cd6537d63556a5ecdb8932c` |
+| [Native collision and pedestal](LobbyCollision.model.json) | `1efba3f5d954a4995e223645b493176790771a7c67b11e53b1f129b6e447b26c` |
 
-The room layout comes from the approved Blender assembly at `ec43139`. The current canvases show the original photographs for portraits 1 and 5 and the approved oil renditions for 2, 3, 4, and 6. All four oils are upright 1,086 × 1,448 PNGs on 7.65 × 10.20-stud canvases. The GLB includes one 34-part bust around the foot pivot at Blender `(0, 31.5, 2.65)`. [Blender reimport report](../../../docs/evidence/p22/blender-oil-reimport.json) · [Portrait comparison](../../../docs/evidence/p22/blender-oil-comparison.jpg)
+The room layout comes from the approved Blender assembly at `ec43139`. The current canvases show the original photographs for portraits 1 and 5 and the approved oil renditions for 2, 3, 4, and 6. All four oils are upright 1,086 × 1,448 PNGs on 7.65 × 10.20-stud canvases. The GLB includes one 34-part bust around the foot pivot at Blender `(0, 31.5, 2.65)`. The current reimport checks that room baseline as well as the pedestal. [Current Blender reimport](../../../docs/evidence/p36/blender-reimport.json) · [P22 portrait comparison](../../../docs/evidence/p22/blender-oil-comparison.jpg)
 
 One Blender unit is one stud. Blender `(x, y, z)` becomes Roblox `(520 + x, z, −y)`. The staged GLBs are already Y-up. Apply the measured importer correction before the site translation `(520, 0, 0)`. The Lobby and Operator anchors are at `(520, 3, 0)` and `(520, 3, −15)`. Face Roblox −Z from the waiting anchor to see the bust ahead, theater on the left, and gallery on the right. [Placement catalog](../../blender/lobby-interior/assembly.json)
 
@@ -29,13 +30,19 @@ python3 scripts/lobby_interior/prepare_collision.py --check
 python3 scripts/verify.py
 ```
 
-Staging validates the approved source and hashes, then embeds the exact four PNGs referenced by the GLB. It writes 14 GLBs and `import-index.json` under ignored `build/lobby-import/`. The index binds batch hashes to the approved art and lists part names, materials, and transforms. The batches preserve 2,432 mesh placements and 411,534 triangles. The 22-piece pilot contains portrait 4, its stretcher and frame. The canvas center is Roblox `(584.218, 9.1, −20.6)`, and its narrow dimension is along Roblox X. [Staging tool](../../../scripts/lobby_interior/stage_import.py) · [Native configuration tool](../../../scripts/lobby_interior/native_config.py)
+Staging validates the lobby manifest hashes and catalog-bound pedestal dimensions, then embeds the exact four PNGs referenced by the GLB. It writes 14 GLBs and `import-index.json` under ignored `build/lobby-import/`. The index binds batch hashes to the source and lists part names, materials and transforms. The room batches preserve 2,432 mesh placements and 411,534 triangles. The 22-piece pilot contains portrait 4, its stretcher and frame. The canvas center is Roblox `(584.218, 9.1, −20.6)`, and its narrow dimension is along Roblox X. [Staging tool](../../../scripts/lobby_interior/stage_import.py) · [Native configuration tool](../../../scripts/lobby_interior/native_config.py)
 
 Both Rojo builds read the engine-native `LobbyArt.rbxm`. The host artifact check compares mesh identities and native data with the archived original capture, checks the six canvas bindings and screen, and checks that both builds carry the same art and collision. Keep a single `LobbyStation` declaration in each Rojo project. Adding the station to the base `Battlefield.model.json` as well creates a duplicate during the Rojo 7.7.1 build. [Artifact checks](../../../scripts/inspect_build.py)
 
 During lobby import testing, Rojo live sync created the 2,432 visual instances in the local test document with empty `MeshId` and zero `MeshSize`. The generated place files still serialized their expected IDs and native sizes. For native art acceptance, open the built place directly or use the documented native archive mount in the local test document. Confirm loaded mesh IDs and sizes in Studio before Play. [Lobby validation and source record](../../../plans/22-integrate-lobby.md#completion-record)
 
 The collision recipe generates three floor sections and separate walls, thresholds, ceiling, and furnishing colliders. The anchored visual meshes leave physical contact to those colliders. The test build also exposes collision at `ServerStorage.Tests.Fixtures.LobbyCollision` for isolated Workspace tests. [Lobby geometry specs](../../../tests/studio/specs-server/LobbyGeometry.spec.luau) · [Studio acceptance procedures](../../../docs/testing.md#verify-the-p22-waiting-lobby)
+
+## Deploy Now pedestal
+
+The scene exports nine editable pedestal meshes and four wall-sign meshes. Both places reconstruct the native Blocks, Cylinders and Ball from the catalog as children of `LobbyCollision.DeployPedestal.DeployPedestalArt`. A room-facing Roblox SurfaceGui supplies the lettering and down arrow above the cap. Built-in Roblox materials and color values let both places reconstruct the pedestal locally. Its invisible body collider has a 3.20 × 2.85-stud footprint. `DeployNowAnchor` sits just above the red cap at Roblox `(520, 4.32, 9.73)` and points into the room along −Z. The server creates the prompt on this attachment when the lobby is eligible. [Pedestal source](../../../scripts/lobby_interior/pedestal.py) · [Prompt owner](../../../src/server/LobbyDeploymentPrompt.luau)
+
+After changing the pedestal recipe, rebuild the Blender master, GLB and catalog, then regenerate the native model with `python3 scripts/lobby_interior/prepare_collision.py`. Refresh the collision model's manifest hash and run the host and Studio checks. The Blender reimport checks both approaches against the furnished room. The Studio spec verifies the placement with actual Workspace geometry. [Local Studio Edit close-up](../../../docs/evidence/p36/pedestal-close.jpg) · [Local Studio Edit room view](../../../docs/evidence/p36/pedestal-layout.jpg) · [Play verification procedure](../../../docs/testing.md#verify-the-lobby-countdown-and-deploy-now)
 
 <details>
 <summary>Mesh import and texture records</summary>

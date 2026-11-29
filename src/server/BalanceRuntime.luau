@@ -25,6 +25,9 @@ export type Controller = {
     getBalance: () -> Schema.Values,
     latest: () -> Record.Record,
     roundRevision: () -> number,
+    -- Nonyielding. Offline Studio is ready immediately. Cloud/isolated storage
+    -- must resolve before the first countdown can capture its duration.
+    intermissionReady: () -> boolean,
     beforeDeployment: () -> boolean,
     capture: () -> (),
     stop: () -> (),
@@ -127,10 +130,14 @@ function BalanceRuntime.start(injected: Dependencies?, groundCount: () -> number
             return
         end
         refreshing = true
-        currentOwner()
+        -- The lobby settings read is independent of the owner lookup. Resolve
+        -- the cache first so a slow group lookup cannot delay the first clock.
         service.refresh()
         if active then
-            hints()
+            currentOwner()
+            if active then
+                hints()
+            end
         end
         refreshing = false
     end
@@ -261,6 +268,9 @@ function BalanceRuntime.start(injected: Dependencies?, groundCount: () -> number
         latest = service.latest,
         roundRevision = function()
             return service.round().activeRevision
+        end,
+        intermissionReady = function()
+            return offline or service.initialSettingsResolved()
         end,
         beforeDeployment = function()
             if offline then

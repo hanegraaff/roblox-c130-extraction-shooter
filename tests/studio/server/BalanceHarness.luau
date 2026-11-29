@@ -72,7 +72,6 @@ local function start(owner: Player, minimum: number): Runtime.Controller
     }
     local settings = table.clone(Match.defaults)
     settings.minimumPlayers = minimum
-    settings.lobbySeconds = 1
     settings.resultsSeconds = 1
     settings.scatterSeconds = 3
     local runtime, err = Runtime.start(settings, nil, deps)
@@ -263,33 +262,47 @@ function Harness.run(automated: boolean)
             local character = assert(ground.Character, "Ground body missing")
             assert(character:FindFirstChildOfClass("Humanoid"), "Ground Humanoid missing").Health = 0
             waitFor(function()
-                return (state:GetAttribute("IntermissionUntil") :: number) > workspace:GetServerTimeNow()
+                return state:GetAttribute("Phase") == "Results"
+                    and type(state:GetAttribute("Result")) == "string"
             end, "committed result")
+            assert(state:GetAttribute("IntermissionUntil") == 0, "underfilled result started a clock")
+            both(function(d)
+                return d.phase == "Lobby"
+                    and d.minimum == 3
+                    and d.intermission == 0
+                    and d.panelVisible == true
+            end, "both clients return to the underfilled lobby with the Balance button")
+            local prior = runtime.rounds.match.snapshot().roundId
+            values.minimumPlayers = 2
+            apply(owner, "QA replay clock")
+            waitFor(function()
+                return (state:GetAttribute("IntermissionUntil") :: number) > workspace:GetServerTimeNow()
+            end, "clock starts after minimum is met")
             local untilTime = state:GetAttribute("IntermissionUntil") :: number
             local remaining = untilTime - workspace:GetServerTimeNow()
             assert(remaining > 27 and remaining <= 30, "new intermission ignored")
             both(function(d)
                 return d.intermission == untilTime
             end, "shared countdown")
-            local prior = runtime.rounds.match.snapshot().roundId
-            values.intermission = 3
-            apply(owner, "QA delayed replay")
+            values.intermission = 8
+            apply(owner, "QA updated duration")
             assert(state:GetAttribute("IntermissionUntil") == untilTime, "ongoing intermission changed")
+            values.minimumPlayers = 3
+            apply(owner, "QA delayed replay")
             waitFor(function()
-                return workspace:GetServerTimeNow() >= untilTime + 1
-            end, "first countdown fully elapsed", 35)
+                return state:GetAttribute("IntermissionUntil") == 0
+            end, "raised minimum cancels the running clock")
             assert(
                 #Players:GetPlayers() == 2 and runtime.rounds.match.snapshot().roundId == prior,
-                "underfilled lobby deployed after countdown"
+                "underfilled lobby deployed when the clock was canceled"
             )
             both(function(d)
                 return d.phase == "Lobby"
                     and d.minimum == 3
                     and d.roundId == prior
-                    and d.intermission == untilTime
+                    and d.intermission == 0
                     and d.panelVisible == true
-            end, "both clients return to lobby with the Balance button")
-            timing.populationGateSecondsAfterDeadline = workspace:GetServerTimeNow() - untilTime
+            end, "both clients observe the canceled clock and the Balance button")
             probe(owner, "RemoveBalanceGui", {})
             waitFor(function()
                 return observe(owner).panelVisible == true
@@ -297,9 +310,20 @@ function Harness.run(automated: boolean)
             probe(owner, "EditLobbyPreset", {})
             revision += 1
             waitFor(function()
+                return (state:GetAttribute("IntermissionUntil") :: number) > workspace:GetServerTimeNow()
+            end, "client editor restores eligibility")
+            local replayDeadline = state:GetAttribute("IntermissionUntil") :: number
+            local restored = replayDeadline - workspace:GetServerTimeNow()
+            assert(
+                restored > 6 and restored <= 8,
+                "restored eligibility did not start a fresh eight-second clock"
+            )
+            timing.canceledIntermissionDeadline = untilTime
+            timing.restoredIntermissionDeadline = replayDeadline
+            waitFor(function()
                 return state:GetAttribute("Phase") == "Active"
             end, "second active round", 65)
-            assert(workspace:GetServerTimeNow() >= untilTime, "replay started early")
+            assert(workspace:GetServerTimeNow() >= replayDeadline, "replay started early")
             both(function(d)
                 return d.aircraftHP == 901
                     and (d.role ~= "Ground" or d.groundHP == 193)
@@ -322,8 +346,8 @@ function Harness.run(automated: boolean)
             apply(owner, "QA medium")
             local prior = runtime.rounds.match.snapshot().roundId
             -- Let the production combat clock end round two. Bracket the commit
-            -- on the real server clock, then verify the shared deadline is three
-            -- seconds after it. The first countdown ran for its original 30.
+            -- on the real server clock, then verify the eligible replay gets
+            -- the latest eight-second duration.
             assert(state:GetAttribute("Phase") == "Active", "second round ended before timing sample")
             local combatDeadline = state:GetAttribute("DeadlineSeconds") :: number
             local lastActive = workspace:GetServerTimeNow()
@@ -339,9 +363,9 @@ function Harness.run(automated: boolean)
             assert(state:GetAttribute("Reason") == "Timeout", "second result was not a timeout")
             assert(firstResult - lastActive < 0.75, "timing samples too far apart")
             assert(
-                nextDeadline - 3 >= math.max(lastActive, combatDeadline) - 0.02
-                    and nextDeadline - 3 <= firstResult + 0.02,
-                "second countdown deadline was not three seconds after the result"
+                nextDeadline - 8 >= math.max(lastActive, combatDeadline) - 0.02
+                    and nextDeadline - 8 <= firstResult + 0.02,
+                "second countdown deadline was not eight seconds after the result"
             )
             timing.secondCombatDeadline = combatDeadline
             timing.lastActiveSample = lastActive
@@ -349,7 +373,7 @@ function Harness.run(automated: boolean)
             timing.nextIntermissionDeadline = nextDeadline
             both(function(d)
                 return d.intermission == nextDeadline and d.roundId == prior
-            end, "both clients receive next three-second deadline")
+            end, "both clients receive next eight-second deadline")
             waitFor(function()
                 local match = runtime.rounds.match.snapshot()
                 return match.roundId > prior and match.phase == "Active"

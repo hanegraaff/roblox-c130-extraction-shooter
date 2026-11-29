@@ -17,6 +17,10 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pedestal
+from stage_import import pedestal_meshes
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets/blender/lobby-interior/waiting-lobby.blend"
 EXPORT = ROOT / "assets/exports/lobby-interior/waiting-lobby.glb"
@@ -44,6 +48,8 @@ CAMERA_STATIONS = (
 # The path deliberately goes around the installed seats and the gallery bench.
 ROUTES = {
     "waiting_to_operator":[(0,0),(0,15)],
+    "waiting_to_deploy_left":[(0,0),(-2.1,-4),(-2.1,-6.2)],
+    "waiting_to_deploy_right":[(0,0),(2.1,-4),(2.1,-6.2)],
     "operator_to_cinema_front":[(0,15),(-11.5,21.5),(-17,26),(-25,26),(-30.4,26),(-30.4,11.78),
                                 (-47.5,11.78),(-47.5,38.7)],
     "operator_to_gallery_north":[(0,15),(11.5,21.5),(17,26),(25,26),(32.5,26),(32.7,36.5),
@@ -69,8 +75,11 @@ def check_p21_appearance(doc,binary,unchanged_images):
     records={}
     reoriented={f"Portrait {n:02d} | canvas" for n in (2,4,6)}
     for node in doc["nodes"]:
+        if node["name"].startswith(pedestal.PREFIX):
+            continue
         row={k:v for k,v in node.items() if k not in ("children","mesh")}
-        row["children"]=sorted(doc["nodes"][i]["name"] for i in node.get("children",[]))
+        row["children"]=sorted(doc["nodes"][i]["name"] for i in node.get("children",[])
+                               if not doc["nodes"][i]["name"].startswith(pedestal.PREFIX))
         if "mesh" in node:
             primitive,=doc["meshes"][node["mesh"]]["primitives"]
             row["material"]=doc["materials"][primitive["material"]]["name"]
@@ -82,7 +91,8 @@ def check_p21_appearance(doc,binary,unchanged_images):
                 row[key]=[accessor["count"],accessor["componentType"],accessor["type"],sha256(payload).hexdigest()]
         records[node["name"]]=row
     geometry=signature(records)
-    materials=signature(sorted(doc["materials"],key=lambda m:m["name"]))
+    materials=signature(sorted((m for m in doc["materials"] if not m["name"].startswith(pedestal.PREFIX)),
+                               key=lambda m:m["name"]))
     images=signature(unchanged_images)
     assert geometry=="1bc57ce180f4c8116aa12e78cb0ece939a43fd476e20837f3a7edc25f68e21e0"
     assert materials=="ceede4c1dc164a7fc8d6bbc5a95eaabe1d1aea70724b7d199492474aa49d6ea5"
@@ -138,6 +148,7 @@ def raw_glb(catalog):
     assert "KHR_lights_punctual" not in g.get("extensionsUsed",[])
     assert len(g["scenes"])==1 and len(g["scenes"][0]["nodes"])==1
     assert g["nodes"][g["scenes"][0]["nodes"][0]]["name"]==PIVOT
+    pedestal_parts = pedestal_meshes(g, catalog)
     hashes={};linked=set()
     oils={Path(p["source"]).stem:p for p in catalog["paintings"] if p["portrait"] in OIL_DIGESTS}
     for im in g["images"]:
@@ -166,6 +177,7 @@ def raw_glb(catalog):
             "managed_relative_images":len(linked),"total_images":len(hashes),
             "assembled_triangles":sum(tri[n["mesh"]] for n in g["nodes"] if "mesh" in n),
             "unique_triangles":sum(tri),"largest_mesh_triangles":max(tri),
+            "pedestal_mesh_objects":len(pedestal_parts),
             "source_bytes":SOURCE.stat().st_size,"export_bytes":len(data),"p21_baseline":baseline}
 
 

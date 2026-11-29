@@ -10,8 +10,8 @@ Version 1.1 revises how players leave the lobby and what they see during play. O
 
 | Plan | Status | Depends on |
 | --- | --- | --- |
-| [P36 · Lobby countdown and Deploy Now pedestal](plans/36-lobby-deploy-now.md) | Ready | P21–P24, P26 |
-| [P37 · Restore the bust’s settled appearance](plans/37-lobby-bust-shading.md) | Planned | P20, P22 and P36 lobby assembly |
+| [P36 · Lobby countdown and Deploy Now pedestal](plans/36-lobby-deploy-now.md) | Complete | P21–P24, P26 |
+| [P37 · Restore the bust’s settled appearance](plans/37-lobby-bust-shading.md) | Ready | P20, P22 and P36 lobby assembly |
 | [P38 · World-space health bars and quieter combat HUD](plans/38-combat-hud.md) | Planned | P24–P28 |
 | [P39 · Darken the lobby in the C-130 view](plans/39-lobby-thermal.md) | Planned | P31 and P36–P37 lobby art |
 | [P40 · Qualify the v1.1 release candidate](plans/40-v1-1-release-candidate.md) | Planned | P36–P39 on one revision |

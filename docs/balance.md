@@ -47,10 +47,14 @@ In a build with battlefield medkits, open **Balance → Settings → Player** an
 | Medkit healing | Up to 25 HP per kit, capped at the player's missing health. |
 | Building panel damage | Medium. A panel breaks after 2 howitzer hits or 4 seconds of 30mm hits on Low, 1 hit or 2 seconds on Medium, and 1 hit or 1 second on High. |
 | Combat duration | 600 seconds, starting when the aircraft arrives. |
-| Lobby intermission | 120 seconds, starting when the result is announced. |
+| Lobby intermission | 120 seconds once the lobby reaches its minimum, for the first match and each replay. |
 | Minimum players | 2, including the operator. The supported range is 2–10. |
 
-**When changes take effect.** A waiting lobby uses the latest minimum player count. At deployment, the server locks combat duration, health, damage, weapon timing, panel damage and medkit settings for that round. At the result, it sets a deadline using the latest intermission length. Changing that length during a countdown takes effect at the following result.
+**When changes take effect.** The lobby uses the latest minimum player count. For example, raising the minimum from two to three while two players are present cancels their countdown and disables **Deploy Now**. When a third player joins or the minimum returns to two, the lobby starts a full countdown using the latest applied duration. Duration edits leave an ongoing countdown at its existing deadline. At the end of a match, a lobby with enough players starts that countdown as soon as the server commits the result.
+
+A new Roblox server waits for the initial balance read before starting its first countdown. It uses defaults if the read ends without usable settings. Ordinary offline Studio starts with its local defaults.
+
+Any eligible player can use the red **Deploy Now** button opposite the bust to start the whole group early. At deployment, the server locks combat duration, health, damage, weapon timing, panel damage and medkit settings for that round. [Lobby deployment rules](../game-design.md#round-states-and-result-conflicts)
 
 ## Slider ranges
 

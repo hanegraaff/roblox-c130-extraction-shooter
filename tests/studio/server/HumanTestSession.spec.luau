@@ -51,7 +51,6 @@ return function()
             automaticDeployment = false,
             minimumPlayers = 2,
             durationSeconds = 60,
-            lobbySeconds = 0,
             deploymentSeconds = 25,
             resultsSeconds = 3,
             seed = 1,

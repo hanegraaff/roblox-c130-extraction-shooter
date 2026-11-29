@@ -42,7 +42,7 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
         end
     end)
     test(
-        "P26 live lobby minimum, combat snapshot and independently committed intermission deadline",
+        "P36 waits for the live minimum, captures each duration and preserves results while underfilled",
         function()
             local time = 0
             local minimum, duration, intermission = 3, 10, 30
@@ -72,8 +72,16 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             )
             match.join(1)
             match.join(2)
-            assert(not match.deploy(), "roster below tuned minimum deployed")
+            assert(
+                not match.deploy() and match.snapshot().intermissionId == 0,
+                "roster below tuned minimum counted down or deployed"
+            )
             minimum = 2
+            match.refreshIntermission()
+            local first = match.snapshot()
+            assert(first.intermissionUntil == 30 and first.intermissionId > 0, "first clock was missing")
+            assert(not match.deploy(), "first match skipped the wait")
+            assert(match.requestDeployment(2, first.intermissionId), "second arrival could not press")
             assert(not match.deploy() and captures == 0, "stale cache was captured")
             fresh = true
             assert(match.deploy() and captures == 1, "eligible deployment did not lock settings once")
@@ -88,27 +96,35 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             assert(match.snapshot().deadlineSeconds == 30, "combat duration changed during Scatter")
             time = 30
             match.step(nil, time)
-            assert(match.snapshot().intermissionUntil == 60, "intermission was not measured from result")
-            intermission = 1
+            local terminal = match.snapshot()
+            assert(terminal.result and terminal.result.reason == "Timeout", "result was not committed")
+            assert(terminal.intermissionId == 0, "underfilled result started an intermission")
             assert(match.beginReset() and match.finishReset(), "reset failed")
+            assert(match.snapshot().result, "waiting for players discarded the result")
+
+            time = 31
+            minimum = 2
+            match.refreshIntermission()
+            local replay = match.snapshot()
+            assert(replay.intermissionUntil == 61, "restored threshold did not start a full countdown")
+            intermission = 1
+            match.refreshIntermission()
             assert(
-                not match.deploy() and match.snapshot().intermissionUntil == 60,
+                not match.deploy() and match.snapshot().intermissionUntil == 61,
                 "existing countdown was shortened"
             )
-            time = 60
-            assert(not match.deploy(), "new minimum did not gate deployment")
-            minimum = 2
+            time = 61
             assert(match.deploy() and captures == 2, "second snapshot missing")
             assert(
                 match.ready(1, 2) and match.ready(2, 2) and match.activate(),
                 "second roster could not activate"
             )
-            time = 80
+            time = 81
             match.step(nil, time)
-            assert(match.snapshot().deadlineSeconds == 83, "next combat duration missing")
-            time = 83
+            assert(match.snapshot().deadlineSeconds == 84, "next combat duration missing")
+            time = 84
             match.step(nil, time)
-            assert(match.snapshot().intermissionUntil == 84, "next intermission missing")
+            assert(match.snapshot().intermissionUntil == 85, "next intermission missing")
         end
     )
     local function fixture(count: number?, intermissionSeconds: number?, scatterSeconds: number?)
@@ -132,6 +148,10 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             service.join(id)
         end
         local function active()
+            local current = service.snapshot()
+            if current.roundId == 0 and intermissionSeconds and intermissionSeconds > 0 then
+                assert(service.requestDeployment(1, current.intermissionId), "fixture early start")
+            end
             assert(service.deploy(), "expected service.deploy()")
             local state = service.snapshot()
             for id in state.members do
@@ -144,8 +164,171 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             seconds = value
         end, released
     end
+    test("P36 the second arrival alone starts eligible groups of two and three exactly once", function()
+        for _, population in { 2, 3 } do
+            local service, _, setTime = fixture(1, 120, 20)
+            local waiting = service.snapshot()
+            assert(
+                waiting.lobbyPlayerCount == 1 and waiting.intermissionId == 0,
+                "solo lobby started a clock"
+            )
+            assert(
+                not service.requestDeployment(1, 0) and not service.deploy(),
+                "solo lobby admitted deployment"
+            )
+            assert(service.snapshot().revision == waiting.revision, "underfilled lobby mutated")
+
+            setTime(110)
+            service.join(2)
+            local start = service.snapshot()
+            assert(
+                start.intermissionUntil == 230 and start.intermissionId > 0,
+                "second arrival did not start a full clock"
+            )
+            if population == 3 then
+                setTime(115)
+                service.join(3)
+            end
+            local prePress = service.snapshot()
+            assert(
+                prePress.intermissionId == start.intermissionId and prePress.intermissionUntil == 230,
+                "additional arrival restarted the clock"
+            )
+            assert(not service.requestDeployment(99, start.intermissionId), "unregistered player pressed")
+            assert(not service.requestDeployment(2, start.intermissionId + 1), "wrong identity pressed")
+            assert(service.snapshot().revision == prePress.revision, "rejected press mutated lobby")
+            assert(service.requestDeployment(2, start.intermissionId), "second arrival could not press")
+            local accepted = service.snapshot()
+            assert(
+                accepted.deploymentRequested and accepted.phase == "Lobby",
+                "press failed to queue in the lobby"
+            )
+            assert(not service.requestDeployment(2, start.intermissionId), "duplicate press succeeded")
+            assert(not service.requestDeployment(1, start.intermissionId), "simultaneous press succeeded")
+            assert(service.snapshot().revision == accepted.revision, "duplicate press mutated lobby")
+            assert(service.deploy() and not service.deploy(), "early path deployed more or less than once")
+
+            local deploying = service.snapshot()
+            local groundCount, operators = 0, 0
+            for id, member in deploying.members do
+                assert(service.ready(id, deploying.roundId), "assigned player could not deploy")
+                if member.role == "Gunship" then
+                    operators += 1
+                elseif member.role == "Ground" then
+                    groundCount += 1
+                end
+            end
+            assert(operators == 1 and groundCount == population - 1, "one press must deploy the whole group")
+            assert(
+                deploying.roundId == 1 and deploying.intermissionId == 0 and not deploying.deploymentRequested,
+                "deployment retained an old countdown or pending press"
+            )
+            assert(service.activate() and service.snapshot().phase == "Scatter", "early path skipped Scatter")
+            assert(not service.damageAllowed(deploying.roundId), "early path opened combat before arrival")
+        end
+    end)
+    test("P36 departure before setup finishes clears the pending press and stale prompt identity", function()
+        local time, mapReady = 100, false
+        local service = Match.new(
+            { minimumPlayers = 2, durationSeconds = 10, seed = 1, intermissionSeconds = 120 },
+            {
+                now = function()
+                    return time
+                end,
+                releaseLife = function() end,
+                beforeDeployment = function()
+                    return mapReady
+                end,
+            }
+        )
+        service.join(1)
+        service.join(2)
+        local old = service.snapshot().intermissionId
+        assert(service.requestDeployment(2, old) and not service.deploy(), "setup gate was bypassed")
+        assert(next(service.snapshot().members) == nil, "roster locked while setup was gated")
+        service.leave(2)
+        local waiting = service.snapshot()
+        assert(
+            waiting.intermissionUntil == 0 and waiting.intermissionId == 0 and not waiting.deploymentRequested,
+            "population loss did not clear the countdown and press"
+        )
+        assert(not service.requestDeployment(1, old) and not service.deploy(), "departure was ignored")
+        mapReady = true
+        time = 111
+        service.join(3)
+        local nextState = service.snapshot()
+        assert(
+            nextState.intermissionId > old and nextState.intermissionUntil == 231,
+            "new group did not get a fresh countdown"
+        )
+        assert(not service.requestDeployment(3, old), "stale pedestal started the replacement group")
+        assert(not service.deploy(), "replacement group inherited the pending press")
+        assert(
+            service.requestDeployment(3, nextState.intermissionId) and service.deploy(),
+            "new valid press did not deploy"
+        )
+        local deployed = service.snapshot()
+        assert(
+            deployed.roundId == 1 and deployed.members[2] == nil and deployed.members[3],
+            "deployment used the departed roster"
+        )
+    end)
+    test("P36 a pending press locks the current roster once ready if enough players remain", function()
+        local mapReady = false
+        local service = Match.new(
+            { minimumPlayers = 2, durationSeconds = 10, seed = 1, intermissionSeconds = 120 },
+            {
+                now = function()
+                    return 100
+                end,
+                releaseLife = function() end,
+                beforeDeployment = function()
+                    return mapReady
+                end,
+            }
+        )
+        for id = 1, 3 do
+            service.join(id)
+        end
+        local first = service.snapshot()
+        assert(
+            service.requestDeployment(2, first.intermissionId) and not service.deploy(),
+            "setup must delay a pending press"
+        )
+        service.leave(2)
+        service.join(4)
+        local pending = service.snapshot()
+        assert(
+            pending.intermissionId == first.intermissionId and pending.deploymentRequested,
+            "still-eligible group lost the press"
+        )
+        mapReady = true
+        assert(service.deploy())
+        local assigned = service.snapshot()
+        assert(
+            assigned.members[1] and assigned.members[3] and assigned.members[4],
+            "deployment omitted current players"
+        )
+        assert(not assigned.members[2] and assigned.roundId == 1, "deployment locked a stale roster")
+    end)
+    test("P36 timer expiry and a press on the same tick share one deployment", function()
+        for _, pressFirst in { false, true } do
+            local service, _, setTime = fixture(2, 120)
+            local id = service.snapshot().intermissionId
+            setTime(219.999)
+            assert(not service.deploy(), "timer deployed before full duration")
+            setTime(220)
+            if pressFirst then
+                assert(service.requestDeployment(2, id), "expiry-tick press was not accepted")
+            end
+            assert(service.deploy(), "group did not deploy at the exact timer boundary")
+            assert(not service.requestDeployment(2, id) and not service.deploy(), "second trigger accepted")
+            assert(service.snapshot().roundId == 1, "concurrent triggers assigned multiple rounds")
+        end
+    end)
     test("P24 delayed readiness starts a full scatter clock and reveals exactly once at equality", function()
         local service, _, setTime = fixture(2, 120, 20)
+        assert(service.requestDeployment(2, service.snapshot().intermissionId), "fixture early start")
         assert(service.deploy(), "deployment unavailable")
         local roundId = service.snapshot().roundId
         assert(service.ready(1, roundId), "first avatar not ready")
@@ -248,7 +431,8 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
                 ended.phase == "Results" and ended.result and ended.result.reason == expected,
                 "scatter did not commit " .. expected
             )
-            assert(ended.intermissionUntil == 240, "intermission was not anchored to the result")
+            local expectedDeadline = if expected == "GroundEliminated" then 240 else 0
+            assert(ended.intermissionUntil == expectedDeadline, "wrong countdown for remaining population")
             assert(not service.damageAllowed(state.roundId), "canceled reveal opened combat")
             assert(service.beginReset() and service.finishReset(), "reset failed")
             service.join(subject)
@@ -268,75 +452,76 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             assert(service.snapshot().phase == "Scatter", "old-round work exposed the next aircraft")
         end
     end)
-    test(
-        "P23 committed round outcomes gate deployment until exactly 120 server seconds have elapsed",
-        function()
-            for _, ending in
-                { "GroundEliminated", "Timeout", "OperatorForfeit", "AircraftDestroyed", "FixtureAbort" }
-            do
-                local service, active, setTime = fixture(2, 120)
-                local state = active()
-                local groundId, operatorId = 0, 0
-                for id, member in state.members do
-                    if member.role == "Ground" then
-                        groundId = id
-                    else
-                        operatorId = id
-                    end
+    test("P36 replay honors the full countdown across committed round outcomes and map cleanup", function()
+        for _, ending in
+            { "GroundEliminated", "Timeout", "OperatorForfeit", "AircraftDestroyed", "FixtureAbort" }
+        do
+            local service, active, setTime = fixture(2, 120)
+            local state = active()
+            local groundId, operatorId = 0, 0
+            for id, member in state.members do
+                if member.role == "Ground" then
+                    groundId = id
+                else
+                    operatorId = id
                 end
-                local finishAt = if ending == "Timeout" then 110 else 105
-                setTime(finishAt)
-                if ending == "GroundEliminated" then
-                    assert(service.eliminate(groundId, state.roundId), "fixture elimination failed")
-                elseif ending == "OperatorForfeit" then
-                    service.leave(operatorId)
-                elseif ending == "AircraftDestroyed" then
-                    assert(
-                        service.proposeAircraftDestroyed(state.roundId),
-                        "fixture destruction was not accepted"
-                    )
-                elseif ending == "FixtureAbort" then
-                    assert(service.abort(state.roundId, ending), "fixture abort was not accepted")
-                end
-                service.step(nil, finishAt)
-                local terminal = service.snapshot()
-                assert(
-                    terminal.phase == "Results" and terminal.result and terminal.result.reason == ending,
-                    "incorrect fixture result"
-                )
-                assert(terminal.intermissionUntil == finishAt + 120, "deadline differs from result time")
-                assert(not service.abort(state.roundId, "Duplicate"), "duplicate result was accepted")
-                assert(service.beginReset() and service.finishReset(), "fixture reset failed")
-                assert(
-                    service.snapshot().result and service.snapshot().intermissionUntil == finishAt + 120,
-                    "reset discarded intermission result or deadline"
-                )
-                service.leave(groundId)
-                setTime(finishAt + 60)
-                service.join(3)
-                assert(not service.deploy(), "late join bypassed intermission")
-                setTime(finishAt + 119.999)
-                assert(not service.deploy(), "deployed before the exact deadline")
-                setTime(finishAt + 120)
-                if ending == "OperatorForfeit" then
-                    assert(not service.deploy(), "deployed with one eligible player")
-                    setTime(finishAt + 135)
-                    service.join(groundId)
-                end
-                assert(service.deploy(), "wait continued after deadline and sufficient population")
-                local nextState = service.snapshot()
-                assert(
-                    nextState.result == nil
-                        and nextState.intermissionUntil == 0
-                        and nextState.roundId > state.roundId,
-                    "previous intermission leaked into next deployment"
-                )
             end
+            local finishAt = if ending == "Timeout" then 110 else 105
+            setTime(finishAt)
+            if ending == "GroundEliminated" then
+                assert(service.eliminate(groundId, state.roundId), "fixture elimination failed")
+            elseif ending == "OperatorForfeit" then
+                service.leave(operatorId)
+            elseif ending == "AircraftDestroyed" then
+                assert(
+                    service.proposeAircraftDestroyed(state.roundId),
+                    "fixture destruction was not accepted"
+                )
+            elseif ending == "FixtureAbort" then
+                assert(service.abort(state.roundId, ending), "fixture abort was not accepted")
+            end
+            service.step(nil, finishAt)
+            local terminal = service.snapshot()
+            assert(
+                terminal.phase == "Results" and terminal.result and terminal.result.reason == ending,
+                "incorrect fixture result"
+            )
+            local departed = ending == "OperatorForfeit"
+            local deadline = if departed then 0 else finishAt + 120
+            assert(terminal.intermissionUntil == deadline, "wrong countdown for remaining population")
+            assert(not service.abort(state.roundId, "Duplicate"), "duplicate result was accepted")
+            assert(service.beginReset() and service.finishReset(), "fixture reset failed")
+            assert(
+                service.snapshot().result and service.snapshot().intermissionUntil == deadline,
+                "reset discarded intermission result or deadline"
+            )
+            setTime(finishAt + 60)
+            service.join(3)
+            -- Replacing one connected player above minimum keeps the clock.
+            if not departed then
+                service.leave(groundId)
+            else
+                deadline = finishAt + 180
+            end
+            assert(service.snapshot().intermissionUntil == deadline, "lobby churn moved the clock")
+            assert(not service.deploy(), "late join bypassed intermission")
+            setTime(deadline - 0.001)
+            assert(not service.deploy(), "deployed before the exact deadline")
+            setTime(deadline)
+            assert(service.deploy(), "wait continued after deadline and sufficient population")
+            local nextState = service.snapshot()
+            assert(
+                nextState.result == nil
+                    and nextState.intermissionUntil == 0
+                    and nextState.roundId > state.roundId,
+                "previous intermission leaked into next deployment"
+            )
         end
-    )
-    test("P23 canceled deployment without a result leaves no intermission", function()
+    end)
+    test("P36 canceled deployment below minimum needs a new full countdown", function()
         local service = fixture(2, 120)
-        assert(service.deploy())
+        local first = service.snapshot().intermissionId
+        assert(service.requestDeployment(2, first) and service.deploy(), "fixture could not deploy")
         service.leave(1)
         local waiting = service.snapshot()
         assert(
@@ -344,7 +529,12 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             "cancel left an intermission"
         )
         service.join(3)
-        assert(service.deploy(), "canceled deployment set a post-round wait")
+        local nextState = service.snapshot()
+        assert(
+            nextState.intermissionId ~= first and nextState.intermissionUntil == 220,
+            "replacement group did not get a full countdown"
+        )
+        assert(not service.deploy(), "new group inherited the prior press")
     end)
     test("P23 owner teardown clears both active-abort and post-result intermissions", function()
         for _, alreadyInLobby in { false, true } do
@@ -362,7 +552,13 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
                 stopped.phase == "Lobby" and stopped.result == nil and stopped.intermissionUntil == 0,
                 "runtime teardown retained a stale result or intermission"
             )
-            assert(service.deploy(), "stale intermission blocked restart")
+            service.refreshIntermission()
+            local fresh = service.snapshot()
+            assert(fresh.intermissionId > 0, "restart failed to create a fresh countdown")
+            assert(
+                service.requestDeployment(1, fresh.intermissionId) and service.deploy(),
+                "restart could not deploy"
+            )
         end
     end)
     local function ground(state: Snapshot): number
@@ -826,9 +1022,9 @@ return function(test: (string, () -> ()) -> (), candidate: unknown)
             assert(
                 reset.phase == "Lobby"
                     and next(reset.members) == nil
-                    and reset.result == nil
+                    and reset.result ~= nil
                     and reset.deadlineSeconds == 0,
-                'expected reset.phase == "Lobby" and next(reset.members) == nil and reset.result == nil and reset.deadlineSeconds == 0'
+                "reset should clear the active roster and combat clock while retaining the most recent result"
             )
             assert(
                 not service.eliminate(1, state.roundId),

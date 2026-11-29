@@ -2969,35 +2969,35 @@
     {
       "id": "waiting-lobby-editable",
       "kind": "source",
-      "source": "Editable approved waiting lobby with the P20 bust and the four P22 oil paintings packed.",
+      "source": "Editable approved waiting lobby with the P20 bust and the four P22 oil paintings packed. P36 adds the editable Deploy Now pedestal and arrow sign.",
       "author": "Project contributors; supplied gallery portraits as directed by the project owner",
       "license": "Original project authoring. Six supplied portrait images used on the gallery canvases by direction of the project owner; underlying portrait rights are not reassigned.",
       "local_path": "assets/blender/lobby-interior/waiting-lobby.blend",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "f2769d2323296bd4ae175d4e273a6b04d7afeb529125a76b475952bbd4688452"
+      "sha256": "cc51db4d870b632a778d17645a8a535c6b181c1b464ac0c1ba78166a53f3a035"
     },
     {
       "id": "waiting-lobby-assembly",
       "kind": "mesh",
-      "source": "Approved waiting lobby GLB with four exact oil painting PNGs referenced by relative URI.",
+      "source": "Approved waiting lobby GLB with four exact oil painting PNGs referenced by relative URI. P36 adds the editable Deploy Now pedestal and arrow sign.",
       "author": "Project contributors; supplied gallery portraits as directed by the project owner",
       "license": "Original project authoring. Six supplied portrait images used on the gallery canvases by direction of the project owner; underlying portrait rights are not reassigned.",
       "local_path": "assets/exports/lobby-interior/waiting-lobby.glb",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "c4be55228c48be218e54b4a305197750ae14c40560d61a0dc114d5ae1312ffcf"
+      "sha256": "0a8d13a81792af61d12d083e12c1f5122a8bbed1128282ad0a92531beed0a62c"
     },
     {
       "id": "waiting-lobby-placement",
       "kind": "catalog",
-      "source": "Site placement, frame mapping and source traceability for all six gallery canvases.",
+      "source": "Site placement, frame mapping and source traceability for all six gallery canvases. P36 adds the editable Deploy Now pedestal and arrow sign.",
       "author": "Project contributors",
       "license": "Project-authored asset",
       "local_path": "assets/blender/lobby-interior/assembly.json",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "c54b2367c4ec1a7e419cdc382f861e0285c4de9d5f685d1a360ec0602a08bf34"
+      "sha256": "c2232736a26c6c968b14b9c73e5f54ccbc29dd1c118017acb48b9230e8fbe301"
     },
     {
       "id": "waiting-lobby-screen",
@@ -3013,13 +3013,13 @@
     {
       "id": "waiting-lobby-collision",
       "kind": "collision",
-      "source": "P22 protected lobby floor, wall and furnishing collision derived from the approved P21 placement and scene dimensions.",
+      "source": "P22 protected lobby floor, wall and furnishing collision derived from the approved P21 placement and scene dimensions. P36 adds the locally reconstructed native pedestal from the lobby GLB placement catalog, with its independent collider, interaction attachment and arrow sign.",
       "author": "Project contributors",
       "license": "Project-authored asset",
       "local_path": "assets/imports/lobby-interior/LobbyCollision.model.json",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "2de5a072638cc2c9dc688e03e818c22098fe3329aa11d6ad4632ce659f553fad"
+      "sha256": "28bb23f25eff4d1d36cb69d5f7624b494e96fd15cb3f2838d1374ebc99e6b80b"
     },
     {
       "id": "waiting-lobby-studio-archive",

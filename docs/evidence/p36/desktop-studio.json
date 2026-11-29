@@ -1,0 +1,407 @@
+{
+  "sourceCommit": "d75d2b093eaafdb67680d3002a90297c6442c2d4",
+  "sourceTree": "f664af563c6b341a35d4e4139941f02bf0ccf85a",
+  "testBuildSha256": "2157107b564175122ad7be60a51afaa1e8df6c58501e9f54edfcd7bfd5620691",
+  "report": {
+    "nativeTriggers": [
+      {
+        "userId": -2,
+        "clientObservedAt": 1795959818.082313
+      }
+    ],
+    "passed": 7,
+    "startedWith": 1,
+    "clientSmoke": {
+      "-1": {
+        "errors": 0,
+        "skipped": 0,
+        "userId": -1,
+        "discovered": 24,
+        "seed": 1,
+        "environment": "Studio",
+        "suite": "P01-client",
+        "failed": 0,
+        "passed": 24
+      }
+    },
+    "suite": "P36-independent-desktop-replay",
+    "failed": 0,
+    "studioVersion": "0.748.0.7481526",
+    "skipped": 0,
+    "cases": [
+      {
+        "observed": {
+          "protected": true,
+          "intermissionId": 0,
+          "phase": "Lobby",
+          "deadline": 0,
+          "population": 1,
+          "role": "Waiting",
+          "untilSeconds": 0,
+          "position": "520, 3, 0",
+          "hud": "Waiting for players  1/2",
+          "trace": [],
+          "life": "Waiting",
+          "roundId": 0
+        },
+        "passed": true,
+        "name": "One actual client sees 1/2 waiting and disabled interaction"
+      },
+      {
+        "observed": {
+          "first": {
+            "protected": true,
+            "intermissionId": 1,
+            "distanceFromAnchor": 24.76542854309082,
+            "phase": "Lobby",
+            "deadline": 0,
+            "population": 2,
+            "role": "Ground",
+            "untilSeconds": 1795959935.50304,
+            "position": "520, 2.9980251789093018, -15",
+            "hud": "9:58  •  2 Ground",
+            "trace": [],
+            "life": "Alive",
+            "roundId": 0
+          },
+          "second": {
+            "protected": true,
+            "intermissionId": 1,
+            "phase": "Lobby",
+            "deadline": 0,
+            "population": 2,
+            "role": "Waiting",
+            "untilSeconds": 1795959935.50304,
+            "position": "520, 2.9977872371673584, 0",
+            "hud": "Intermission  2:00",
+            "trace": [],
+            "life": "Waiting",
+            "roundId": 0
+          }
+        },
+        "passed": true,
+        "name": "Both actual clients receive the same first countdown and native cap prompt"
+      },
+      {
+        "observed": {
+          "protected": true,
+          "intermissionId": 1,
+          "walkedStuds": 4.996407985687256,
+          "promptKeyboard": "Enum.KeyCode.E",
+          "role": "Ground",
+          "deadline": 0,
+          "trace": [
+            {
+              "input": "Enum.UserInputType.Keyboard",
+              "consumed": true,
+              "key": "Enum.KeyCode.E",
+              "position": "0, 0, 0"
+            }
+          ],
+          "activatedAt": 1795959818.082313,
+          "triggerTime": 1795959818.082313,
+          "hud": "Intermission  1:58",
+          "viewport": "1081, 653",
+          "phase": "Lobby",
+          "originalDeadline": 1795959935.50304,
+          "promptViewportPoint": "540.4987182617188, 326.4999694824219, 12.645427703857422",
+          "nativeDistance": 4.914725303649902,
+          "population": 2,
+          "life": "Alive",
+          "untilSeconds": 1795959935.50304,
+          "promptInput": "Enum.ProximityPromptInputType.Keyboard",
+          "triggered": true,
+          "position": "519.99658203125, 2.99802565574646, 4.9964070320129395",
+          "touchEnabled": false,
+          "roundId": 0
+        },
+        "passed": true,
+        "name": "Only the second arrival operates native Deploy Now before expiry"
+      },
+      {
+        "observed": {
+          "first": {
+            "protected": true,
+            "intermissionId": 0,
+            "phase": "Scatter",
+            "deadline": 1795959839.572998,
+            "population": 2,
+            "role": "Gunship",
+            "untilSeconds": 0,
+            "position": "520, 3, -15",
+            "hud": "ROUND IN PROGRESS",
+            "trace": [],
+            "life": "Alive",
+            "roundId": 1
+          },
+          "second": {
+            "protected": false,
+            "intermissionId": 0,
+            "phase": "Scatter",
+            "deadline": 1795959839.572998,
+            "population": 2,
+            "role": "Ground",
+            "untilSeconds": 0,
+            "position": "-20, 2.997143268585205, 108",
+            "hud": "GROUND TEAM\n9:59 remaining • 2 Ground alive",
+            "trace": [
+              {
+                "input": "Enum.UserInputType.Keyboard",
+                "consumed": true,
+                "key": "Enum.KeyCode.E",
+                "position": "0, 0, 0"
+              }
+            ],
+            "life": "Alive",
+            "roundId": 1
+          }
+        },
+        "passed": true,
+        "name": "Both players deploy once early in distinct roles with synchronized Scatter"
+      },
+      {
+        "observed": {
+          "intermission": {
+            "winner": true,
+            "untilSeconds": 1795959837.809393,
+            "intermissionId": 2
+          },
+          "lobby": {
+            "first": {
+              "protected": true,
+              "intermissionId": 2,
+              "phase": "Lobby",
+              "deadline": 0,
+              "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:13",
+              "population": 2,
+              "role": "Waiting",
+              "untilSeconds": 1795959837.809393,
+              "position": "520, 2.9980251789093018, 0",
+              "life": "Waiting",
+              "trace": [],
+              "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+              "roundId": 1
+            },
+            "second": {
+              "protected": true,
+              "intermissionId": 2,
+              "phase": "Lobby",
+              "deadline": 0,
+              "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:13",
+              "population": 2,
+              "role": "Waiting",
+              "untilSeconds": 1795959837.809393,
+              "position": "520, 2.9980251789093018, 0",
+              "life": "Waiting",
+              "trace": [
+                {
+                  "input": "Enum.UserInputType.Keyboard",
+                  "consumed": true,
+                  "key": "Enum.KeyCode.E",
+                  "position": "0, 0, 0"
+                }
+              ],
+              "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+              "roundId": 1
+            }
+          },
+          "results": {
+            "first": {
+              "protected": true,
+              "intermissionId": 2,
+              "phase": "Results",
+              "deadline": 1795959839.572998,
+              "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:15",
+              "population": 2,
+              "role": "Waiting",
+              "untilSeconds": 1795959837.809393,
+              "position": "520, 2.9980251789093018, 0",
+              "life": "Waiting",
+              "trace": [],
+              "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+              "roundId": 1
+            },
+            "second": {
+              "protected": true,
+              "intermissionId": 2,
+              "phase": "Results",
+              "deadline": 1795959839.572998,
+              "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:18",
+              "population": 2,
+              "role": "Waiting",
+              "untilSeconds": 1795959837.809393,
+              "position": "520, 2.997143268585205, 0",
+              "life": "Waiting",
+              "trace": [
+                {
+                  "input": "Enum.UserInputType.Keyboard",
+                  "consumed": true,
+                  "key": "Enum.KeyCode.E",
+                  "position": "0, 0, 0"
+                }
+              ],
+              "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+              "roundId": 1
+            }
+          }
+        },
+        "passed": true,
+        "name": "Result appears and both return to the protected lobby with one replay deadline"
+      },
+      {
+        "observed": {
+          "first": {
+            "protected": true,
+            "intermissionId": 2,
+            "walkedStuds": 5.199151039123535,
+            "promptKeyboard": "Enum.KeyCode.E",
+            "role": "Waiting",
+            "deadline": 0,
+            "trace": [],
+            "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+            "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:12",
+            "phase": "Lobby",
+            "viewport": "1081, 653",
+            "promptViewportPoint": "540.5, 326.49993896484375, 12.262847900390625",
+            "nativeDistance": 5.056695938110352,
+            "population": 2,
+            "life": "Waiting",
+            "untilSeconds": 1795959837.809393,
+            "promptInput": "Enum.ProximityPromptInputType.Keyboard",
+            "triggered": false,
+            "position": "518.8888549804688, 2.99802565574646, 4.977324962615967",
+            "touchEnabled": false,
+            "roundId": 1
+          },
+          "serverSeparation": 4.212980270385742,
+          "second": {
+            "protected": true,
+            "intermissionId": 2,
+            "walkedStuds": 5.169045925140381,
+            "promptKeyboard": "Enum.KeyCode.E",
+            "role": "Waiting",
+            "deadline": 0,
+            "trace": [
+              {
+                "input": "Enum.UserInputType.Keyboard",
+                "consumed": true,
+                "key": "Enum.KeyCode.E",
+                "position": "0, 0, 0"
+              }
+            ],
+            "result": "{\"reason\":\"GroundEliminated\",\"winner\":\"Gunship\",\"userId\":-1,\"roundId\":1}",
+            "hud": "C-130 wins\nAll ground players were eliminated.\nIntermission  0:12",
+            "phase": "Lobby",
+            "viewport": "1081, 653",
+            "promptViewportPoint": "540.5, 326.50006103515625, 13.085952758789062",
+            "nativeDistance": 5.086031436920166,
+            "population": 2,
+            "life": "Waiting",
+            "untilSeconds": 1795959837.809393,
+            "promptInput": "Enum.ProximityPromptInputType.Keyboard",
+            "triggered": false,
+            "position": "521.4194946289062, 2.9980249404907227, 5.028389930725098",
+            "touchEnabled": false,
+            "roundId": 1
+          }
+        },
+        "passed": true,
+        "name": "Two avatars can approach the pedestal side by side without activating it"
+      },
+      {
+        "observed": {
+          "first": {
+            "protected": false,
+            "intermissionId": 0,
+            "phase": "Scatter",
+            "deadline": 1795959860.028693,
+            "population": 2,
+            "role": "Ground",
+            "untilSeconds": 0,
+            "position": "-20, 2.997143268585205, 108",
+            "hud": "C-130 arrives in 20",
+            "trace": [],
+            "life": "Alive",
+            "roundId": 2
+          },
+          "second": {
+            "protected": true,
+            "intermissionId": 0,
+            "phase": "Scatter",
+            "deadline": 1795959860.028693,
+            "population": 2,
+            "role": "Gunship",
+            "untilSeconds": 0,
+            "position": "520, 3, -15",
+            "hud": "C-130 OPERATOR",
+            "trace": [
+              {
+                "input": "Enum.UserInputType.Keyboard",
+                "consumed": true,
+                "key": "Enum.KeyCode.E",
+                "position": "0, 0, 0"
+              }
+            ],
+            "life": "Alive",
+            "roundId": 2
+          }
+        },
+        "passed": true,
+        "name": "Without a press both players replay only after timer expiry"
+      }
+    ],
+    "mapping": "PlayersVsC130Tests",
+    "clientCount": 2,
+    "discovered": 7,
+    "roundsObserved": [
+      1,
+      2
+    ],
+    "elapsedSeconds": 48.33649492263794,
+    "environment": "local Studio SDK multiplayer",
+    "serverSmoke": {
+      "errors": 0,
+      "skipped": 0,
+      "discovered": 224,
+      "passed": 224,
+      "failed": 0
+    },
+    "expected": 7,
+    "nativeClientReady": {
+      "-1": true,
+      "-2": true
+    },
+    "phases": [
+      {
+        "name": "Deploying",
+        "observedAt": 1795959818.113465,
+        "roundId": 1
+      },
+      {
+        "name": "Scatter",
+        "observedAt": 1795959819.573093,
+        "roundId": 1
+      },
+      {
+        "name": "Results",
+        "observedAt": 1795959819.809521,
+        "roundId": 1
+      },
+      {
+        "name": "Lobby",
+        "observedAt": 1795959823.207777,
+        "roundId": 1
+      },
+      {
+        "name": "Deploying",
+        "observedAt": 1795959837.832387,
+        "roundId": 2
+      },
+      {
+        "name": "Scatter",
+        "observedAt": 1795959840.028885,
+        "roundId": 2
+      }
+    ]
+  }
+}

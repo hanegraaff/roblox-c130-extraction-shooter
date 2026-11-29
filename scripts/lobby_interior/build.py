@@ -18,6 +18,7 @@ from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import atelier as a
+import pedestal
 import rooms
 
 ACCEPTED_GLB = "842661e46702b8730fc334026941069bb1c34341a74fb3fcb280aaff1ee7ad90"
@@ -78,6 +79,7 @@ def metadata(root,views):
         "floor_limits_blender_xy":{"Main":[-25,-13,25,49],"Movie Theater":[-70,9,-25,50],"Art Gallery":[25,9,65,49]},
         "door_centers_blender":[[-25,26,0],[25,26,0]],"nominal_opening_width_studs":16,"nominal_opening_height_studs":14.4,
         "aisle_edges_blender_x":[-51.95,-43.05],"gallery_bench_center_blender":[45,29,0],
+        "deploy_pedestal":pedestal.layout(),
         "collision_guidance":"Use continuous finished floor slabs and three room shells. Keep both modeled openings through all layers; reserve the central aisle and passages. Build obstacle proxies for dais, benches, seats and television console at P22 import.",
         "review_guides":{"avatar_body_studs":[4,4,6],"player_eye_height_studs":4.8,
                          "camera_clearance_fixture":{"trailing_distance_studs":6,"pitch_up_degrees":15,"radius_studs":0.45}},
@@ -178,6 +180,7 @@ def build():
         a.surfaces(Path(tmp))
     a.image_mat("Aerial phosphor",a.SOURCE/"aerial-screen.png",.23,.6)
     rooms.main_room();rooms.theater();rooms.gallery()
+    pedestal.build_blender()
     bust=install_bust(); views=setup_views()
     guide("Reference | old deck surface",(0,0,-1),(60,60,2));guide("Reference | Waiting body envelope",(0,0,3.05),(4,4,6))
     guide("Reference | Operator body envelope",(0,15,3.05),(4,4,6))

@@ -10,6 +10,11 @@ import json
 import math
 from pathlib import Path
 
+try:
+    from . import pedestal
+except ImportError:
+    import pedestal
+
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "assets/blender/lobby-interior/assembly.json"
 OUTPUT = ROOT / "assets/imports/lobby-interior/LobbyCollision.model.json"
@@ -157,12 +162,69 @@ def folder(name, items):
     return {"Name": name, "ClassName": "Folder", "Children": items}
 
 
+def deploy_pedestal(layout):
+    """Import the pedestal, wall sign and room-facing lettering into Roblox."""
+    if layout != pedestal.layout():
+        raise ValueError("Deploy pedestal catalog differs from the editable assembly")
+    x, y, floor = layout["floor_pivot_blender"]
+    collider = part("DeployPedestal", (x, y, floor + 1.72), (3.2, 2.85, 3.44))
+    ax, ay, az = layout["anchor_blender"]
+    anchor = {
+        "Name": "DeployNowAnchor",
+        "ClassName": "Attachment",
+        "Properties": {"CFrame": rounded([ax - x, az - floor - 1.72, y - ay, 1, 0, 0, 0, 1, 0, 0, 0, 1])},
+    }
+    visuals = []
+    for row in layout["pieces"]:
+        visual = part(
+            row["name"], row["center_blender"], row["size_studs"],
+            cylinder=row["shape"] == "Cylinder",
+        )
+        visual["Properties"].update(
+            Shape=row["shape"], CanCollide=False, CanQuery=False, CastShadow=True, Transparency=0,
+            Color=[int(row["srgb"][i:i + 2], 16) / 255 for i in (0, 2, 4)],
+            Material=row["roblox_material"],
+        )
+        if row["name"] == layout["wall_sign"]["face"]:
+            sign = layout["wall_sign"]
+            ink = [int(sign["ink_srgb"][i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            labels = []
+            for name, text, vertical, width, height in (
+                ("Legend", sign["text"], .31, .91, .49),
+                ("Arrow", sign["arrow"], .75, .50, .42),
+            ):
+                labels.append({
+                    "Name": name,
+                    "ClassName": "TextLabel",
+                    "Properties": {
+                        "BackgroundTransparency": 1, "Font": "GothamBold",
+                        "AnchorPoint": [0.5, 0.5],
+                        "Position": {"UDim2": [[0.5, 0], [vertical, 0]]},
+                        "Size": {"UDim2": [[width, 0], [height, 0]]},
+                        "TextScaled": True, "TextColor3": ink, "Text": text,
+                    },
+                })
+            visual["Children"] = [{
+                "Name": "DeploySign",
+                "ClassName": "SurfaceGui",
+                "Properties": {
+                    "Face": "Front", "SizingMode": "PixelsPerStud",
+                    "PixelsPerStud": 72, "LightInfluence": 0.2, "MaxDistance": 85,
+                },
+                "Children": labels,
+            }]
+        visuals.append(visual)
+    collider["Children"] = [anchor, folder("DeployPedestalArt", visuals)]
+    return collider
+
+
 def collision_model(catalog):
     floors, shells = floors_and_shells(catalog)
     return {"ClassName": "Folder", "Children": [
         folder("LobbyFloors", floors),
         folder("LobbyShells", shells),
         folder("LobbyFurnishings", furnishings()),
+        deploy_pedestal(catalog["deploy_pedestal"]),
     ]}
 
 

@@ -2976,6 +2976,609 @@
           }
         }
       ]
+    },
+    {
+      "Name": "DeployPedestal",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "CanQuery": true,
+        "CanTouch": false,
+        "CastShadow": false,
+        "Transparency": 1,
+        "Shape": "Block",
+        "Size": [
+          3.2,
+          3.44,
+          2.85
+        ],
+        "CFrame": [
+          520,
+          1.72,
+          10.45,
+          1.0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      },
+      "Children": [
+        {
+          "Name": "DeployNowAnchor",
+          "ClassName": "Attachment",
+          "Properties": {
+            "CFrame": [
+              0,
+              2.6,
+              -0.72,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "Name": "DeployPedestalArt",
+          "ClassName": "Folder",
+          "Children": [
+            {
+              "Name": "P36_DeployFoot",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  3.2,
+                  0.34,
+                  2.85
+                ],
+                "CFrame": [
+                  520,
+                  0.17,
+                  10.45,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.11372549019607843,
+                  0.18823529411764706,
+                  0.20784313725490197
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            {
+              "Name": "P36_DeployFootTrim",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  2.95,
+                  0.12,
+                  2.6
+                ],
+                "CFrame": [
+                  520,
+                  0.37,
+                  10.45,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.7019607843137254,
+                  0.5450980392156862,
+                  0.28627450980392155
+                ],
+                "Material": "Metal"
+              }
+            },
+            {
+              "Name": "P36_DeployColumn",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  2.45,
+                  2.8,
+                  2.06
+                ],
+                "CFrame": [
+                  520,
+                  1.83,
+                  10.45,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.11372549019607843,
+                  0.18823529411764706,
+                  0.20784313725490197
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            {
+              "Name": "P36_DeployFacePlaque",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  1.55,
+                  0.47,
+                  0.06
+                ],
+                "CFrame": [
+                  520,
+                  2.56,
+                  9.4,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.7019607843137254,
+                  0.5450980392156862,
+                  0.28627450980392155
+                ],
+                "Material": "Metal"
+              }
+            },
+            {
+              "Name": "P36_DeployTop",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  2.9,
+                  0.24,
+                  2.48
+                ],
+                "CFrame": [
+                  520,
+                  3.32,
+                  10.45,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.7019607843137254,
+                  0.5450980392156862,
+                  0.28627450980392155
+                ],
+                "Material": "Metal"
+              }
+            },
+            {
+              "Name": "P36_DeployCollar",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Cylinder",
+                "Size": [
+                  0.26,
+                  1.62,
+                  1.62
+                ],
+                "CFrame": [
+                  520,
+                  3.57,
+                  10.45,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.11372549019607843,
+                  0.18823529411764706,
+                  0.20784313725490197
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            {
+              "Name": "P36_DeployStem",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Cylinder",
+                "Size": [
+                  0.18,
+                  0.91,
+                  0.91
+                ],
+                "CFrame": [
+                  520,
+                  3.76,
+                  10.45,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.8627450980392157,
+                  0.1450980392156863,
+                  0.17647058823529413
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            {
+              "Name": "P36_DeployCap",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Cylinder",
+                "Size": [
+                  0.22,
+                  1.91,
+                  1.91
+                ],
+                "CFrame": [
+                  520,
+                  3.94,
+                  10.45,
+                  0,
+                  -1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.8627450980392157,
+                  0.1450980392156863,
+                  0.17647058823529413
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            {
+              "Name": "P36_DeployCrown",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Ball",
+                "Size": [
+                  1.91,
+                  0.42,
+                  1.91
+                ],
+                "CFrame": [
+                  520,
+                  4.03,
+                  10.45,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.8627450980392157,
+                  0.1450980392156863,
+                  0.17647058823529413
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            {
+              "Name": "P36_DeploySignFrame",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  5.26,
+                  2.49,
+                  0.35
+                ],
+                "CFrame": [
+                  520,
+                  6.3,
+                  12.55,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.7019607843137254,
+                  0.5450980392156862,
+                  0.28627450980392155
+                ],
+                "Material": "Metal"
+              }
+            },
+            {
+              "Name": "P36_DeploySignFace",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  5.08,
+                  2.32,
+                  0.08
+                ],
+                "CFrame": [
+                  520,
+                  6.3,
+                  12.35,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.11372549019607843,
+                  0.18823529411764706,
+                  0.20784313725490197
+                ],
+                "Material": "SmoothPlastic"
+              },
+              "Children": [
+                {
+                  "Name": "DeploySign",
+                  "ClassName": "SurfaceGui",
+                  "Properties": {
+                    "Face": "Front",
+                    "SizingMode": "PixelsPerStud",
+                    "PixelsPerStud": 72,
+                    "LightInfluence": 0.2,
+                    "MaxDistance": 85
+                  },
+                  "Children": [
+                    {
+                      "Name": "Legend",
+                      "ClassName": "TextLabel",
+                      "Properties": {
+                        "BackgroundTransparency": 1,
+                        "Font": "GothamBold",
+                        "AnchorPoint": [
+                          0.5,
+                          0.5
+                        ],
+                        "Position": {
+                          "UDim2": [
+                            [
+                              0.5,
+                              0
+                            ],
+                            [
+                              0.31,
+                              0
+                            ]
+                          ]
+                        },
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0.91,
+                              0
+                            ],
+                            [
+                              0.49,
+                              0
+                            ]
+                          ]
+                        },
+                        "TextScaled": true,
+                        "TextColor3": [
+                          1.0,
+                          0.9411764705882353,
+                          0.803921568627451
+                        ],
+                        "Text": "Deploy Now"
+                      }
+                    },
+                    {
+                      "Name": "Arrow",
+                      "ClassName": "TextLabel",
+                      "Properties": {
+                        "BackgroundTransparency": 1,
+                        "Font": "GothamBold",
+                        "AnchorPoint": [
+                          0.5,
+                          0.5
+                        ],
+                        "Position": {
+                          "UDim2": [
+                            [
+                              0.5,
+                              0
+                            ],
+                            [
+                              0.75,
+                              0
+                            ]
+                          ]
+                        },
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0.5,
+                              0
+                            ],
+                            [
+                              0.42,
+                              0
+                            ]
+                          ]
+                        },
+                        "TextScaled": true,
+                        "TextColor3": [
+                          1.0,
+                          0.9411764705882353,
+                          0.803921568627451
+                        ],
+                        "Text": "\u2193"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

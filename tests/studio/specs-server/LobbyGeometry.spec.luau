@@ -205,6 +205,87 @@ return function()
         end)
     end)
 
+    test("P36 R32 places a room-facing cap and leaves two supported pedestal approaches", function()
+        fixture(function(_, collision)
+            local pedestal = collision:FindFirstChild("DeployPedestal")
+            assert(
+                pedestal and pedestal:IsA("BasePart") and pedestal.Anchored and pedestal.CanCollide,
+                "missing or invalid pedestal collider"
+            )
+            local anchor = pedestal:FindFirstChild("DeployNowAnchor")
+            assert(anchor and anchor:IsA("Attachment"), "missing deploy attachment")
+            assert(
+                (anchor.WorldPosition - site(0, -9.73, 4.32)).Magnitude < 0.001,
+                "wrong attachment position"
+            )
+            assert(anchor.WorldCFrame.LookVector == -Vector3.zAxis, "attachment does not face into the lobby")
+            local art = pedestal:FindFirstChild("DeployPedestalArt")
+            assert(art and #art:GetChildren() == 11, "missing pedestal or wall sign art")
+            local cap = art:FindFirstChild("P36_DeployCap")
+            assert(
+                cap and cap:IsA("Part") and cap.Shape == Enum.PartType.Cylinder,
+                "invalid pedestal cap shape"
+            )
+            assert(
+                cap.Color == Color3.fromRGB(220, 37, 45) and not cap.CanCollide and not cap.CanQuery,
+                "wrong cap color or collision settings"
+            )
+            assert(
+                anchor.WorldPosition.Y > cap.Position.Y + cap.Size.X / 2,
+                "deploy attachment obscures the cap"
+            )
+            local front = art:FindFirstChild("P36_DeployFacePlaque")
+            assert(
+                front and front:IsA("BasePart") and front.Position.Z < pedestal.Position.Z,
+                "pedestal plaque does not face into the lobby"
+            )
+            local sign = art:FindFirstChild("P36_DeploySignFace")
+            assert(sign and sign:IsA("BasePart") and not sign.CanCollide, "missing wall sign face")
+            assert(
+                sign.CFrame.LookVector == -Vector3.zAxis
+                    and math.abs(sign.Position.X - cap.Position.X) < 0.001
+                    and sign.Position.Y - sign.Size.Y / 2 > cap.Position.Y + cap.Size.X / 2
+                    and sign.Position.Z > cap.Position.Z,
+                "wall sign must face the room directly above the cap"
+            )
+            local surface = sign:FindFirstChild("DeploySign")
+            assert(
+                surface and surface:IsA("SurfaceGui") and surface.Face == Enum.NormalId.Front,
+                "wrong sign surface"
+            )
+            local legend = surface:FindFirstChild("Legend")
+            assert(legend and legend:IsA("TextLabel") and legend.Text == "Deploy Now", "wrong sign text")
+            local arrow = surface:FindFirstChild("Arrow")
+            assert(
+                arrow
+                    and arrow:IsA("TextLabel")
+                    and arrow.Text == "↓"
+                    and arrow.Position.Y.Scale > legend.Position.Y.Scale,
+                "wall sign needs a downward arrow beneath its label"
+            )
+
+            local rays = rayParams(collision)
+            local overlap = OverlapParams.new()
+            overlap.FilterType = Enum.RaycastFilterType.Include
+            overlap.FilterDescendantsInstances = { collision }
+            overlap.RespectCanCollide = true
+            for _, offset in { -2.1, 2.1 } do
+                for sample = 0, 8 do
+                    local t = sample / 8
+                    local point = site(offset * t, -6.2 * t, 3.05)
+                    assert(
+                        #workspace:GetPartBoundsInBox(CFrame.new(point), Vector3.new(4, 6, 4), overlap) == 0,
+                        "blocked pedestal approach at " .. tostring(point)
+                    )
+                    local floor = workspace:Raycast(point, -4 * Vector3.yAxis, rays)
+                    assert(floor and floor.Instance.Name == "LobbyFloorMain", "unsupported pedestal approach")
+                end
+            end
+            local contact = workspace:Raycast(site(0, -6.2, 2.5), 5 * Vector3.zAxis, rays)
+            assert(contact and contact.Instance == pedestal, "pedestal body must support collisions")
+        end)
+    end)
+
     test("P22 lobby floor exemption is disabled for the production Ground containment adapter", function()
         fixture(function(battlefield, collision)
             local world = battlefield.Parent :: Folder

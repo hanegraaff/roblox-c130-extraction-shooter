@@ -132,7 +132,6 @@ function Harness.run(finish: ((Report) -> ())?, sandbreakOnly: boolean?)
         automaticDeployment = false,
         minimumPlayers = 2,
         durationSeconds = 600,
-        lobbySeconds = 0,
         deploymentSeconds = 25,
         resultsSeconds = 10,
         seed = 1,

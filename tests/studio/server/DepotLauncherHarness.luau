@@ -119,7 +119,6 @@ function Harness.run(automated: boolean, reviewSeconds: number)
                 minimumPlayers = 3,
                 durationSeconds = 180,
                 scatterSeconds = 0,
-                lobbySeconds = 0,
                 resultsSeconds = 0.5,
                 intermissionSeconds = 0,
                 deploymentSeconds = 25,
