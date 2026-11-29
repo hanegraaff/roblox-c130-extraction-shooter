@@ -1,0 +1,147 @@
+{
+  "sourceCommit": "49f6c84613691995b7106883883634d9923bab5d",
+  "sourceTree": "60b7f9a78d114c353aa1d5b4af7e90e849c286a0",
+  "initialLocalTestArtifactSha256": "86e59d99cf946774c8e266ec356865a3b8f89eb6e6ecb26568207893b6e30931",
+  "studioVersion": "0.748.0.7481526",
+  "procedure": [
+    "Compared the pre-change HUD in the existing local test document. Pinned modified script sources to the base branch for these two sessions, then restored the live Rojo connection.",
+    "Both sessions deployed through StudioTestControls. The test server placed the Ground avatar at an exposed pose near (22, 3, 50) and the test client equipped the M-7. A controlled 70-degree Ground camera roughly 17 studs behind the avatar tracks the plane horizontally. The operator uses the production 30-degree lens at the map-center focus.",
+    "The plane advances during capture, so the orbit angle and the exposed scenery can vary between frames. The scaled Studio screenshot dimensions are independent of the actual GUI viewport.",
+    "The compact phone preset is 568 × 320 with an observed 567 × 299 viewport and emulated touch. Native phone hardware was not used."
+  ],
+  "discardedAttempt": "A desktop attempt with Rojo updating the active test document mixed working and baseline sources. The server passed 224 checks and the two client fixtures passed 21 of 25 and 22 of 25. This attempt was replaced by the pinned runs.",
+  "contexts": {
+    "desktop": {
+      "map": "local tests.rbxlx and a temporary two-client Studio visual fixture",
+      "device": "desktop",
+      "actualClients": 2,
+      "serverSmoke": {
+        "errors": 0,
+        "skipped": 0,
+        "passed": 224,
+        "clientCount": 2,
+        "environment": "Studio",
+        "seed": 1,
+        "suite": "P01-server",
+        "failed": 0,
+        "discovered": 224
+      },
+      "clients": [
+        {
+          "role": "Gunship",
+          "userId": -1,
+          "phase": "Active",
+          "roundId": 1,
+          "viewportPixels": "1081, 653",
+          "touch": false,
+          "fovDegrees": 30,
+          "smoke": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -1,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          }
+        },
+        {
+          "role": "Ground",
+          "userId": -2,
+          "phase": "Active",
+          "roundId": 1,
+          "viewportPixels": "1081, 653",
+          "touch": false,
+          "fovDegrees": 70,
+          "smoke": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -2,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          }
+        }
+      ],
+      "captures": [
+        "ground-before-desktop.jpg",
+        "operator-before-desktop.jpg"
+      ],
+      "capturePixels": [
+        1787,
+        1080
+      ]
+    },
+    "phone": {
+      "map": "local tests.rbxlx and a temporary two-client Studio visual fixture",
+      "device": "P27 compact phone",
+      "actualClients": 2,
+      "serverSmoke": {
+        "errors": 0,
+        "skipped": 0,
+        "passed": 224,
+        "clientCount": 2,
+        "environment": "Studio",
+        "seed": 1,
+        "suite": "P01-server",
+        "failed": 0,
+        "discovered": 224
+      },
+      "clients": [
+        {
+          "role": "Gunship",
+          "userId": -1,
+          "phase": "Active",
+          "roundId": 1,
+          "viewportPixels": "567, 299",
+          "touch": true,
+          "fovDegrees": 30,
+          "smoke": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -1,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          }
+        },
+        {
+          "role": "Ground",
+          "userId": -2,
+          "phase": "Active",
+          "roundId": 1,
+          "viewportPixels": "567, 299",
+          "touch": true,
+          "fovDegrees": 70,
+          "smoke": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -2,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          }
+        }
+      ],
+      "captures": [
+        "ground-before-phone.jpg",
+        "operator-before-phone.jpg"
+      ],
+      "capturePixels": [
+        1300,
+        732
+      ]
+    }
+  }
+}
