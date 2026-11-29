@@ -20,7 +20,7 @@ The owner can declare the MVP complete with the game, illustrated root README an
 
 ## MVP additions
 
-The launch candidate includes an in-game balance panel for the experience owner and trusted testers. They can save named presets, apply one across servers and restore the previous live settings. The numerical combat values below are the starting preset. Servers take a snapshot of the selected preset at deployment. Ground health, aircraft health per teammate, weapon damage and readiness, panel damage, medkit healing and combat duration all use that round’s settings. At result commit, the server uses the latest saved intermission length for the upcoming lobby countdown. The panel also sets the minimum lobby population from 2 to 10. A waiting lobby can apply a new minimum before deployment. [Owner guide](docs/balance.md) · [Live balance panel](plans/26-live-balance-panel.md)
+The launch candidate includes an in-game balance panel for the experience owner and trusted testers. They can save named presets, apply one across servers and restore the previous live settings. The numerical combat values below are the starting preset. Servers take a snapshot of the selected preset at deployment. Ground health, aircraft health per teammate, weapon damage and readiness, panel damage, medkit healing and combat duration all use that round’s settings. In v1.1 the server takes the latest saved intermission length when the eligible lobby reaches the configured minimum. The panel also sets the minimum lobby population from 2 to 10. A waiting lobby can apply a new minimum before deployment. [Owner guide](docs/balance.md) · [Live balance panel](plans/26-live-balance-panel.md)
 
 Ground players aim by moving the mouse. A reticle sits horizontally centered above the avatar so it stays visible. The character turns toward the aim direction, and both Ground weapons use that reticle. Touch players must be able to move, aim, fight and interact throughout a match. Keep persistent mobile HUD information at the edges so the center stays available for play. During Scatter, show Ground one compact arrival timer near the top edge and keep launcher actions available. Controller support can follow launch. [Ground and touch controls](plans/27-ground-aim-and-mobile-controls.md)
 
@@ -118,7 +118,7 @@ The current P18 presentation uses white occluded highlights and full world desat
 ```mermaid
 stateDiagram-v2
     [*] --> Lobby
-    Lobby --> Deploying: roster ready and any post-round wait elapsed
+    Lobby --> Deploying: minimum met, map ready, timer elapsed or early start approved
     Deploying --> Scatter: map and assigned players ready
     Deploying --> Lobby: assigned player leaves
     Deploying --> Results: setup fails or deployment times out
@@ -131,9 +131,9 @@ stateDiagram-v2
 
 A consumed Ground life stays consumed when the server loads a protected lobby avatar. Manual reset consumes a Ground life. Operator character reset during Scatter or Active preserves the role and aircraft health.
 
-At a committed result, return everyone to the protected lobby and begin a 120-second intermission. Show the winner and countdown there, with map cleanup inside the wait. At expiry deploy if at least two players are eligible and the map is ready. A new server still uses its first-match startup timing. [Lobby and intermission](plans/23-lobby-return-and-intermission.md)
+For v1.1, the first match and every replay use the same lobby rule. Start the intermission when the configured minimum is present (default two). Show the winner on return and the countdown once it starts. The default wait is 120 seconds. Dropping below the minimum cancels the countdown. Reaching it again starts a fresh one. The proposed early-start rule lets each eligible player vote using the large red Deploy Now button against the wall opposite the bust. Unanimity or timer expiry allows deployment once cleanup is complete and the map is ready. [V1.1 deployment plan](plans/36-lobby-deploy-now.md) · [Original P23 flow](plans/23-lobby-return-and-intermission.md)
 
-Scatter gives Ground 20 seconds to move and transfer launchers once deployment is ready. Ground sees the arrival countdown over the battlefield and the operator sees it on black. If play continues, the aircraft starts its orbit when the countdown expires. The server opens combat and starts the full ten-minute clock. A result during Scatter cancels the reveal and begins the lobby intermission. [Aircraft arrival](plans/24-ground-scatter-and-aircraft-arrival.md)
+Scatter gives Ground 20 seconds to move and transfer launchers once deployment is ready. Ground sees the arrival countdown over the battlefield and the operator sees it on black. If play continues, the aircraft starts its orbit when the countdown expires. The server opens combat and starts the full ten-minute clock. A result during Scatter cancels the reveal and returns players to the lobby flow. [Aircraft arrival](plans/24-ground-scatter-and-aircraft-arrival.md)
 
 | Situation | Required outcome |
 | --- | --- |
@@ -168,11 +168,9 @@ shared P18 one-howitzer/two-second-30mm, persistent credit, real-opening and saf
 Floors, stairs and supports stay stable. Its authored room bounds support closer
 Ground camera framing and restore prior zoom at exit. [Outpost integration and review](plans/17-integrate-military-outpost.md)
 
-On desktop, the Ground HUD shows personal health, the equipped M-7 or
-launcher's ammunition and readiness, aircraft health, launcher status,
-surviving teammates and time. The operator HUD shows the selected named
-weapon, zoom and readiness, aircraft health, surviving opponents and time.
-Both see the winner and reason. The P23 results HUD shows the countdown alongside the result in the lobby. Spectator mode closes when the result is committed.
+In v1.1, a compact health bar and current/maximum value follow the Ground player beneath their avatar. A second bar follows the visible aircraft above its model. Both use live round values. Remove the operator’s persistent weapon/zoom/ammo/aim sentence. Show compact weapon selection, ammunition and readiness at the relevant controls. Give warnings, timers and results space when they affect the player’s next action. Spectator mode closes at result commit. [Combat HUD plan](plans/38-combat-hud.md)
+
+In the normal lobby view the loaded bust retains the shadow definition around its face and clothing. In the operator’s thermal view the protected lobby reads as a dark building and exposed battlefield targets stay white. [Bust shading](plans/37-lobby-bust-shading.md) · [Lobby thermal view](plans/39-lobby-thermal.md)
 
 Text identifies warnings, impacts and results alongside optional audio and
 motion. Desktop settings adjust effect intensity and aircraft destruction
