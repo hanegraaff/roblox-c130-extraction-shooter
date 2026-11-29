@@ -1,0 +1,244 @@
+{
+  "candidateCommit": "063fb677654ce84a4b1b711ca7140b751b75573f",
+  "candidateTree": "d055079dd8471387387180f4ee2c386d99ade914",
+  "testBuildSha256": "16855c1d01082678960dc7082c45f2c6688ba250fae15689d3107824a9b50370",
+  "environment": "Studio Play Solo Operator preview with Device Simulator",
+  "placeId": 0,
+  "clientCount": 1,
+  "launch": "Studio MCP Start Play on normal test mapping, choose Gunship through the solo StudioTestControls role selector",
+  "worldWitness": {
+    "cameraEye": [
+      216,
+      140,
+      288
+    ],
+    "cameraFocus": [
+      360,
+      0,
+      66
+    ],
+    "syntheticRig": "R15 with native ThermalTarget tag",
+    "groundRigFrame": [
+      278,
+      3.1,
+      139
+    ]
+  },
+  "captureCommand": "Studio MCP screen_capture",
+  "selected105Via": "Studio MCP user_mouse_input click LocalPlayer.PlayerGui.OperatorTouchControls.M102. UserInputService recorded Touch and the live preview camera reported FOV 40.",
+  "screenshots": {
+    "phone-preview-operator-30.jpg": {
+      "guiInsetBottomRight": "0, 0",
+      "resolution": "568, 320",
+      "role": "Gunship",
+      "savedQuality": "Enum.SavedQualitySetting.QualityLevel2",
+      "target": {
+        "onScreen": true,
+        "x": 124.04336547851562,
+        "highlightCount": 1,
+        "y": 157.02699279785156
+      },
+      "lobbyWallTint": "0.3825, 0.3825, 0.3825",
+      "lobbyRoofTint": "0.3825, 0.3825, 0.3825",
+      "touch": true,
+      "worldCamera": "216, 140, 288, 0.718246281, -0.502737761, -0.481016576, 0.695247412, 0.545829535, 0.467655003, 0.0274452846, -0.670316994, 0.741567194",
+      "phase": "Lobby",
+      "guiInsetTopLeft": "0, 58",
+      "device": "P27 compact phone",
+      "fov": 30,
+      "studioVersion": "0.748.0.7481526",
+      "viewport": {
+        "y": 299,
+        "x": 567
+      },
+      "graphics": "Enum.QualityLevel.Level03",
+      "orientation": "Enum.ScreenOrientation.LandscapeLeft",
+      "controls": {
+        "Recenter": {
+          "y": 16,
+          "h": 44,
+          "label": "Recenter",
+          "w": 82,
+          "x": 469
+        },
+        "GAU23": {
+          "y": 169,
+          "h": 44,
+          "label": "30mm",
+          "selected": true,
+          "w": 82,
+          "x": 197.5
+        },
+        "M102": {
+          "y": 169,
+          "h": 44,
+          "label": "105mm",
+          "selected": false,
+          "w": 82,
+          "x": 287.5
+        },
+        "PanDown": {
+          "y": 135,
+          "h": 48,
+          "label": "▼",
+          "w": 48,
+          "x": 64
+        },
+        "PanUp": {
+          "y": 83,
+          "h": 48,
+          "label": "▲",
+          "w": 48,
+          "x": 64
+        },
+        "PanLeft": {
+          "y": 135,
+          "h": 48,
+          "label": "◀",
+          "w": 48,
+          "x": 12
+        },
+        "Fire": {
+          "y": 109,
+          "h": 64,
+          "label": "FIRE",
+          "w": 64,
+          "x": 491
+        },
+        "PanRight": {
+          "y": 135,
+          "h": 48,
+          "label": "▶",
+          "w": 48,
+          "x": 116
+        }
+      },
+      "activeClients": 1
+    },
+    "phone-preview-operator-40.jpg": {
+      "guiInsetBottomRight": "0, 0",
+      "resolution": "568, 320",
+      "role": "Gunship",
+      "savedQuality": "Enum.SavedQualitySetting.QualityLevel2",
+      "target": {
+        "onScreen": true,
+        "x": 166.1105194091797,
+        "highlightCount": 1,
+        "y": 152.40309143066406
+      },
+      "lobbyWallTint": "0.3825, 0.3825, 0.3825",
+      "lobbyRoofTint": "0.3825, 0.3825, 0.3825",
+      "touch": true,
+      "worldCamera": "216, 140, 288, 0.718246281, -0.502737761, -0.481016576, 0.695247412, 0.545829535, 0.467655003, 0.0274452846, -0.670316994, 0.741567194",
+      "phase": "Lobby",
+      "guiInsetTopLeft": "0, 58",
+      "device": "P27 compact phone",
+      "fov": 40,
+      "studioVersion": "0.748.0.7481526",
+      "viewport": {
+        "y": 299,
+        "x": 567
+      },
+      "graphics": "Enum.QualityLevel.Level03",
+      "orientation": "Enum.ScreenOrientation.LandscapeLeft",
+      "controls": {
+        "Recenter": {
+          "y": 16,
+          "h": 44,
+          "label": "Recenter",
+          "w": 82,
+          "x": 469
+        },
+        "GAU23": {
+          "y": 169,
+          "h": 44,
+          "label": "30mm",
+          "selected": false,
+          "w": 82,
+          "x": 197.5
+        },
+        "M102": {
+          "y": 169,
+          "h": 44,
+          "label": "105mm",
+          "selected": true,
+          "w": 82,
+          "x": 287.5
+        },
+        "PanDown": {
+          "y": 135,
+          "h": 48,
+          "label": "▼",
+          "w": 48,
+          "x": 64
+        },
+        "PanUp": {
+          "y": 83,
+          "h": 48,
+          "label": "▲",
+          "w": 48,
+          "x": 64
+        },
+        "PanLeft": {
+          "y": 135,
+          "h": 48,
+          "label": "◀",
+          "w": 48,
+          "x": 12
+        },
+        "Fire": {
+          "y": 109,
+          "h": 64,
+          "label": "FIRE",
+          "w": 64,
+          "x": 491
+        },
+        "PanRight": {
+          "y": 135,
+          "h": 48,
+          "label": "▶",
+          "w": 48,
+          "x": 116
+        }
+      },
+      "activeClients": 1
+    }
+  },
+  "verifiedVisibleReticle40": {
+    "1": true,
+    "2": "267, 75",
+    "3": "34, 34"
+  },
+  "visualReview": "The two captures show the lobby silhouette on the right and white target on the left with an unobstructed center reticle. Both show separate directional, fire and weapon controls. Preview has no live combat health meter.",
+  "soloStartup": "The emulator was enabled before starting Play Solo. The client camera initially measured 1 by 1. The viewport was raised and the capture measured 567 by 299 before thermal and capture actions. The startup client's 26 of 30 passing count is a separate probe setup outcome. The paired P40 desktop and touch SDK runs included 30 of 30 on each actual client.",
+  "soloClientCleanup": {
+    "report": {
+      "environment": "Studio",
+      "failed": 4,
+      "discovered": 30,
+      "errors": 4,
+      "skipped": 0,
+      "suite": "P01-client",
+      "passed": 26,
+      "seed": 1
+    },
+    "touch": false,
+    "fixtureGone": true,
+    "graphics": "Enum.QualityLevel.Automatic",
+    "view": "1081, 653"
+  },
+  "editCleanup": {
+    "targetAbsent": true,
+    "universeId": 0,
+    "placeId": 0,
+    "serverTestsEnabled": true,
+    "clientProbeAbsent": true,
+    "running": false,
+    "version": "0.748.0.7481526",
+    "graphics": "Enum.QualityLevel.Automatic",
+    "emulator": "default",
+    "editReportAbsent": true,
+    "serverProbeAbsent": true,
+    "editLaunchErrorAbsent": true
+  }
+}

@@ -1,0 +1,406 @@
+{
+    "phases": [
+        {
+            "name": "Deploying",
+            "observedAt": 1795969499.270068,
+            "roundId": 1
+        },
+        {
+            "name": "Scatter",
+            "observedAt": 1795969500.077481,
+            "roundId": 1
+        },
+        {
+            "name": "Active",
+            "observedAt": 1795969520.087546,
+            "roundId": 1
+        }
+    ],
+    "passed": 7,
+    "nativeTouchPrompt": true,
+    "startedWith": 1,
+    "clientSmoke": {
+        "-1": {
+            "errors": 0,
+            "skipped": 0,
+            "userId": -1,
+            "discovered": 30,
+            "seed": 1,
+            "environment": "Studio",
+            "suite": "P01-client",
+            "failed": 0,
+            "passed": 30
+        },
+        "-2": {
+            "errors": 0,
+            "skipped": 0,
+            "userId": -2,
+            "discovered": 30,
+            "seed": 1,
+            "environment": "Studio",
+            "suite": "P01-client",
+            "failed": 0,
+            "passed": 30
+        }
+    },
+    "expected": 10,
+    "failed": 1,
+    "cases": [
+        {
+            "observed": {
+                "protected": true,
+                "intermissionId": 0,
+                "phase": "Lobby",
+                "deadline": 0,
+                "population": 1,
+                "role": "Ground",
+                "untilSeconds": 0,
+                "position": "520, 2.9948198795318604, 0",
+                "hud": "Waiting for players  1/2",
+                "trace": [],
+                "life": "Alive",
+                "roundId": 0
+            },
+            "passed": true,
+            "name": "One actual client sees 1/2 waiting and disabled interaction"
+        },
+        {
+            "observed": {
+                "first": {
+                    "protected": true,
+                    "intermissionId": 1,
+                    "distanceFromAnchor": 24.76542854309082,
+                    "phase": "Lobby",
+                    "deadline": 0,
+                    "population": 2,
+                    "role": "Waiting",
+                    "untilSeconds": 1795969553.178978,
+                    "position": "520, 2.9980251789093018, -15",
+                    "hud": "Intermission  2:00",
+                    "trace": [],
+                    "life": "Waiting",
+                    "roundId": 0
+                },
+                "second": {
+                    "protected": true,
+                    "intermissionId": 1,
+                    "phase": "Lobby",
+                    "deadline": 0,
+                    "population": 2,
+                    "role": "Waiting",
+                    "untilSeconds": 1795969553.178978,
+                    "position": "520, 2.9942984580993652, 0",
+                    "hud": "Intermission  2:00",
+                    "trace": [],
+                    "life": "Waiting",
+                    "roundId": 0
+                }
+            },
+            "passed": true,
+            "name": "Both actual clients receive the same first countdown and native cap prompt"
+        },
+        {
+            "observed": {
+                "first": {
+                    "role": "Waiting",
+                    "signEnabled": true,
+                    "camera": {
+                        "touch": true,
+                        "viewport": "567, 299",
+                        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+                        "uri": "rbxtemp://194",
+                        "fieldOfView": 70
+                    },
+                    "cap": "0.862745, 0.145098, 0.176471",
+                    "keyEnabled": true
+                },
+                "second": {
+                    "role": "Waiting",
+                    "signEnabled": true,
+                    "camera": {
+                        "touch": true,
+                        "viewport": "567, 299",
+                        "camera": "527, 6.19999981, -5, -0.906183183, -0.0356391743, 0.421381027, 0, 0.996442556, 0.0842761844, -0.422885478, 0.0763696581, -0.902959347",
+                        "uri": "rbxtemp://194",
+                        "fieldOfView": 70
+                    },
+                    "cap": "0.862745, 0.145098, 0.176471",
+                    "keyEnabled": true
+                }
+            },
+            "passed": true,
+            "name": "Both clients load the settled bust, shadow key and native pedestal"
+        },
+        {
+            "observed": {
+                "protected": true,
+                "intermissionId": 1,
+                "walkedStuds": 5.109238624572754,
+                "promptKeyboard": "Enum.KeyCode.E",
+                "role": "Waiting",
+                "deadline": 0,
+                "trace": [
+                    {
+                        "input": "Enum.UserInputType.Touch",
+                        "consumed": false,
+                        "key": "Enum.KeyCode.None",
+                        "position": "42, 65, 0"
+                    },
+                    {
+                        "input": "Enum.UserInputType.Touch",
+                        "consumed": false,
+                        "key": "Enum.KeyCode.None",
+                        "position": "0, 211, 0"
+                    },
+                    {
+                        "input": "Enum.UserInputType.Touch",
+                        "consumed": false,
+                        "key": "Enum.KeyCode.None",
+                        "position": "0, 211, 0"
+                    },
+                    {
+                        "input": "Enum.UserInputType.Touch",
+                        "consumed": true,
+                        "key": "Enum.KeyCode.None",
+                        "position": "312, 77, 0"
+                    }
+                ],
+                "activatedAt": 1795969499.241245,
+                "triggerTime": 1795969499.241245,
+                "hud": "Intermission  1:10",
+                "viewport": "567, 299",
+                "phase": "Lobby",
+                "originalDeadline": 1795969553.178978,
+                "promptViewportPoint": "283.5, 139.5, 11.741290092468262",
+                "nativeDistance": 4.806148529052734,
+                "population": 2,
+                "life": "Waiting",
+                "untilSeconds": 1795969553.178978,
+                "promptInput": "Enum.ProximityPromptInputType.Touch",
+                "triggered": true,
+                "position": "519.9967041015625, 2.99802565574646, 5.1092376708984375",
+                "touchEnabled": true,
+                "roundId": 0
+            },
+            "passed": true,
+            "name": "Only the second arrival operates native Deploy Now before expiry"
+        },
+        {
+            "observed": {
+                "first": {
+                    "protected": true,
+                    "intermissionId": 0,
+                    "phase": "Scatter",
+                    "deadline": 1795969520.077414,
+                    "population": 2,
+                    "role": "Gunship",
+                    "untilSeconds": 0,
+                    "position": "520, 3, -15",
+                    "hud": "DEPLOYING",
+                    "trace": [],
+                    "life": "Alive",
+                    "roundId": 1
+                },
+                "second": {
+                    "protected": false,
+                    "intermissionId": 0,
+                    "phase": "Scatter",
+                    "deadline": 1795969520.077414,
+                    "population": 2,
+                    "role": "Ground",
+                    "untilSeconds": 0,
+                    "position": "-20.000036239624023, 2.9978203773498535, 108.0004653930664",
+                    "hud": "C-130 in 20s",
+                    "trace": [
+                        {
+                            "input": "Enum.UserInputType.Touch",
+                            "consumed": false,
+                            "key": "Enum.KeyCode.None",
+                            "position": "42, 65, 0"
+                        },
+                        {
+                            "input": "Enum.UserInputType.Touch",
+                            "consumed": false,
+                            "key": "Enum.KeyCode.None",
+                            "position": "0, 211, 0"
+                        },
+                        {
+                            "input": "Enum.UserInputType.Touch",
+                            "consumed": false,
+                            "key": "Enum.KeyCode.None",
+                            "position": "0, 211, 0"
+                        },
+                        {
+                            "input": "Enum.UserInputType.Touch",
+                            "consumed": true,
+                            "key": "Enum.KeyCode.None",
+                            "position": "312, 77, 0"
+                        }
+                    ],
+                    "life": "Alive",
+                    "roundId": 1
+                }
+            },
+            "passed": true,
+            "name": "Both players deploy once early in distinct roles with synchronized Scatter"
+        },
+        {
+            "observed": {
+                "scatterDeadline": 1795969520.077414,
+                "clients": {
+                    "first": {
+                        "protected": true,
+                        "intermissionId": 0,
+                        "phase": "Active",
+                        "deadline": 1795970120.083822,
+                        "population": 2,
+                        "role": "Gunship",
+                        "untilSeconds": 0,
+                        "position": "520, 3, -15",
+                        "hud": "10:00  \u2022  1 Ground",
+                        "trace": [],
+                        "life": "Alive",
+                        "roundId": 1
+                    },
+                    "second": {
+                        "protected": false,
+                        "intermissionId": 0,
+                        "phase": "Active",
+                        "deadline": 1795970120.083822,
+                        "population": 2,
+                        "role": "Ground",
+                        "untilSeconds": 0,
+                        "position": "-20.000038146972656, 2.9980251789093018, 108.0004653930664",
+                        "hud": "C-130 in 0s",
+                        "trace": [
+                            {
+                                "input": "Enum.UserInputType.Touch",
+                                "consumed": false,
+                                "key": "Enum.KeyCode.None",
+                                "position": "42, 65, 0"
+                            },
+                            {
+                                "input": "Enum.UserInputType.Touch",
+                                "consumed": false,
+                                "key": "Enum.KeyCode.None",
+                                "position": "0, 211, 0"
+                            },
+                            {
+                                "input": "Enum.UserInputType.Touch",
+                                "consumed": false,
+                                "key": "Enum.KeyCode.None",
+                                "position": "0, 211, 0"
+                            },
+                            {
+                                "input": "Enum.UserInputType.Touch",
+                                "consumed": true,
+                                "key": "Enum.KeyCode.None",
+                                "position": "312, 77, 0"
+                            }
+                        ],
+                        "life": "Alive",
+                        "roundId": 1
+                    }
+                },
+                "serverArrival": {
+                    "name": "Active",
+                    "observedAt": 1795969520.087546,
+                    "roundId": 1
+                }
+            },
+            "passed": true,
+            "name": "Both actual clients reach live combat after the shared arrival deadline"
+        },
+        {
+            "observed": {
+                "camera": {
+                    "touch": true,
+                    "viewport": "567, 299",
+                    "camera": "5.39269733, 5.69802523, 55.4034653, 0.309136629, -0.164142668, -0.936745286, -0, 0.984992623, -0.172596857, 0.951017678, 0.0533560105, 0.304497272",
+                    "uri": "rbxtemp://197",
+                    "fieldOfView": 70
+                },
+                "hud": "9:59  \u2022  1 Ground",
+                "health": {
+                    "Personal": {
+                        "position": "256, 214",
+                        "fraction": 1,
+                        "size": "54, 6"
+                    },
+                    "Aircraft": {
+                        "position": "296, 11",
+                        "fraction": 1,
+                        "size": "70, 6"
+                    }
+                },
+                "metersAfterCapture": {
+                    "Personal": {
+                        "position": "256, 214",
+                        "fraction": 1,
+                        "size": "54, 6"
+                    },
+                    "Aircraft": {
+                        "position": "296, 11",
+                        "fraction": 1,
+                        "size": "70, 6"
+                    }
+                },
+                "root": "22, 2.9980251789093018, 50",
+                "weaponText": [
+                    {
+                        "name": "Reticle",
+                        "text": "+"
+                    },
+                    {
+                        "name": "Fire",
+                        "text": "FIRE"
+                    },
+                    {
+                        "name": "Reload",
+                        "text": "RELOAD"
+                    }
+                ],
+                "aircraftPosition": "359.001220703125, 140, 26.797880172729492",
+                "groundViewport": "567, 299"
+            },
+            "passed": true,
+            "name": "The live Ground view shows both world bars and compact combat HUD"
+        },
+        {
+            "name": "The live operator sees a dark lobby and a readable HUD at both weapon zooms",
+            "passed": false,
+            "failure": "ServerScriptService.P40QualificationServer:65: Players.Player1.PlayerScripts.P40QualificationClient:362: missing weapon control GAU23"
+        }
+    ],
+    "studioVersion": "0.748.0.7481526",
+    "clientCount": 2,
+    "failure": "ServerScriptService.P40QualificationServer:78: ServerScriptService.P40QualificationServer:65: Players.Player1.PlayerScripts.P40QualificationClient:362: missing weapon control GAU23",
+    "skipped": 2,
+    "suite": "P40-integrated-v1.1",
+    "nativeTriggers": [
+        {
+            "userId": -2,
+            "clientObservedAt": 1795969499.241245
+        }
+    ],
+    "discovered": 8,
+    "elapsedSeconds": 110.54699683189392,
+    "roundsObserved": [
+        1
+    ],
+    "environment": "local Studio SDK multiplayer",
+    "mapping": "PlayersVsC130Tests",
+    "serverSmoke": {
+        "errors": 0,
+        "skipped": 0,
+        "discovered": 224,
+        "passed": 224,
+        "failed": 0
+    },
+    "quickReplay": true,
+    "nativeClientReady": {
+        "-1": true,
+        "-2": true
+    },
+    "phone": true
+}
