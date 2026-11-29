@@ -8,7 +8,7 @@ One player operates a circling C-130. A team of one to nine Ground players races
 
 ### Play a round
 
-These lobby steps describe the v1.1 candidate.
+These steps describe the v1.1 candidate.
 
 1. **Meet in the lobby.** Players spawn facing the stone bust, between the movie theater and art gallery. With the default settings, the two-minute countdown starts when two players are in the same server. To start early, turn toward the wall opposite the bust and follow the Deploy Now sign to the red button. Any eligible player can press **E** or tap **Deploy Now** once to send the whole group into the match. One player becomes the operator and everyone else joins Ground.
 2. **Scatter.** Ground deploys inside Sandbreak bunker and gets 20 seconds to spread out or pick up launchers. The operator watches the same countdown on a black screen. The plane arrives at zero, both sides can fire, and the ten-minute combat clock starts.
@@ -21,29 +21,31 @@ These lobby steps describe the v1.1 candidate.
 - **Operator on desktop.** **WASD** pans the camera, the mouse aims the reticle and holding left mouse fires. **1** selects 30mm, **2** selects 105mm and **R** recenters.
 - **Operator on touch.** Use the directional arrows to pan, drag on the battlefield view to aim, and use **30mm**, **105mm**, **FIRE** and **Recenter**.
 
+On Ground, your health follows your avatar and briefly brightens when a medkit heals you. The aircraft’s health appears above it when it’s in view. In the operator’s sight, look under the round clock for aircraft health. The pale bar near your weapon or fire controls shows loaded ammo. The thin amber bar below it fills during a reload or cooldown, then disappears when the weapon is ready.
+
 Use **Settings** to adjust effects and camera shake. The experience owner and authorized balance testers can tune upcoming rounds in the lobby’s **Balance** panel. [Balance controls and presets](docs/balance.md)
 
 ### Screenshots
 
-![Ground player outside Sandbreak bunker looking up at the C-130 as combat begins](docs/evidence/p33/ground.jpg)
+![Ground player outside Sandbreak with green health bars by their feet and above the circling C-130](docs/evidence/p38/ground-after-desktop.jpg)
 
-*Ground after aircraft arrival. A player has reached the open ground outside Sandbreak bunker. Two-client Studio build `fc8febb`.* [Capture record](plans/33-rewrite-readmes.md#gameplay-captures)
+*Ground after aircraft arrival. The pale M-7 ammo bar sits below the avatar’s health bar. Two-client Studio build `666fc2f`.* [Capture record](plans/38-combat-hud.md#completion-record)
 
-![White silhouette of the same Ground player beside the dark Sandbreak bunker in the operator’s thermal sight](docs/evidence/p33/thermal.jpg)
+![Operator’s thermal sight with a white Ground silhouette, aircraft health below the clock and ammo below the selected 30mm sight](docs/evidence/p38/operator-after-desktop.jpg)
 
-*The same moment through the operator’s 30mm sight in Studio build `fc8febb`. The exposed player appears white beside the dark bunker. The aircraft at left is the wreck beside Salt Flats Hangar.* [Capture record](plans/33-rewrite-readmes.md#gameplay-captures)
+*The matching operator view in Studio build `666fc2f`. The Ground player appears white beside the dark bunker. The aircraft at left is the wreck beside Salt Flats Hangar.* [Capture record](plans/38-combat-hud.md#completion-record)
 
 ![Lobby avatar facing a large white bust with signs for the movie theater on the left and art gallery on the right](docs/evidence/p22/solo-arrival.jpg)
 
 *The protected lobby in Studio Play, from the release-equivalent build at `2c753b6`.* [Lobby capture record](plans/22-integrate-lobby.md#completion-record)
 
-![Ground player beside a hard-shell medkit just inside the Salt Flats hangar, with touch controls and health visible](docs/evidence/p30/hangar-phone.jpg)
+![Ground player aiming at the circling C-130 with touch controls, green health bars above the aircraft and below the avatar, and a pale ammo bar](docs/evidence/p38/ground-after-phone-final.jpg)
 
-*An injured Ground player approaches a medkit at Salt Flats Hangar in the Studio phone simulation, build `cbe28d4`.* [Phone capture record](docs/evidence/p30/studio-phone-verified.json)
+*Ground in Studio’s compact landscape phone simulation, build `0a2e7b1`. The ammo bar is above the fire controls and the raised reticle stays clear of the health bars.* [Capture record](plans/38-combat-hud.md#completion-record)
 
 ### Availability
 
-Sign in to Roblox, open the game page linked above, and choose **Play** to launch the Roblox app. If the experience requires an invitation, ask the owner for access. With the default settings, have a second player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. Follow the roadmap for the v1.1 release status of the lobby changes described above. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest) · [v1.1 roadmap](roadmap.md#path-to-version-11-release)
+Sign in to Roblox, open the game page linked above, and choose **Play** to launch the Roblox app. If the experience requires an invitation, ask the owner for access. With the default settings, have a second player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. Follow the roadmap for the v1.1 release status. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest) · [v1.1 roadmap](roadmap.md#path-to-version-11-release)
 
 ## Project / Development Setup
 
@@ -173,7 +175,7 @@ Rojo maps the [source packages](src/README.md) to named containers called **serv
 - The server entrypoint starts the game runtime. `MatchService` owns the roster, lobby countdown, arrival and combat deadlines, and results. `LobbyDeploymentPrompt` checks the nearby avatar and asks the same service to start deployment early. [Server entrypoint](src/server/init.server.luau) · [MatchService](src/server/MatchService.luau) · [LobbyDeploymentPrompt](src/server/LobbyDeploymentPrompt.luau)
 - [GameRuntime](src/server/GameRuntime.luau) runs the server’s gameplay systems in order. It resolves damage against the cover present at the start of the step, then applies panel changes. An opening can affect the next shot.
 - [GroundCombatController](src/client/GroundCombatController.luau) sends weapon and launcher requests. [LauncherRuntime](src/server/LauncherRuntime.luau) validates them and creates the world and held versions of the launcher. Its per-site state keeps reload timing through a drop and pickup.
-- The [client entrypoint](src/client/init.client.luau) starts the HUD and role controllers. [ThermalCameraController](src/client/ThermalCameraController.luau) owns the operator’s local sights, input and highlights. Ground clients keep their normal scene colors, and the server still resolves every shot.
+- The client entrypoint starts the HUD and role controllers. `CombatHealth` reads the player's health and the shared aircraft health, then places the bars using that client's camera. `ThermalCameraController` owns the operator's sights, input and highlights. [Client entrypoint](src/client/init.client.luau) · [CombatHealth](src/client/CombatHealth.luau) · [ThermalCameraController](src/client/ThermalCameraController.luau)
 
 ### Blender models
 

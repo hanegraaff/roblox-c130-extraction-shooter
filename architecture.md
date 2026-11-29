@@ -6,7 +6,7 @@ The gunship uses a 25-stud howitzer blast around confirmed contacts. Clients rec
 
 ## Current state and target
 
-The experience has one 720-stud circular battlefield, authoritative rounds, a circling aircraft with thermal panning and weapon-linked zoom, recoverable launchers, persistent destruction, ordered results and replay. Startup reconstructs the managed Outpost, Vesper Array, Sandbreak bunker, Salt Flats hangar and Prism Seedship before the map owner captures its reset snapshot. Both roles see shared aircraft health and weapon readiness. Clients own Ground indoor zoom, teammate spectating and session-local audiovisual settings. Additional levels remain future work.
+The experience has one 720-stud circular battlefield, authoritative rounds, a circling aircraft with thermal panning and weapon-linked zoom, recoverable launchers, persistent destruction, ordered results and replay. Startup reconstructs the managed Outpost, Vesper Array, Sandbreak bunker, Salt Flats hangar and Prism Seedship before the map owner captures its reset snapshot. Clients present combat health, loaded ammunition and readiness as compact bars. They also own Ground indoor zoom, teammate spectating and session-local audiovisual settings. Additional levels remain future work.
 
 Server-only services own roles, UserId membership, deadlines, readiness, damage and results. Engine adapters own characters, map reconstruction and replicated presentation. Clients display state, send bounded intent and manage role cameras; they never award structural or player damage.
 
@@ -112,12 +112,32 @@ The first match and replays use one countdown rule in `MatchService`. When the e
 
 ### Player presentation
 
-`PlayerPresentation` maps replicated facts into deterministic view, readiness,
-result and action feedback, and resolves the selected ID from an eligible
-spectator roster. It owns no Instances or transport. `RoundPanel` renders the
-aircraft health bar and routes desktop settings and spectator controls. On
-touch, the round and weapon HUDs put time, health and readiness near the
-screen edges. Safe-area layout leaves room for native controls and contextual game buttons. Menus suspend combat input. The server validates gameplay actions.
+`PlayerPresentation` maps supplied facts into view, results, bounded meter
+fractions and action feedback. It resolves the selected ID from an eligible
+spectator roster and owns no Instances or transport. `RoundPanel` renders the
+phase clock and result, routes desktop settings and spectator controls, and
+starts `CombatHealth` with the current local view and operator-camera
+readiness. Menus suspend combat input. The server validates gameplay actions.
+
+`CombatHealth` projects the local living Ground avatar's foot position into
+the safe viewport. In a close view it can keep the bar horizontally aligned
+with the visible torso in the available space above the native inventory.
+It clears its personal bar when the owner loses eligibility and restores the
+prior Roblox health display setting. In Active combat, it projects the
+aircraft meter above the current round's plane for Ground and theater views
+with clear sight to the fuselage. The inward operator view uses a fixed
+aircraft meter beneath the round clock. The aircraft model and replicated
+health must agree on round identity. `CombatHealth` binds after camera and
+reticle updates, uses local cover queries for marker visibility and removes
+its render binding and GUI on teardown.
+
+`CombatMeter` draws passive fills. `GroundCombatController` and
+`ThermalCameraController` place the ammo and readiness bars near the active
+weapon or its controls. The upper bar reports remaining loaded ammunition.
+The thinner lower bar fills toward the server deadline while a weapon is
+reloading or cooling down. The display uses each weapon's configured
+duration and the shared server clock. Phase clocks, results and contextual
+actions retain text. [Client package contracts](src/client/README.md#read-the-combat-bars)
 
 `TheaterSpectating` attaches a local proximity prompt to the existing TV for eligible lobby players once combat starts. The controller suspends lobby avatar movement while watching and releases it on exit or loss of eligibility. It owns no server transport or combat authority.
 
@@ -238,7 +258,7 @@ The release project excludes tests, test dependencies, fixtures and development 
 | `MapService` | Implemented geometry/anchor/lobby validation, containment, bounded terrain reconstruction, multi-story buildings and pristine panel registry rebuild | P02; expanded P13 |
 | `MatchService`, `RoleService`, `RoundRules` | Implemented roster, phase/deadline, round identity, assignment and outcome policy | P03 |
 | `GameRuntime`, `MatchRuntime`, `CharacterOwner` | Implemented map/round composition, character ownership, replication and cleanup | P03 |
-| `RoundPanel` | Round HUD, readable results, aircraft health bar and session-local settings | P03, P09, P10 |
+| `RoundPanel`, `CombatHealth`, `CombatMeter` | Round HUD, results and session-local settings, projected health and proportional combat fills | P03, P09, P10, P38 |
 | `AircraftService`, `AircraftSelection`, `AircraftRules` | Implemented canonical perimeter orbit, validated aim geometry and authoritative targeting-profile selection; P06 implementation adds health/destruction | P04; health in P06 |
 | `ThermalCameraController`, `AircraftPanRules` | Core operator square panning, held map focus, recenter, acknowledged zoom and actual-surface reticle projection; local thermal appearance/masking owns no hit authority | P04; P14; revised P18 |
 | `CombatService` / `CombatRuntime` | Validates gunship intent/readiness and resolves server-side flight, impact and ground damage | P05; ground combat P06 |
@@ -274,8 +294,11 @@ Use a small named RemoteEvent surface, not an unrestricted generic RPC dispatche
 | Client → launcher Pickup / Drop | exactly round ID, sequence, launcher ID | Scatter or unexpired Active, current identity, increasing sequence, live connected Ground membership and request budget. Pickup also shares movement/origin authority, 8-stud reach and solid-world sight line |
 | Client → launcher Fire | exactly round ID, sequence, launcher ID, finite x/y/z target | Unexpired Active, current live Ground carrier, held/equipped Tool, reload deadline and bounded server-head-to-target range. Server sweeps the resulting flight |
 | Client → medkit Use | Native `ProximityPrompt.Triggered` | Server-owned prompt binds site and round. The server checks the current living Ground body, phase, request budget, eight-stud root reach, solid-world sight and missing health. |
-| Server → medkit feedback | Current Humanoid health, `MedkitHealAmount`, `MedkitHealUntil` | Confirmed restored HP and expiry in server seconds drive the local health row. The spent case and prompt disappear from the replicated world. |
-| Server → M-7 readiness | Tool attributes `Ammo`, `MaxAmmo`, `NextFire`, `ReloadUntil`, `UnlimitedReserve` | The server replicates the current magazine and absolute timing in seconds. `UnlimitedReserve = true` tells the desktop and touch HUDs to show ∞ |
+| Server → medkit feedback | Current Humanoid health, `MedkitHealUntil` | The client's personal bar tracks the healed health and brightens until the published expiry in server seconds. The spent case and prompt disappear from the replicated world. |
+| Server → M-7 readiness | Tool attributes `Ammo`, `MaxAmmo`, `NextFire`, `ShotInterval`, `ReloadUntil`, `ReloadDuration` | The published magazine and configured durations drive ammo and readiness fractions when the tool is equipped. Deadlines use server seconds. |
+| Server → launcher readiness | Held Tool attributes `Ammo`, `ShotInterval`, `ReloadUntil` | The ammo bar reflects the single-rocket capacity. The amber bar uses the site-owned reload deadline, which persists through handover. |
+| Server → aircraft health | `AircraftState.Health`, `MaxHealth`, `Destroyed`, `HealthRoundId` | The client matches the health snapshot to the current round and aircraft before drawing the projected or operator bar. |
+| Server → aircraft weapon readiness | `AircraftState.Readiness` and per-weapon `AmmoCapacity`, `Cadence` and `ReloadDuration` attributes | Each weapon keeps its server-owned ammo and absolute deadlines through selection changes. Capacity and configured durations scale the selected weapon's fills. |
 | Server → aircraft arrival timing | `RoundState.RoundId`, `Phase`, `DeadlineSeconds` and operator's `OperatorArrivalRoundId` | Roll the roster once, publish the Scatter deadline after readiness, then replace it with the combat deadline at reveal. The operator's assignment arms the cover |
 | Server → lobby timing | `LobbyPlayerCount`, `MinimumPlayers`, `IntermissionId`, `IntermissionUntil` in server-clock seconds, `DeploymentRequested` | Reaching the minimum creates one deadline. Falling below it clears the request and countdown. Each client displays the same countdown or the current waiting count |
 | Server → result | `RoundState.Result` JSON with round ID, winner, reason and optional attribution | `MatchService` commits the result independently of lobby eligibility. The next deployment clears it |
@@ -341,7 +364,7 @@ A nonyielding typed impact callback carries round/shot ID, profile, hit position
 
 ## Ground combat (P06)
 
-`GameRuntime` composes the existing aircraft and gunship owners with `GroundCombatRuntime`. For each active living ground player the server owns one M-7 Tool, individual rifle readiness, shared aircraft health and `GroundFire`/`GroundReload` intents. The server checks role, life, equipped ownership and rate, then runs a nonmutating fire preflight for bounded payload, sequence, aim, range and readiness before expensive movement and geometry queries; it never accepts a claimed origin, hit, damage or victory. `GroundMovementGuard` samples server-observed root positions each Heartbeat and before fire with a bounded movement budget; its 45-stud burst, 70-stud/second refill and 8-stud recovery radius are tuning defaults, as is an 8-stud maximum head/root offset. A suspicious jump quarantines firing until return near the last trusted point or an explicit trusted server spawn/map correction. The guard issues no automatic ban and is not a complete anti-cheat; severe latency or unusual legitimate movement may require returning or tuning. `GroundOriginGeometry` separately checks root/head BasePart overlaps and the Battlefield/Terrain segment in both directions. Its Terrain test combines six-axis inward/outward collision rays with a 4-stud occupied-voxel fallback for deep interiors; failed queries explicitly reject firing. It is conservative rather than an exact signed-distance test for arbitrary caves, so unusual terrain can still reject valid fire and merits playtesting. Cover blocks the ray and friendly fire is off. Fire/reload and tools are torn down at reset, role loss or owner stop. The server owns a primitive noncolliding held-rifle model and resolves the first hit along the bounded server ray, including solid cover and visible aircraft surfaces. The server resolves the ray in the admitted damage batch and then animates a noninteractive tracer from its origin to the resolved endpoint; the visible segment is at most 3 studs long. Cosmetic travel uses 1200 studs/second with a 0.15-second minimum (up to 1 second at the 1200-stud range), followed by a 0.1-second terminal hold; a brief flash appears at the held rifle barrel. The travel animation does not delay or predict damage. Replicated `GroundShot` includes the server-awarded aircraft-hit fact and clears on reset. The client flashes the shooter’s reticle for its own current-round server-resolved rifle shot. On source `0ab3607`, the user reported visible tracers aligned with the crosshair and aircraft damage; independent same-shot observations matched 12 shots, including eight damaging hits. The P06 plan records its earlier acceptance/regression evidence; the P07 plan records the revised candidate’s current verification scope. Both roles receive an aircraft-health readout. Clients render ammunition and reload timing and send a bounded target through the shared Ground reticle.
+`GameRuntime` composes the existing aircraft and gunship owners with `GroundCombatRuntime`. For each active living ground player the server owns one M-7 Tool, individual rifle readiness, shared aircraft health and `GroundFire`/`GroundReload` intents. The server checks role, life, equipped ownership and rate, then runs a nonmutating fire preflight for bounded payload, sequence, aim, range and readiness before expensive movement and geometry queries; it never accepts a claimed origin, hit, damage or victory. `GroundMovementGuard` samples server-observed root positions each Heartbeat and before fire with a bounded movement budget; its 45-stud burst, 70-stud/second refill and 8-stud recovery radius are tuning defaults, as is an 8-stud maximum head/root offset. A suspicious jump quarantines firing until return near the last trusted point or an explicit trusted server spawn/map correction. The guard issues no automatic ban and is not a complete anti-cheat; severe latency or unusual legitimate movement may require returning or tuning. `GroundOriginGeometry` separately checks root/head BasePart overlaps and the Battlefield/Terrain segment in both directions. Its Terrain test combines six-axis inward/outward collision rays with a 4-stud occupied-voxel fallback for deep interiors; failed queries explicitly reject firing. It is conservative rather than an exact signed-distance test for arbitrary caves, so unusual terrain can still reject valid fire and merits playtesting. Cover blocks the ray and friendly fire is off. Fire/reload and tools are torn down at reset, role loss or owner stop. The server owns a primitive noncolliding held-rifle model and resolves the first hit along the bounded server ray, including solid cover and visible aircraft surfaces. The server resolves the ray in the admitted damage batch and then animates a noninteractive tracer from its origin to the resolved endpoint; the visible segment is at most 3 studs long. Cosmetic travel uses 1200 studs/second with a 0.15-second minimum (up to 1 second at the 1200-stud range), followed by a 0.1-second terminal hold; a brief flash appears at the held rifle barrel. The travel animation does not delay or predict damage. Replicated `GroundShot` includes the server-awarded aircraft-hit fact and clears on reset. The client flashes the shooter’s reticle for its own current-round server-resolved rifle shot. On source `0ab3607`, the user reported visible tracers aligned with the crosshair and aircraft damage; independent same-shot observations matched 12 shots, including eight damaging hits. The P06 plan records its earlier acceptance/regression evidence; the P07 plan records the revised candidate’s current verification scope. The client sends a bounded target through the shared Ground reticle and draws the equipped weapon’s ammo and readiness bars from the server-published state.
 
 The movement budget permits short rapid relocation within its available burst and does not sweep the traveled path for walls. It therefore bounds movement-based firing-origin abuse but does not eliminate possible teleport or cover bypass. This is a code-derived limitation rather than a confirmed exploit.
 

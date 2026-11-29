@@ -1,0 +1,4296 @@
+{
+  "ok": true,
+  "result": {
+    "ok": true,
+    "source": "666fc2ff65b3a5a2d8c4b3c1c5ce6b1f73ffd0f4",
+    "cases": [
+      {
+        "observed": [
+          {
+            "view": "GroundPreview",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "0, 3.09802508354187, 120",
+            "cameraDistance": 12.499994277954102,
+            "role": "Waiting",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.5,
+              416.7651062011719,
+              13.66417407989502,
+              true
+            ],
+            "anchor": [
+              331.23553466796875,
+              -33.3828125,
+              393.323486328125,
+              true
+            ],
+            "round": 0,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "-176.5180206298828, 140, -313.7536926269531",
+            "touch": false,
+            "camera": "Enum.CameraType.Custom",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "STUDIO GROUND PREVIEW"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Waiting",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -15.000001680812602
+          },
+          {
+            "view": "Waiting",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                352,
+                434
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 2.9980251789093018, 0",
+            "cameraDistance": 12.500000953674316,
+            "role": "Waiting",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.5010375976562,
+              363.08038330078125,
+              15.680585861206055,
+              true
+            ],
+            "anchor": [
+              -1889.018310546875,
+              -887.9859619140625,
+              132.4829864501953,
+              false
+            ],
+            "round": 0,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                352,
+                440
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "-170.2779998779297, 140, -317.18353271484375",
+            "touch": false,
+            "camera": "Enum.CameraType.Custom",
+            "subject": "Player2",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "Preparing deployment"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Waiting",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -45.00000384909771
+          }
+        ],
+        "passed": true,
+        "name": "lobby health meters are absent"
+      },
+      {
+        "observed": [
+          {
+            "view": "OperatorArrival",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "role": "Gunship",
+            "cameraDistance": 12.500000953674316,
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "foot": [
+              540.5,
+              416.76495361328125,
+              13.664176940917969,
+              true
+            ],
+            "touch": false,
+            "camera": "Enum.CameraType.Custom",
+            "coreHealth": true,
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "C-130 OPERATOR"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "health": 100,
+            "life": "Alive",
+            "subject": "Player1",
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -15.000001680812602
+          },
+          {
+            "view": "GroundScatter",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "-20, 2.9980251789093018, 108",
+            "role": "Ground",
+            "cameraDistance": 12.500000953674316,
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "foot": [
+              540.5,
+              416.7650146484375,
+              13.664176940917969,
+              true
+            ],
+            "touch": false,
+            "camera": "Enum.CameraType.Custom",
+            "coreHealth": false,
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "C-130 arrives in 19"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                513,
+                428
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "health": 100,
+            "life": "Alive",
+            "subject": "Player2",
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -14.999999913029553
+          }
+        ],
+        "passed": true,
+        "name": "arrival blackout and pre-combat HUD"
+      },
+      {
+        "observed": [
+          {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                94
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.213075637817383,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.5,
+              461.9698486328125,
+              16.56061363220215,
+              true
+            ],
+            "anchor": [
+              540.5,
+              112.116943359375,
+              361.78662109375,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "357.3673095703125, 140, 43.4581413269043",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 100,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:59  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004172141288864
+          },
+          {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.0674991607666,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              -591.1328125,
+              -2194.943603515625,
+              -91.99703979492188,
+              false
+            ],
+            "anchor": [
+              540.4990234375,
+              3401.83642578125,
+              -4.349334716796875,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "356.6688232421875, 140, 48.86052322387695",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:59  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 30,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 1,
+                  "fill": 1,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250506563209385
+          }
+        ],
+        "passed": true,
+        "name": "both roles and exterior anchors at full health"
+      },
+      {
+        "observed": {
+          "before": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.213075637817383,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.4999389648438,
+              461.9698486328125,
+              16.560611724853516,
+              true
+            ],
+            "anchor": [
+              540.5,
+              95.91934204101562,
+              333.2316589355469,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "210.93682861328125, 140, 291.7287292480469",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 100,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:47  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004172141288864
+          },
+          "after": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.213075637817383,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.5,
+              461.9698486328125,
+              16.560611724853516,
+              true
+            ],
+            "anchor": [
+              540.5,
+              95.70301818847656,
+              332.8807373046875,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "202.7025909423828, 140, 297.50909423828125",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 100,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:47  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004172997151699
+          },
+          "cover": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.213077545166016,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.5000610351562,
+              461.96978759765625,
+              16.56061553955078,
+              true
+            ],
+            "anchor": [
+              540.5,
+              95.80755615234375,
+              333.05023193359375,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "206.84228515625, 140, 294.6460266113281",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 100,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:47  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004171713357446
+          }
+        },
+        "passed": true,
+        "name": "moving aircraft meter is occluded by live solid cover"
+      },
+      {
+        "observed": [
+          {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.21307373046875,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.4998779296875,
+              461.9698486328125,
+              16.56061363220215,
+              true
+            ],
+            "anchor": [
+              540.5,
+              95.60600280761719,
+              332.7236328125,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "198.52737426757812, 140, 300.3113098144531",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 200,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:46  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 0.3,
+              "fill": 0.30000001192092896,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 60,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004172569220281
+          },
+          {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.06695556640625,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              4500.0498046875,
+              1126.8447265625,
+              137.39199829101562,
+              false
+            ],
+            "anchor": [
+              540.5037841796875,
+              3401.82275390625,
+              -4.3493499755859375,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "193.62039184570312, 140, 303.4981689453125",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:46  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 30,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 1,
+                  "fill": 1,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250506563209385
+          }
+        ],
+        "passed": true,
+        "name": "replicated damage and custom personal max"
+      },
+      {
+        "observed": {
+          "after": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 0.9666666666666667,
+              "fill": 0.9666666388511658,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.213077545166016,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.4998779296875,
+              461.96978759765625,
+              16.56061553955078,
+              true
+            ],
+            "anchor": [
+              540.4999389648438,
+              95.40931701660156,
+              332.405517578125,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "188.66342163085938, 140, 306.6041564941406",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 200,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:46  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 0.3,
+              "fill": 0.30000001192092896,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 60,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004171285426029
+          },
+          "full": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.213077545166016,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.4999389648438,
+              461.96978759765625,
+              16.56061553955078,
+              true
+            ],
+            "anchor": [
+              540.5,
+              95.03872680664062,
+              331.80780029296875,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "141.06964111328125, 140, 331.20892333984375",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 200,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:44  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 0.3201657485961914,
+              "fill": 0.320165753364563,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 64.03314971923828,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004171713357446
+          },
+          "reloading": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                505,
+                77
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 0.9666666666666667,
+              "fill": 0.9666666388511658,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "22.000335693359375, 2.9980251789093018, 49.999786376953125",
+            "cameraDistance": 17.21307945251465,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              540.5000610351562,
+              461.9697265625,
+              16.560619354248047,
+              true
+            ],
+            "anchor": [
+              540.5,
+              95.31500244140625,
+              332.25323486328125,
+              true
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": true,
+              "fraction": 0.09651648998260498,
+              "fill": 0.09651648998260498,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "182.91836547851562, 140, 310.06591796875",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 200,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Round",
+                "2:46  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 0.3,
+              "fill": 0.30000001192092896,
+              "pos": [
+                513,
+                473
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 60,
+            "fov": 70,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": [],
+            "reticle": [
+              529,
+              126
+            ],
+            "pitch": 4.004171713357446
+          }
+        },
+        "passed": true,
+        "name": "actual rifle shot spends ammo and actual reload fills it"
+      },
+      {
+        "observed": {
+          "alternate": {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.066631317138672,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              2495.96142578125,
+              518.3397216796875,
+              225.06964111328125,
+              false
+            ],
+            "anchor": [
+              540.5,
+              2575.201904296875,
+              -4.349357604980469,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "129.42755126953125, 140, 335.9293212890625",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:43  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 40,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 1,
+                  "fill": 1,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250506563209385
+          },
+          "first": {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.066238403320312,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              3282.29736328125,
+              639.775390625,
+              216.5732421875,
+              false
+            ],
+            "anchor": [
+              540.5,
+              3401.83056640625,
+              -4.349342346191406,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "135.66751098632812, 140, 333.4581298828125",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:44  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 30,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 1,
+                  "fill": 1,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250506563209385
+          }
+        },
+        "passed": true,
+        "name": "both operator profiles remove banner and keep aim controls"
+      },
+      {
+        "observed": {
+          "spent": {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.0662784576416,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              2408.046875,
+              486.07269287109375,
+              237.89096069335938,
+              false
+            ],
+            "anchor": [
+              540.5018920898438,
+              2575.19775390625,
+              -4.349365234375,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "120.00409698486328, 140, 339.4098205566406",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:43  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 40,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": true,
+                  "fraction": 0.029777506987253788,
+                  "fill": 0.02977750636637211,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 0,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250506563209385
+          },
+          "back": {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.06782341003418,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              2301.00048828125,
+              447.6444091796875,
+              255.20494079589844,
+              false
+            ],
+            "anchor": [
+              540.5,
+              2575.201416015625,
+              -4.3493499755859375,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "107.2652587890625, 140, 343.6483154296875",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:42  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 40,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": true,
+                  "fraction": 0.0742549101511637,
+                  "fill": 0.07425490766763687,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 0,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250506563209385
+          },
+          "other": {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                487
+              ],
+              "size": [
+                96,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.06614875793457,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              3002.83056640625,
+              537.142333984375,
+              246.5089874267578,
+              false
+            ],
+            "anchor": [
+              540.5,
+              3401.83837890625,
+              -4.349334716796875,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                492.5,
+                493
+              ],
+              "size": [
+                96,
+                2
+              ]
+            },
+            "aircraftPosition": "113.66522979736328, 140, 341.5848693847656",
+            "touch": false,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "2:43  •  1 Ground"
+              ],
+              [
+                "Settings",
+                "P  Settings"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "GAU23",
+                "1 · 30mm"
+              ],
+              [
+                "M102",
+                "2 · 105mm"
+              ],
+              [
+                "Recenter",
+                "R • Recenter"
+              ],
+              [
+                "Reticle",
+                "+"
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 30,
+            "viewport": [
+              1081,
+              653
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    544.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    454.5,
+                    565
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 1,
+                  "fill": 1,
+                  "pos": [
+                    454.5,
+                    559
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -70
+            ],
+            "pitch": -21.250504731086277
+          },
+          "server": {
+            "ammo": 0,
+            "reloadUntil": 1795965312.841028,
+            "nextFire": 1795965312.841028
+          }
+        },
+        "passed": true,
+        "name": "accepted howitzer shot retains reload progress through weapon switches"
+      },
+      {
+        "observed": {
+          "room": "OutpostCommandRoom",
+          "snapshot": {
+            "view": "Ground",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                248,
+                12
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                409,
+                12
+              ],
+              "size": [
+                150,
+                4
+              ]
+            },
+            "body": "143.998291015625, 13.121294021606445, 163.99859619140625",
+            "cameraDistance": 5,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              283.5,
+              286.420654296875,
+              5,
+              false
+            ],
+            "anchor": [
+              6547.99755859375,
+              1983.170166015625,
+              -16.455764770507812,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                409,
+                18
+              ],
+              "size": [
+                150,
+                2
+              ]
+            },
+            "aircraftPosition": "-308.5557861328125, 140, 185.45436096191406",
+            "touch": true,
+            "camera": "Enum.CameraType.Custom",
+            "subject": "Player2",
+            "max": 200,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Fire",
+                "FIRE"
+              ],
+              [
+                "Reload",
+                "RELOAD"
+              ],
+              [
+                "Round",
+                "2:23  •  1 Ground"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": true,
+              "fraction": 0.5323134231567382,
+              "fill": 0.5323134064674377,
+              "pos": [
+                256,
+                175
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 106.46268463134766,
+            "fov": 70,
+            "viewport": [
+              567,
+              299
+            ],
+            "thermal": [],
+            "reticle": [
+              272,
+              20
+            ],
+            "pitch": 0
+          }
+        },
+        "passed": true,
+        "name": "indoor native Custom camera and personal health framing"
+      },
+      {
+        "observed": {
+          "view": "Ground",
+          "aircraft": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              239,
+              142
+            ],
+            "size": [
+              70,
+              6
+            ]
+          },
+          "ammo": {
+            "visible": true,
+            "fraction": 1,
+            "fill": 1,
+            "pos": [
+              409,
+              12
+            ],
+            "size": [
+              150,
+              4
+            ]
+          },
+          "body": "152.79920959472656, 3.1211414337158203, 180.9988555908203",
+          "cameraDistance": 4.999995708465576,
+          "role": "Ground",
+          "operator": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              8,
+              30
+            ],
+            "size": [
+              64,
+              6
+            ]
+          },
+          "foot": [
+            283.5009460449219,
+            286.420654296875,
+            5,
+            false
+          ],
+          "anchor": [
+            783.4234619140625,
+            221.01559448242188,
+            -240.6280517578125,
+            false
+          ],
+          "round": 1,
+          "inset": [
+            0,
+            58
+          ],
+          "ready": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              409,
+              18
+            ],
+            "size": [
+              150,
+              2
+            ]
+          },
+          "aircraftPosition": "-89.19725036621094, 140, -348.7747802734375",
+          "touch": true,
+          "camera": "Enum.CameraType.Custom",
+          "subject": "Player2",
+          "max": 200,
+          "text": [
+            [
+              "Reticle",
+              "+"
+            ],
+            [
+              "Fire",
+              "FIRE"
+            ],
+            [
+              "Reload",
+              "RELOAD"
+            ],
+            [
+              "Round",
+              "1:57  •  1 Ground"
+            ],
+            [
+              "Heading",
+              "PRESENTATION SETTINGS"
+            ],
+            [
+              "Effects",
+              "›  Effects  ·  Full"
+            ],
+            [
+              "CameraShake",
+              "Camera shake  ·  Reduced"
+            ],
+            [
+              "Instructions",
+              "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+            ]
+          ],
+          "name": "Player2",
+          "own": {
+            "visible": true,
+            "fraction": 0.425,
+            "fill": 0.42500001192092896,
+            "healing": true,
+            "pos": [
+              256,
+              175
+            ],
+            "size": [
+              54,
+              6
+            ]
+          },
+          "coreHealth": false,
+          "life": "Alive",
+          "health": 85,
+          "fov": 70,
+          "viewport": [
+            567,
+            299
+          ],
+          "thermal": [],
+          "reticle": [
+            272,
+            20
+          ],
+          "pitch": 0
+        },
+        "passed": true,
+        "name": "native medkit heals an injured Ground player"
+      },
+      {
+        "observed": [
+          {
+            "view": "Results",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                239,
+                142
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                409,
+                12
+              ],
+              "size": [
+                150,
+                4
+              ]
+            },
+            "cameraDistance": 12.499996185302734,
+            "role": "Ground",
+            "anchor": [
+              624.9518432617188,
+              169.77682495117188,
+              -384.4797058105469,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                409,
+                18
+              ],
+              "size": [
+                150,
+                2
+              ]
+            },
+            "touch": true,
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "aircraftPosition": "-86.29396057128906, 140, -349.5044250488281",
+            "text": [
+              [
+                "Round",
+                "C-130 wins\nAll ground players were eliminated.\nPreparing deployment"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "subject": "Anchors",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                256,
+                175
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "camera": "Enum.CameraType.Custom",
+            "life": "Eliminated",
+            "name": "Player2",
+            "fov": 70,
+            "viewport": [
+              567,
+              299
+            ],
+            "thermal": [],
+            "reticle": [
+              272,
+              20
+            ],
+            "pitch": 0
+          },
+          {
+            "view": "Results",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                923,
+                -8
+              ],
+              "size": [
+                150,
+                4
+              ]
+            },
+            "body": "520, 2.9980247020721436, 0",
+            "cameraDistance": 12.5,
+            "role": "Gunship",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              283.5,
+              153.92962646484375,
+              13.66417407989502,
+              true
+            ],
+            "anchor": [
+              -159.26699829101562,
+              -88.60830688476562,
+              311.9190368652344,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                923,
+                -2
+              ],
+              "size": [
+                150,
+                2
+              ]
+            },
+            "aircraftPosition": "-86.29396057128906, 140, -349.5044250488281",
+            "touch": true,
+            "camera": "Enum.CameraType.Custom",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "C-130 wins\nAll ground players were eliminated.\nPreparing deployment"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Eliminated",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              567,
+              299
+            ],
+            "thermal": [],
+            "reticle": [
+              -12,
+              -32
+            ],
+            "pitch": -14.999999913029553
+          }
+        ],
+        "passed": true,
+        "name": "death clears personal and readiness HUD"
+      },
+      {
+        "observed": [
+          {
+            "view": "Ground",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                409,
+                12
+              ],
+              "size": [
+                150,
+                4
+              ]
+            },
+            "body": "-20.000146865844727, 2.9980251789093018, 108.0000228881836",
+            "cameraDistance": 12.499999046325684,
+            "role": "Ground",
+            "operator": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              283.50006103515625,
+              153.9296112060547,
+              13.664175033569336,
+              true
+            ],
+            "anchor": [
+              264.04705810546875,
+              104.60113525390625,
+              -404.35992431640625,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                409,
+                18
+              ],
+              "size": [
+                150,
+                2
+              ]
+            },
+            "aircraftPosition": "359.95904541015625, 140, 5.430601119995117",
+            "touch": true,
+            "camera": "Enum.CameraType.Custom",
+            "subject": "Player1",
+            "max": 100,
+            "text": [
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "M7",
+                "M-7"
+              ],
+              [
+                "Round",
+                "3:00  •  1 Ground"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ]
+            ],
+            "name": "Player1",
+            "own": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                256,
+                165
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": false,
+            "life": "Alive",
+            "health": 100,
+            "fov": 70,
+            "viewport": [
+              567,
+              299
+            ],
+            "thermal": [],
+            "reticle": [
+              272,
+              20
+            ],
+            "pitch": -15.000014055294328
+          },
+          {
+            "view": "Operator",
+            "aircraft": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                70,
+                6
+              ]
+            },
+            "ammo": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                409,
+                12
+              ],
+              "size": [
+                150,
+                4
+              ]
+            },
+            "body": "520, 3, -15",
+            "cameraDistance": 20.068138122558594,
+            "role": "Gunship",
+            "operator": {
+              "visible": true,
+              "fraction": 1,
+              "fill": 1,
+              "pos": [
+                8,
+                30
+              ],
+              "size": [
+                64,
+                6
+              ]
+            },
+            "foot": [
+              92.56147766113281,
+              -1065.19384765625,
+              -97.70001220703125,
+              false
+            ],
+            "anchor": [
+              283.5,
+              1612.1807861328125,
+              -4.349334716796875,
+              false
+            ],
+            "round": 1,
+            "inset": [
+              0,
+              58
+            ],
+            "ready": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                409,
+                18
+              ],
+              "size": [
+                150,
+                2
+              ]
+            },
+            "aircraftPosition": "359.82208251953125, 140, 11.316487312316895",
+            "touch": true,
+            "camera": "Enum.CameraType.Scriptable",
+            "subject": "Player2",
+            "max": 100,
+            "text": [
+              [
+                "Round",
+                "3:00  •  1 Ground"
+              ],
+              [
+                "Heading",
+                "PRESENTATION SETTINGS"
+              ],
+              [
+                "Effects",
+                "›  Effects  ·  Full"
+              ],
+              [
+                "CameraShake",
+                "Camera shake  ·  Reduced"
+              ],
+              [
+                "Instructions",
+                "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+              ],
+              [
+                "Reticle",
+                "+"
+              ],
+              [
+                "Fire",
+                "FIRE"
+              ],
+              [
+                "GAU23",
+                "30mm"
+              ],
+              [
+                "M102",
+                "105mm"
+              ],
+              [
+                "Recenter",
+                "Recenter"
+              ],
+              [
+                "PanUp",
+                "▲"
+              ],
+              [
+                "PanLeft",
+                "◀"
+              ],
+              [
+                "PanDown",
+                "▼"
+              ],
+              [
+                "PanRight",
+                "▶"
+              ]
+            ],
+            "name": "Player2",
+            "own": {
+              "visible": false,
+              "fill": 0,
+              "pos": [
+                0,
+                0
+              ],
+              "size": [
+                54,
+                6
+              ]
+            },
+            "coreHealth": true,
+            "life": "Alive",
+            "health": 100,
+            "fov": 30,
+            "viewport": [
+              567,
+              299
+            ],
+            "thermal": {
+              "M102": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    287.5,
+                    211
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    287.5,
+                    205
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              },
+              "GAU23": {
+                "readiness": {
+                  "visible": false,
+                  "fill": 0,
+                  "pos": [
+                    197.5,
+                    211
+                  ],
+                  "size": [
+                    82,
+                    2
+                  ]
+                },
+                "ammo": {
+                  "visible": true,
+                  "fraction": 1,
+                  "fill": 1,
+                  "pos": [
+                    197.5,
+                    205
+                  ],
+                  "size": [
+                    82,
+                    4
+                  ]
+                }
+              }
+            },
+            "reticle": [
+              -12,
+              -12
+            ],
+            "pitch": -21.250506563209385
+          }
+        ],
+        "passed": true,
+        "name": "role swap on next actual round"
+      },
+      {
+        "observed": {
+          "view": "Spectator",
+          "aircraft": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              70,
+              6
+            ]
+          },
+          "ammo": {
+            "visible": false,
+            "fraction": 0.03333333333333333,
+            "fill": 0.03333333507180214,
+            "pos": [
+              492.5,
+              487
+            ],
+            "size": [
+              96,
+              4
+            ]
+          },
+          "body": "471.7799987792969, 2.9980251789093018, -38.81499099731445",
+          "cameraDistance": 12.500001907348633,
+          "role": "Spectator",
+          "operator": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              8,
+              30
+            ],
+            "size": [
+              64,
+              6
+            ]
+          },
+          "foot": [
+            2459.5234375,
+            -124.18988037109375,
+            119.49430084228516,
+            false
+          ],
+          "anchor": [
+            -3021.1630859375,
+            -2312.313720703125,
+            43.243377685546875,
+            false
+          ],
+          "round": 1,
+          "inset": [
+            0,
+            58
+          ],
+          "ready": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              492.5,
+              493
+            ],
+            "size": [
+              96,
+              2
+            ]
+          },
+          "aircraftPosition": "-350.3060607910156, 140, -82.97991180419922",
+          "touch": false,
+          "camera": "Enum.CameraType.Custom",
+          "subject": "Player1",
+          "max": 100,
+          "text": [
+            [
+              "Round",
+              "2:12  •  1 Ground"
+            ],
+            [
+              "Settings",
+              "P  Settings"
+            ],
+            [
+              "SpectatorStatus",
+              "WATCHING  Player1"
+            ],
+            [
+              "ExitSpectating",
+              "Exit spectating"
+            ],
+            [
+              "Heading",
+              "PRESENTATION SETTINGS"
+            ],
+            [
+              "Effects",
+              "›  Effects  ·  Full"
+            ],
+            [
+              "CameraShake",
+              "Camera shake  ·  Reduced"
+            ],
+            [
+              "Instructions",
+              "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+            ]
+          ],
+          "name": "Player3",
+          "own": {
+            "visible": false,
+            "fill": 0,
+            "pos": [
+              513,
+              375
+            ],
+            "size": [
+              54,
+              6
+            ]
+          },
+          "coreHealth": true,
+          "life": "Spectating",
+          "health": 100,
+          "fov": 70,
+          "viewport": [
+            1081,
+            653
+          ],
+          "thermal": [],
+          "reticle": [
+            529,
+            126
+          ],
+          "pitch": -45.00000384909771
+        },
+        "passed": true,
+        "name": "actual late client enters theater spectating"
+      }
+    ],
+    "tree": "d704640fd03c12409c7b5b15f51c7045121d69c6",
+    "passed": 13,
+    "smokeFailure": true,
+    "clients": {
+      "Player1": {
+        "errors": 1,
+        "skipped": 0,
+        "userId": -1,
+        "diagnostics": [
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Personal\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:203\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player1.PlayerScripts.ClientTests:9\n"
+        ],
+        "environment": "Studio",
+        "seed": 1,
+        "discovered": 28,
+        "suite": "P01-client",
+        "failed": 1,
+        "passed": 27
+      },
+      "Player3": {
+        "errors": 3,
+        "skipped": 0,
+        "userId": -3,
+        "diagnostics": [
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Personal\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:203\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player3.PlayerScripts.ClientTests:9\n",
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Personal\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:256\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player3.PlayerScripts.ClientTests:9\n",
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Aircraft\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:314\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player3.PlayerScripts.ClientTests:9\n"
+        ],
+        "environment": "Studio",
+        "seed": 1,
+        "discovered": 28,
+        "suite": "P01-client",
+        "failed": 3,
+        "passed": 25
+      },
+      "Player2": {
+        "errors": 3,
+        "skipped": 0,
+        "userId": -2,
+        "diagnostics": [
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Personal\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:203\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player2.PlayerScripts.ClientTests:9\n",
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Personal\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:256\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player2.PlayerScripts.ClientTests:9\n",
+          "ReplicatedStorage.ClientSpecs.CombatHealth.spec:195: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: unexpected visibility for Aircraft\nReplicatedStorage.ClientSpecs.CombatHealth.spec:195 function withFixture\nReplicatedStorage.ClientSpecs.CombatHealth.spec:314\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\nPlayers.Player2.PlayerScripts.ClientTests:9\n"
+        ],
+        "environment": "Studio",
+        "seed": 1,
+        "discovered": 28,
+        "suite": "P01-client",
+        "failed": 3,
+        "passed": 25
+      }
+    },
+    "indoorPhoneOrDesktop": {
+      "view": "Ground",
+      "aircraft": {
+        "visible": false,
+        "fill": 0,
+        "pos": [
+          248,
+          12
+        ],
+        "size": [
+          70,
+          6
+        ]
+      },
+      "ammo": {
+        "visible": true,
+        "fraction": 1,
+        "fill": 1,
+        "pos": [
+          409,
+          12
+        ],
+        "size": [
+          150,
+          4
+        ]
+      },
+      "body": "143.998291015625, 13.121294021606445, 163.99859619140625",
+      "cameraDistance": 5,
+      "role": "Ground",
+      "operator": {
+        "visible": false,
+        "fill": 0,
+        "pos": [
+          8,
+          30
+        ],
+        "size": [
+          64,
+          6
+        ]
+      },
+      "foot": [
+        283.5,
+        286.420654296875,
+        5,
+        false
+      ],
+      "anchor": [
+        6547.99755859375,
+        1983.170166015625,
+        -16.455764770507812,
+        false
+      ],
+      "round": 1,
+      "inset": [
+        0,
+        58
+      ],
+      "ready": {
+        "visible": false,
+        "fill": 0,
+        "pos": [
+          409,
+          18
+        ],
+        "size": [
+          150,
+          2
+        ]
+      },
+      "aircraftPosition": "-308.5557861328125, 140, 185.45436096191406",
+      "touch": true,
+      "camera": "Enum.CameraType.Custom",
+      "subject": "Player2",
+      "max": 200,
+      "text": [
+        [
+          "Reticle",
+          "+"
+        ],
+        [
+          "Fire",
+          "FIRE"
+        ],
+        [
+          "Reload",
+          "RELOAD"
+        ],
+        [
+          "Round",
+          "2:23  •  1 Ground"
+        ],
+        [
+          "Heading",
+          "PRESENTATION SETTINGS"
+        ],
+        [
+          "Effects",
+          "›  Effects  ·  Full"
+        ],
+        [
+          "CameraShake",
+          "Camera shake  ·  Reduced"
+        ],
+        [
+          "Instructions",
+          "↑ ↓ select  •  ← → change  •  P close\n\nEffects change cue motion and sound. Shake applies only after aircraft destruction."
+        ]
+      ],
+      "name": "Player2",
+      "own": {
+        "visible": true,
+        "fraction": 0.5323134231567382,
+        "fill": 0.5323134064674377,
+        "pos": [
+          256,
+          175
+        ],
+        "size": [
+          54,
+          6
+        ]
+      },
+      "coreHealth": false,
+      "life": "Alive",
+      "health": 106.46268463134766,
+      "fov": 70,
+      "viewport": [
+        567,
+        299
+      ],
+      "thermal": [],
+      "reticle": [
+        272,
+        20
+      ],
+      "pitch": 0
+    },
+    "version": "0.748.0.7481526",
+    "replayClients": [
+      "Player1",
+      "Player2"
+    ],
+    "serverSmoke": {
+      "errors": 0,
+      "skipped": 0,
+      "passed": 224,
+      "clientCount": 1,
+      "seed": 1,
+      "discovered": 224,
+      "suite": "P01-server",
+      "failed": 0,
+      "environment": "Studio"
+    },
+    "suite": "P38-native",
+    "failed": 0,
+    "initialClients": 2
+  }
+}

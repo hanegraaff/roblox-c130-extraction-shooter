@@ -1,0 +1,27 @@
+{
+  "source": "ad06b1cacabfaf5abef1d597e873fbeaf292d30b",
+  "tree": "92f4dafddd894439330da46055b44c47da7c5276",
+  "studio": {
+    "universe": 0,
+    "version": "0.748.0.7481526",
+    "fixture": false,
+    "matches": 3,
+    "place": 0
+  },
+  "server": {
+    "startup": "{\"status\":\"first-client-arrived\",\"clientCount\":1,\"budgetSeconds\":60,\"elapsedSeconds\":0.056724750000284988}",
+    "report": "{\"errors\":0,\"skipped\":0,\"passed\":224,\"clientCount\":1,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-server\",\"failed\":0,\"discovered\":224}"
+  },
+  "client": {
+    "report": "{\"errors\":1,\"skipped\":0,\"passed\":27,\"userId\":2227341845,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-client\",\"failed\":1,\"discovered\":28}",
+    "role": "Waiting",
+    "errors": "[\"ReplicatedStorage.ClientSpecs.CombatHealth.spec:193: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: Personal visibility false at fraction nil (expected fraction 1)\\nReplicatedStorage.ClientSpecs.CombatHealth.spec:193 function withFixture\\nReplicatedStorage.ClientSpecs.CombatHealth.spec:201\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\\nPlayers.KingKunkank.PlayerScripts.ClientTests:9\\n\"]",
+    "phase": "Lobby",
+    "ready": "{\"elapsedSeconds\":8.842074333326309,\"avatarSeconds\":0.000014041666872799397,\"state\":\"{\\\"phase\\\":\\\"Lobby\\\",\\\"roundState\\\":true,\\\"hasRoot\\\":true,\\\"role\\\":\\\"Waiting\\\",\\\"hasCharacter\\\":true,\\\"loadLease\\\":\\\"nil\\\",\\\"elapsedSeconds\\\":8.842074749991298,\\\"life\\\":\\\"Waiting\\\",\\\"stage\\\":\\\"ready\\\",\\\"serverBaselineComplete\\\":true}\"}"
+  },
+  "diagnostic": {
+    "first": "ReplicatedStorage.P38IsolatedDiagnostic.CombatHealth.spec:193: ReplicatedStorage.P38IsolatedDiagnostic.CombatHealth.spec:211: {\"point\":\"540.5, 2531.918701171875, -321.6983642578125\",\"playerHealth\":100,\"onScreen\":false,\"camera\":\"0, 8.1251049, 131.992065, 1, 0, 0, 0, 0.959365487, 0.282166332, 0, -0.282166332, 0.959365487\",\"cameraType\":\"Enum.CameraType.Custom\",\"role\":\"Ground\",\"viewport\":\"1081, 653\",\"canvasOrigin\":\"0, 0\",\"sameCam\":true,\"canvasSize\":\"1081, 595\"}",
+    "failed": 3,
+    "passed": 0
+  }
+}

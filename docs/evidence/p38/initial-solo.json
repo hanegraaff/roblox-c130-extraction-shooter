@@ -1,0 +1,19 @@
+{
+  "candidate": "2144093fb35715e0815a05d4fadc981cd31779de",
+  "version": "0.748.0.7481526",
+  "solo": [
+    {
+      "startup": "{\"status\":\"first-client-arrived\",\"clientCount\":1,\"budgetSeconds\":60,\"elapsedSeconds\":0.0000236249907175079}",
+      "report": "{\"errors\":0,\"skipped\":0,\"passed\":224,\"clientCount\":1,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-server\",\"failed\":0,\"discovered\":224}"
+    },
+    {
+      "report": "{\"errors\":1,\"skipped\":0,\"passed\":26,\"userId\":2227341845,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-client\",\"failed\":1,\"discovered\":27}",
+      "viewport": "1081, 653",
+      "errors": "[\"ReplicatedStorage.ClientSpecs.CombatHealth.spec:164: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: wrong fraction for Personal\\nReplicatedStorage.ClientSpecs.CombatHealth.spec:164 function withFixture\\nReplicatedStorage.ClientSpecs.CombatHealth.spec:172\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\\nPlayers.KingKunkank.PlayerScripts.ClientTests:9\\n\"]"
+    }
+  ],
+  "diagnostic": {
+    "report": "{\"errors\":1,\"skipped\":0,\"passed\":26,\"userId\":2227341845,\"environment\":\"Studio\",\"seed\":1,\"suite\":\"P01-client\",\"failed\":1,\"discovered\":27}",
+    "errors": "[\"ReplicatedStorage.ClientSpecs.CombatHealth.spec:164: ReplicatedStorage.ClientSpecs.CombatHealth.spec:41: wrong fraction for Personal at 186: expected 0.75, actual 1\\nReplicatedStorage.ClientSpecs.CombatHealth.spec:164 function withFixture\\nReplicatedStorage.ClientSpecs.CombatHealth.spec:172\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:86\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:84 function runCallback\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:116 function runNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:153 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:164 function runPlanNode\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestRunner:45 function runPlan\\nReplicatedStorage.TestPackages._Index.roblox_testez@0.4.1.testez.TestBootstrap:127 function run\\nPlayers.KingKunkank.PlayerScripts.ClientTests:9\\n\"]"
+  }
+}
