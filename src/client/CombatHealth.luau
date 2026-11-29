@@ -14,6 +14,16 @@ local PlayerPresentation = require(ReplicatedStorage.Shared.PlayerPresentation)
 local CombatMeter = require(script.Parent.CombatMeter)
 
 local CombatHealth = {}
+-- Optional local sources let engine fixtures exercise real rendering without
+-- changing the live role, aircraft, or controls while a smoke suite runs.
+export type Sources = {
+    member: Instance,
+    character: () -> Model?,
+    controls: Instance,
+    aircraftModels: Instance,
+    aircraftStatus: Instance,
+}
+
 local healthy = Color3.fromRGB(99, 221, 151)
 local warning = Color3.fromRGB(245, 188, 92)
 local critical = Color3.fromRGB(236, 96, 80)
@@ -47,7 +57,7 @@ end
 local function placeInSafeArea(
     meter: CombatMeter.Meter,
     canvas: Frame,
-    playerGui: PlayerGui,
+    controls: Instance,
     minimum: Vector2,
     size: Vector2
 ): boolean
@@ -58,7 +68,7 @@ local function placeInSafeArea(
         return false
     end
     for _, hudName in { "RoundHUD", "GroundCombatHUD" } do
-        local hud = playerGui:FindFirstChild(hudName)
+        local hud = controls:FindFirstChild(hudName)
         if hud and hud:IsA("ScreenGui") and hud.Enabled then
             for _, item in hud:GetChildren() do
                 if item:IsA("GuiObject") and item.Visible and intersects(minimum, maximum, item) then
@@ -79,7 +89,7 @@ local function place(
     meter: CombatMeter.Meter,
     camera: Camera,
     canvas: Frame,
-    playerGui: PlayerGui,
+    controls: Instance,
     point: Vector3,
     below: boolean,
     torso: BasePart?
@@ -91,7 +101,7 @@ local function place(
             pointOnScreen.X - size.X / 2,
             pointOnScreen.Y + (if below then SCREEN_GAP else -SCREEN_GAP - size.Y)
         )
-        if placeInSafeArea(meter, canvas, playerGui, minimum, size) then
+        if placeInSafeArea(meter, canvas, controls, minimum, size) then
             return true
         end
     end
@@ -108,18 +118,18 @@ local function place(
     local x = body.X - size.X / 2
     return firstRow <= lastRow
         and (
-            placeInSafeArea(meter, canvas, playerGui, Vector2.new(x, firstRow), size)
+            placeInSafeArea(meter, canvas, controls, Vector2.new(x, firstRow), size)
             or (
                 lastRow > firstRow
-                and placeInSafeArea(meter, canvas, playerGui, Vector2.new(x, lastRow), size)
+                and placeInSafeArea(meter, canvas, controls, Vector2.new(x, lastRow), size)
             )
         )
 end
 
 -- Creates local-only tracks in this player's PlayerGui and samples after
 -- camera/reticle updates. Current-round equality prevents stale objects from
--- showing during replication or a role swap. The optional character provider
--- isolates engine fixtures from Player.Character replication and never yields.
+-- showing during replication or a role swap. Optional sources isolate the
+-- native rendering fixture from concurrent replication and must not yield.
 -- Cleanup idempotently releases the local native Health display and our GUI.
 function CombatHealth.start(
     player: Player,
@@ -127,8 +137,12 @@ function CombatHealth.start(
     state: Instance,
     getView: () -> PlayerPresentation.View,
     operatorReady: (number) -> boolean,
-    getCharacter: (() -> Model?)?
+    sources: Sources?
 ): () -> ()
+    local member = if sources then sources.member else player
+    local controls = if sources then sources.controls else playerGui
+    local aircraftModels = if sources then sources.aircraftModels else workspace
+    local aircraftStatus = if sources then sources.aircraftStatus else ReplicatedStorage
     local screen = Instance.new("ScreenGui")
     screen.Name = "CombatHealth"
     screen.ResetOnSpawn = false
@@ -181,10 +195,10 @@ function CombatHealth.start(
         local view = getView()
         local phase = state:GetAttribute("Phase")
         local roundId = state:GetAttribute("RoundId")
-        local currentMember = type(roundId) == "number" and player:GetAttribute("RoundId") == roundId
+        local currentMember = type(roundId) == "number" and member:GetAttribute("RoundId") == roundId
         local camera = workspace.CurrentCamera
-        local alive = player:GetAttribute("Life") == "Alive"
-        local role = player:GetAttribute("Role")
+        local alive = member:GetAttribute("Life") == "Alive"
+        local role = member:GetAttribute("Role")
         local ground = camera
             and currentMember
             and alive
@@ -196,7 +210,7 @@ function CombatHealth.start(
         local healed = false
         local ownsPersonalHealth = false
         if ground and camera then
-            local character = if getCharacter then getCharacter() else player.Character
+            local character = if sources then sources.character() else player.Character
             if character and character:IsDescendantOf(workspace) then
                 local humanoid = character:FindFirstChildOfClass("Humanoid")
                 local root = character:FindFirstChild("HumanoidRootPart")
@@ -214,7 +228,7 @@ function CombatHealth.start(
                     local torso = if torsoPart and torsoPart:IsA("BasePart") then torsoPart else nil
                     if
                         health
-                        and place(personal, camera, canvas, playerGui, foot, true, torso)
+                        and place(personal, camera, canvas, controls, foot, true, torso)
                         and visible(camera, root.Position)
                     then
                         personalFraction = health
@@ -228,8 +242,8 @@ function CombatHealth.start(
 
         setNativeHealthSuppressed(ownsPersonalHealth)
         if currentMember and phase == "Active" then
-            local status = ReplicatedStorage:FindFirstChild("AircraftState")
-            local plane = workspace:FindFirstChild("Aircraft")
+            local status = aircraftStatus:FindFirstChild("AircraftState")
+            local plane = aircraftModels:FindFirstChild("Aircraft")
             local hitbox = if plane then plane:FindFirstChild("Hitbox") else nil
             if
                 status
@@ -259,7 +273,7 @@ function CombatHealth.start(
                         local _, fuselageOnScreen = camera:WorldToScreenPoint(pivot)
                         if
                             fuselageOnScreen
-                            and place(aircraft, camera, canvas, playerGui, anchor, false, nil)
+                            and place(aircraft, camera, canvas, controls, anchor, false, nil)
                             and visible(camera, pivot)
                         then
                             aircraftFraction = fraction

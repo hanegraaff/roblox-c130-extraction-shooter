@@ -5,13 +5,12 @@
     The two-client playtest verifies server-to-client behavior separately.
 ]=]
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 
 type View = "Ground" | "GroundScatter" | "Operator" | "RoundLobby" | "Spectator"
 type Fixture = {
-    player: Player,
+    member: Folder,
     state: Folder,
     camera: Camera,
     status: Folder,
@@ -38,8 +37,17 @@ local function namedFrame(root: Instance, name: string): Frame
 end
 
 local function fraction(meter: Frame, expected: number?)
-    assert(meter.Visible == (expected ~= nil), "unexpected visibility for " .. meter.Name)
     local observed = meter:GetAttribute("Fraction")
+    assert(
+        meter.Visible == (expected ~= nil),
+        string.format(
+            "%s visibility %s at fraction %s (expected fraction %s)",
+            meter.Name,
+            tostring(meter.Visible),
+            tostring(observed),
+            tostring(expected)
+        )
+    )
     assert(
         observed == expected,
         string.format("%s fraction expected %s, got %s", meter.Name, tostring(expected), tostring(observed))
@@ -65,10 +73,6 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
     for _, existing in playerGui:GetChildren() do
         existingGuis[existing] = true
     end
-    local oldRole, oldLife, oldRound =
-        player:GetAttribute("Role"), player:GetAttribute("Life"), player:GetAttribute("RoundId")
-    local oldAircraft, oldStatus =
-        workspace:FindFirstChild("Aircraft"), ReplicatedStorage:FindFirstChild("AircraftState")
     local owned: { Instance } = {}
     local function folder(name: string, parent: Instance?): Folder
         local item = Instance.new("Folder")
@@ -92,34 +96,37 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
         item.Parent = parent
         return item
     end
-    if oldAircraft then
-        oldAircraft.Name = "P38PreservedAircraft"
-    end
-    if oldStatus then
-        oldStatus.Name = "P38PreservedAircraftState"
-    end
+    local sources = folder("P38HealthSources", workspace)
+    local member = folder("Member", sources)
     local state = folder("P38Fixture")
     state:SetAttribute("Phase", "Active")
     state:SetAttribute("RoundId", roundId)
-    local status = folder("AircraftState", ReplicatedStorage)
+    local status = folder("AircraftState", sources)
     status:SetAttribute("MaxHealth", 1000)
     status:SetAttribute("Health", 1000)
     status:SetAttribute("HealthRoundId", roundId)
     status:SetAttribute("Destroyed", false)
-    player:SetAttribute("Role", "Ground")
-    player:SetAttribute("Life", "Alive")
-    player:SetAttribute("RoundId", roundId)
+    member:SetAttribute("Role", "Ground")
+    member:SetAttribute("Life", "Alive")
+    member:SetAttribute("RoundId", roundId)
     camera.CameraType = Enum.CameraType.Scriptable
     local view: View = "Ground"
     local ready = true
     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, fixtureCoreHealth)
+    local testSources: controller.Sources = {
+        member = member,
+        character = function()
+            return fixtureBody
+        end,
+        controls = sources,
+        aircraftModels = sources,
+        aircraftStatus = sources,
+    }
     local stop = controller.start(player, playerGui, state, function()
         return view
     end, function(id)
         return ready and id == state:GetAttribute("RoundId")
-    end, function()
-        return fixtureBody
-    end)
+    end, testSources)
     local ok, failure = pcall(function()
         for _, candidate in playerGui:GetChildren() do
             if
@@ -133,7 +140,7 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
         end
         local gui = assert(ownedGui, "fixture health screen missing")
         check({
-            player = player,
+            member = member,
             state = state,
             camera = camera,
             status = status,
@@ -156,7 +163,7 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
                 local pivot = part("Hitbox", position, Vector3.new(12, 10, 46), plane)
                 plane.PrimaryPart = pivot
                 plane:SetAttribute("RoundId", id)
-                plane.Parent = workspace
+                plane.Parent = sources
                 return plane, pivot
             end,
             makeCover = function(position)
@@ -177,18 +184,9 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
     stop()
     local restoredCoreHealth = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health)
     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, previousCoreHealth)
-    player:SetAttribute("Role", oldRole)
-    player:SetAttribute("Life", oldLife)
-    player:SetAttribute("RoundId", oldRound)
     camera.CameraType, camera.CFrame = initialCameraKind, initialCameraFrame
     for _, item in owned do
         item:Destroy()
-    end
-    if oldAircraft then
-        oldAircraft.Name = "Aircraft"
-    end
-    if oldStatus then
-        oldStatus.Name = "AircraftState"
     end
     assert(not ownedGui or ownedGui.Parent == nil, "fixture health UI survived cleanup")
     assert(restoredCoreHealth == fixtureCoreHealth, "cleanup did not restore the prior CoreGui Health state")
@@ -240,7 +238,7 @@ return function()
                     personal.Position.X.Offset > fixture.gui.AbsoluteSize.X * 0.5,
                     "bar follows old avatar"
                 )
-                fixture.player:SetAttribute("Life", "Eliminated")
+                fixture.member:SetAttribute("Life", "Eliminated")
                 fixture.setView("Spectator")
                 frames()
                 fraction(personal, nil)
@@ -292,14 +290,14 @@ return function()
             frames()
             fraction(personal, nil)
             blocker:Destroy()
-            fixture.player:SetAttribute("Life", "Eliminated")
+            fixture.member:SetAttribute("Life", "Eliminated")
             fixture.setView("RoundLobby")
             frames()
             assert(
                 StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health),
                 "role exit kept native health hidden"
             )
-            fixture.player:SetAttribute("Life", "Alive")
+            fixture.member:SetAttribute("Life", "Alive")
             fixture.setView("Ground")
             frames()
             fraction(personal, 0.75)
@@ -337,7 +335,7 @@ return function()
             fixture.status:SetAttribute("MaxHealth", 10000)
             frames()
             fraction(aircraft, 0.1)
-            fixture.player:SetAttribute("Role", "Gunship")
+            fixture.member:SetAttribute("Role", "Gunship")
             fixture.setView("Operator")
             fixture.setReady(false)
             frames()
@@ -351,8 +349,8 @@ return function()
             fraction(operator, nil)
             plane:Destroy()
             fixture.state:SetAttribute("RoundId", roundId + 1)
-            fixture.player:SetAttribute("RoundId", roundId + 1)
-            fixture.player:SetAttribute("Role", "Ground")
+            fixture.member:SetAttribute("RoundId", roundId + 1)
+            fixture.member:SetAttribute("Role", "Ground")
             fixture.setView("Ground")
             fixture.makePlane(roundId + 1, position)
             fixture.status:SetAttribute("Destroyed", false)
@@ -362,7 +360,7 @@ return function()
             fixture.status:SetAttribute("MaxHealth", 1000)
             frames()
             fraction(aircraft, 1)
-            fixture.player:SetAttribute("Role", "Spectator")
+            fixture.member:SetAttribute("Role", "Spectator")
             fixture.setView("RoundLobby")
             frames()
             fraction(aircraft, nil)
