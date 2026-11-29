@@ -12,6 +12,8 @@ All captures use the same integrated candidate. The desktop viewport was 1081 ×
 
 The phone operator panels are supplemental visuals from one actual client in Studio Operator preview, with a positioned R15 target. A native touch press on **105mm** switched the preview from 30° to 40°. The two-client desktop run supplies the live operator meter, actual Ground target and authoritative weapon-switch evidence. The solo preview started with the emulator enabled and reported 26 of 30 client smoke cases at a 1 × 1 camera viewport before the viewport recovered. The preview receipt preserves that result, the rendered observations and restoration of the Edit document. [Phone Operator preview receipt](studio-phone-operator-preview.json)
 
+The optional ordinary solo follow-up passed 224 of 224 server cases and had no client report after 94.58 seconds. That client check remains unverified. The tester restored the original runners, cleared the temporary fixtures and returned the simulator and graphics settings to their starting values. [Solo follow-up](studio-solo-followup.json)
+
 | View | Desktop | Simulated phone |
 | --- | --- | --- |
 | Loaded lobby bust during the countdown | [Bust](desktop-bust.jpg) | [Bust](phone-bust.jpg) |
