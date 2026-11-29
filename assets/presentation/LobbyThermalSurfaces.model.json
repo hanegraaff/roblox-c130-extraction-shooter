@@ -1,0 +1,22 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {"Name": "104678368112021", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://104678368112021", "Color": [1, 1, 1]}},
+    {"Name": "105314252767417", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://105314252767417", "Color": [1, 1, 1]}},
+    {"Name": "107804434130345", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://107804434130345", "Color": [1, 1, 1]}},
+    {"Name": "108225723657626", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://108225723657626", "Color": [1, 1, 1]}},
+    {"Name": "111747031021921", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://111747031021921", "Color": [1, 1, 1]}},
+    {"Name": "118641689653183", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://118641689653183", "Color": [1, 1, 1]}},
+    {"Name": "124222374446302", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://124222374446302", "Color": [1, 1, 1]}},
+    {"Name": "127699844674631", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://127699844674631", "Color": [1, 1, 1]}},
+    {"Name": "131940688313537", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://131940688313537", "Color": [1, 1, 1]}},
+    {"Name": "136855674354422", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://136855674354422", "Color": [1, 1, 1]}},
+    {"Name": "137566399521495", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://137566399521495", "Color": [1, 1, 1]}},
+    {"Name": "80135925471235", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://80135925471235", "Color": [1, 1, 1]}},
+    {"Name": "80363010663600", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://80363010663600", "Color": [1, 1, 1]}},
+    {"Name": "87378239580163", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://87378239580163", "Color": [1, 1, 1]}},
+    {"Name": "97111038399275", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://97111038399275", "Color": [1, 1, 1]}},
+    {"Name": "97488158099796", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://97488158099796", "Color": [1, 1, 1]}},
+    {"Name": "99833312515581", "ClassName": "SurfaceAppearance", "Properties": {"ColorMap": "rbxassetid://99833312515581", "Color": [1, 1, 1]}}
+  ]
+}

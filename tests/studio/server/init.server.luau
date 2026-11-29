@@ -28,6 +28,7 @@ if game:GetService("RunService"):IsStudio() then
         or manualMode == "P29"
         or manualMode == "P30"
         or manualMode == "P31"
+        or manualMode == "P39"
         or manualMode == "P26"
         or manualMode == "P26Panel"
     then
@@ -47,6 +48,7 @@ if game:GetService("RunService"):IsStudio() then
                 or args.kind == "P29"
                 or args.kind == "P30"
                 or args.kind == "P31"
+                or args.kind == "P39"
                 or args.kind == "P26"
             )
         then

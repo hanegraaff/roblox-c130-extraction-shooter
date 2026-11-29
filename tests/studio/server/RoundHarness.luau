@@ -107,6 +107,10 @@ function RoundHarness.run()
         require(script.Parent.MedkitHarness).run(type(args) == "table", touchReview == true)
         return
     end
+    if kind == "P39" then
+        require(script.Parent.LobbyThermalHarness).run(type(args) == "table")
+        return
+    end
     if kind == "P24" or kind == "P28" then
         require(script.Parent.AircraftArrivalHarness).run(type(args) == "table", kind == "P28")
         return

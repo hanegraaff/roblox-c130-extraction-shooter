@@ -4,7 +4,7 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
-      "Shared": {"$path": "src/shared", "VesperThermalSurfaces": {"$path": "assets/presentation/VesperThermalSurfaces.model.json"}, "SaltFlatsThermalSurfaces": {"$path": "assets/presentation/SaltFlatsThermalSurfaces.model.json"}, "SandbreakThermalSurfaces": {"$path": "assets/presentation/SandbreakThermalSurfaces.model.json"}}
+      "Shared": {"$path": "src/shared", "VesperThermalSurfaces": {"$path": "assets/presentation/VesperThermalSurfaces.model.json"}, "SaltFlatsThermalSurfaces": {"$path": "assets/presentation/SaltFlatsThermalSurfaces.model.json"}, "SandbreakThermalSurfaces": {"$path": "assets/presentation/SandbreakThermalSurfaces.model.json"}, "LobbyThermalSurfaces": {"$path": "assets/presentation/LobbyThermalSurfaces.model.json"}}
     },
     "ServerScriptService": {
       "Server": {"$path": "src/server"}
@@ -27,6 +27,7 @@
         "MarsBoulders": {"$path": "assets/imports/districts/MarsBoulders.rbxm"},
         "LobbyStation": {
           "$className": "Folder",
+          "$attributes": {"ThermalBrightness": 0.85, "ThermalSurfacePalette": "LobbyThermalSurfaces", "ThermalMuteEmitters": true},
           "LobbyCollision": {"$path": "assets/imports/lobby-interior/LobbyCollision.model.json"},
           "LobbyArt": {"$path": "assets/imports/lobby-interior/LobbyArt.rbxm"},
           "LobbyLighting": {"$path": "assets/imports/lobby-interior/LobbyLighting.model.json"}

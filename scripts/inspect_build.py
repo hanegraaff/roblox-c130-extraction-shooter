@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOBBY_STATION = "Workspace/World/Battlefield/LobbyStation"
 LOBBY_ART = f"{LOBBY_STATION}/LobbyArt"
 LOBBY_KEY_MOUNT = f"{LOBBY_STATION}/LobbyLighting/BustKeyMount"
+LOBBY_THERMAL_PALETTE = "ReplicatedStorage/Shared/LobbyThermalSurfaces"
 LOBBY_ART_SOURCE = LOBBY_COLLISION.with_name("LobbyArt.rbxm")
 LOBBY_ART_ARCHIVE = LOBBY_COLLISION.with_name("LobbyArt.import.rbxm")
 LOBBY_ART_RECEIPT = ROOT / "docs/evidence/p22/upload-operations.json"
@@ -257,6 +258,46 @@ def check_native_lobby_art(nodes: dict[str, ET.Element], catalog: dict) -> dict[
     if seen.keys() != expected.keys() or len(portrait_textures) != len(portraits):
         raise RuntimeError("Compiled lobby is missing approved native meshes or portraits")
     return seen
+
+
+def check_lobby_thermal(nodes: dict[str, ET.Element], project: dict) -> tuple[float, set[str]]:
+    """Verify the native lobby scope and exact set of legacy texture bindings in each build."""
+    path = project["tree"]["Workspace"]["World"]["Battlefield"]["LobbyStation"]
+    station = nodes.get(LOBBY_STATION)
+    if station is None or station.get("class") != "Folder":
+        raise RuntimeError("Missing authored lobby thermal scope")
+    attributes = compiled_surface_attributes(station)
+    brightness = attributes.get("ThermalBrightness")
+    if (
+        attributes != path["$attributes"]
+        or not isinstance(brightness, (int, float))
+        or not 0 < brightness < 1
+        or attributes.get("ThermalMuteEmitters") is not True
+        or attributes.get("ThermalSurfacePalette") != "LobbyThermalSurfaces"
+    ):
+        raise RuntimeError("Compiled lobby thermal scope differs from its authored settings")
+    palette = nodes.get(LOBBY_THERMAL_PALETTE)
+    if palette is None or palette.get("class") != "Folder":
+        raise RuntimeError("Missing lobby thermal surface palette")
+    expected = {
+        texture
+        for name, item in nodes.items()
+        if name.startswith(LOBBY_ART + "/") and item.get("class") == "MeshPart"
+        and (texture := content_uri(item, "Texture"))
+    }
+    mapped: set[str] = set()
+    for surface in palette.findall("Item"):
+        name = surface.findtext("Properties/string[@name='Name']", "")
+        texture = content_uri(surface, "ColorMap")
+        if (surface.get("class") != "SurfaceAppearance" or not re.fullmatch(r"[1-9]\d*", name)
+                or texture != f"rbxassetid://{name}" or texture in mapped
+                or numeric_property(surface, "Color3", "Color", ("R", "G", "B"),
+                                    f"{LOBBY_THERMAL_PALETTE}/{name}") != [1, 1, 1]):
+            raise RuntimeError(f"Invalid lobby thermal color map: {name}")
+        mapped.add(texture)
+    if not expected or mapped != expected:
+        raise RuntimeError("Lobby thermal palette differs from the native legacy color maps")
+    return brightness, mapped
 
 
 def check_archived_lobby_geometry(compiled: dict[str, tuple]) -> None:
@@ -1122,6 +1163,12 @@ def main() -> None:
     ):
         if tests.get(name) != "ModuleScript" or name in release:
             raise RuntimeError(f"P38 HUD fixture missing from tests or leaked to release: {name}")
+    for name in (
+        "ServerScriptService/ServerTests/LobbyThermalHarness",
+        "StarterPlayer/StarterPlayerScripts/ClientTests/LobbyThermalHarness",
+    ):
+        if tests.get(name) != "ModuleScript" or name in release:
+            raise RuntimeError(f"P39 lobby thermal fixture missing from tests or leaked to release: {name}")
     for name in ("ServerStorage/Tests/Studio/LobbyGeometry.spec", "ReplicatedStorage/ClientSpecs/GroundIndoorCamera.spec"):
         if tests.get(name) != "ModuleScript" or name in release:
             raise RuntimeError(f"P22 camera or lobby fixture missing from tests or leaked to release: {name}")
@@ -1201,10 +1248,17 @@ def main() -> None:
         if tests.get(visual_spec) != "ModuleScript" or visual_spec in release:
             raise RuntimeError("P22 native art check must be isolated to the test mapping")
         lobby_catalog = json.loads(LOBBY_CATALOG.read_text())
-        release_lobby = check_native_lobby_art(instance_nodes(ROOT / "build/game.rbxlx"), lobby_catalog)
-        test_lobby = check_native_lobby_art(instance_nodes(ROOT / "build/tests.rbxlx"), lobby_catalog)
+        release_nodes = instance_nodes(ROOT / "build/game.rbxlx")
+        test_nodes = instance_nodes(ROOT / "build/tests.rbxlx")
+        release_lobby = check_native_lobby_art(release_nodes, lobby_catalog)
+        test_lobby = check_native_lobby_art(test_nodes, lobby_catalog)
         if release_lobby != test_lobby:
             raise RuntimeError("P22 native lobby differs between release and test builds")
+        release_thermal = check_lobby_thermal(release_nodes, json.loads((ROOT / "default.project.json").read_text()))
+        test_thermal = check_lobby_thermal(test_nodes, json.loads((ROOT / "test.project.json").read_text()))
+        if release_thermal != test_thermal:
+            raise RuntimeError("Lobby thermal scope differs between release and test builds")
+        print(f"Lobby thermal scope passed: multiplier {release_thermal[0]} and {len(release_thermal[1])} legacy color maps.")
         check_archived_lobby_geometry(release_lobby)
         release_parts += len(release_lobby)
         test_parts += len(test_lobby)

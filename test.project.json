@@ -16,6 +16,9 @@
         },
         "SandbreakThermalSurfaces": {
           "$path": "assets/presentation/SandbreakThermalSurfaces.model.json"
+        },
+        "LobbyThermalSurfaces": {
+          "$path": "assets/presentation/LobbyThermalSurfaces.model.json"
         }
       },
       "TestPackages": {
@@ -117,6 +120,11 @@
           },
           "LobbyStation": {
             "$className": "Folder",
+            "$attributes": {
+              "ThermalBrightness": 0.85,
+              "ThermalSurfacePalette": "LobbyThermalSurfaces",
+              "ThermalMuteEmitters": true
+            },
             "LobbyCollision": {
               "$path": "assets/imports/lobby-interior/LobbyCollision.model.json"
             },
