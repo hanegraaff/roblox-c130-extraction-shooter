@@ -118,7 +118,7 @@ The current P18 presentation uses white occluded highlights and full world desat
 ```mermaid
 stateDiagram-v2
     [*] --> Lobby
-    Lobby --> Deploying: minimum met, map ready, timer elapsed or early start approved
+    Lobby --> Deploying: minimum met, map ready, timer elapsed or one player pressed Deploy Now
     Deploying --> Scatter: map and assigned players ready
     Deploying --> Lobby: assigned player leaves
     Deploying --> Results: setup fails or deployment times out
@@ -131,7 +131,7 @@ stateDiagram-v2
 
 A consumed Ground life stays consumed when the server loads a protected lobby avatar. Manual reset consumes a Ground life. Operator character reset during Scatter or Active preserves the role and aircraft health.
 
-For v1.1, the first match and every replay use the same lobby rule. Start the intermission when the configured minimum is present (default two). Show the winner on return and the countdown once it starts. The default wait is 120 seconds. Dropping below the minimum cancels the countdown. Reaching it again starts a fresh one. The proposed early-start rule lets each eligible player vote using the large red Deploy Now button against the wall opposite the bust. Unanimity or timer expiry allows deployment once cleanup is complete and the map is ready. [V1.1 deployment plan](plans/36-lobby-deploy-now.md) · [Original P23 flow](plans/23-lobby-return-and-intermission.md)
+For v1.1, the first match and every replay use the same lobby rule. Start the intermission when the configured minimum is present (default two). Show the winner on return and the countdown once it starts. The default wait is 120 seconds. Dropping below the minimum cancels the countdown. Reaching it again starts a fresh one. Any eligible lobby player can end the countdown for everyone by pressing the large red Deploy Now button on the wall-side pedestal opposite the bust. That press or timer expiry deploys the eligible group once cleanup is complete and the map is ready. [V1.1 deployment plan](plans/36-lobby-deploy-now.md) · [Original P23 flow](plans/23-lobby-return-and-intermission.md)
 
 Scatter gives Ground 20 seconds to move and transfer launchers once deployment is ready. Ground sees the arrival countdown over the battlefield and the operator sees it on black. If play continues, the aircraft starts its orbit when the countdown expires. The server opens combat and starts the full ten-minute clock. A result during Scatter cancels the reveal and returns players to the lobby flow. [Aircraft arrival](plans/24-ground-scatter-and-aircraft-arrival.md)
 

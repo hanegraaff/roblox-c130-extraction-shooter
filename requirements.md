@@ -52,7 +52,7 @@ The MVP milestone covers P26–P31, P33 and P34. The owner may keep the complete
 
 | ID | Requirement | Plans | Required evidence |
 | --- | --- | --- | --- |
-| R32 | A large red Deploy Now button sits on a pedestal against the wall opposite the bust. Eligible players can start early, or wait for automatic deployment at expiry. | P36 | Threshold, early start and replay tests, editable Blender source, clean import and a two-client walk-up interaction |
+| R32 | A large red Deploy Now button sits on a pedestal against the wall opposite the bust. Once the configured minimum is present, a single press by any eligible player deploys the whole eligible group early. Otherwise the group deploys at timer expiry. | P36 | Threshold, early start and replay tests, editable Blender source, clean import and a two-client walk-up interaction |
 | R33 | The lobby bust retains modeled shadow detail from initial display through completed asset loading and on lobby return. | P37 | Same-view initial and settled captures, render-state regression and replay |
 | R34 | Show compact health bars with live current/maximum numbers under the player and above the plane. Remove the persistent operator weapon banner and redundant combat text. | P38 | Health, visibility and teardown tests, plus desktop and phone review across roles |
 | R35 | The protected waiting lobby appears darker in the C-130 thermal view at both weapon zooms. | P39 | Matched-camera comparisons, two-client role isolation and restoration |

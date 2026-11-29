@@ -6,7 +6,7 @@ The focus then shifted to how a match feels from either side. A protected lobby 
 
 ## Path to version 1.1 release
 
-Version 1.1 revises how players leave the lobby and what they see during play. The first increment adds a physical early-deployment button to the existing same-server lobby. The next three address the bust losing its shadows after loading, distracting combat HUD text and the bright lobby in the operator’s thermal view.
+Version 1.1 revises how players leave the lobby and what they see during play. Once the lobby reaches its configured minimum, any eligible player can press the Deploy Now pedestal to deploy the whole group early. The next three address the bust losing its shadows after loading, distracting combat HUD text and the bright lobby in the operator’s thermal view.
 
 | Plan | Status | Depends on |
 | --- | --- | --- |
