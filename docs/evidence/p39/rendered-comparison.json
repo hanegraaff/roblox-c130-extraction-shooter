@@ -1,0 +1,408 @@
+{
+  "baseline": {
+    "sourceCommit": "1b52028a2cb1a036498c3b762f0eeb5de317dc23",
+    "sourceTree": "b285748e16339acb39ddb039f129306bf6a259b5",
+    "southeast": "Before commit in a separate Studio Play session",
+    "northeast": "Supplemental within-client control with the three LobbyStation thermal attributes removed locally before Operator reentry"
+  },
+  "candidate": {
+    "scope": "Workspace.World.Battlefield.LobbyStation",
+    "materialBindings": 17,
+    "legacyTextureWitnesses": {
+      "masonryShell": "137566399521495",
+      "westCeilingSoffit": "124222374446302",
+      "bustFace": "131940688313537",
+      "portrait04": "111747031021921"
+    },
+    "scopeMultiplier": 0.85,
+    "worldMultiplier": 0.45,
+    "combinedMultiplier": 0.3825
+  },
+  "studio": {
+    "version": "0.748.0.7481526",
+    "artifact": "build/tests.rbxlx",
+    "mode": "Solo Operator preview screenshot fixture",
+    "actualClients": 1,
+    "graphicsQuality": "Automatic",
+    "clockTime": 15.4,
+    "viewportPixels": [
+      1081,
+      653
+    ],
+    "imagePixels": [
+      1787,
+      1080
+    ]
+  },
+  "comparisonMethod": "Median luma converted from the original JPEG RGB values on an 8-bit scale. Rectangles use left, top, exclusive right, exclusive bottom in the unscaled capture. The 105mm rectangles project each 30mm neighborhood at the new field of view. The white targets are R15 fixtures tagged for the production occluded thermal highlight. The normal lobby shots were taken after leaving the Operator preview. The test panel and lobby banner were hidden for those interior captures.",
+  "poses": {
+    "southeast": {
+      "eye": [
+        216,
+        140,
+        288
+      ],
+      "focus": [
+        360,
+        0,
+        66
+      ],
+      "exposedTarget": [
+        278,
+        3.1,
+        139
+      ]
+    },
+    "northeast": {
+      "eye": [
+        216,
+        140,
+        -288
+      ],
+      "focus": [
+        360,
+        0,
+        -66
+      ],
+      "exposedTarget": [
+        278,
+        3.1,
+        -139
+      ]
+    },
+    "lobbyInterior": {
+      "eye": [
+        539,
+        6.2,
+        10
+      ],
+      "focus": [
+        520,
+        7,
+        -6
+      ],
+      "verticalFov": 72
+    }
+  },
+  "artifacts": {
+    "southeast": "thermal-southeast.jpg",
+    "northeast": "thermal-northeast.jpg",
+    "lobbyInterior": "lobby-interior.jpg"
+  },
+  "measurements": {
+    "southeast": {
+      "30": {
+        "mainRoof": {
+          "rect": [
+            1510,
+            545,
+            1535,
+            575
+          ],
+          "before": 189,
+          "after": 73
+        },
+        "mainWall": {
+          "rect": [
+            1490,
+            704,
+            1550,
+            722
+          ],
+          "before": 173,
+          "after": 61
+        },
+        "theaterWing": {
+          "rect": [
+            1218,
+            410,
+            1243,
+            445
+          ],
+          "before": 78,
+          "after": 30
+        },
+        "battlefieldTerrain": {
+          "rect": [
+            695,
+            551,
+            735,
+            580
+          ],
+          "before": 77,
+          "after": 78
+        },
+        "adjacentBackdrop": {
+          "rect": [
+            1200,
+            680,
+            1245,
+            740
+          ],
+          "before": 37,
+          "after": 37
+        },
+        "exposedTarget": {
+          "rect": [
+            346,
+            591,
+            360,
+            601
+          ],
+          "before": 236,
+          "after": 236
+        },
+        "mainHallEdge": {
+          "rect": [
+            1390,
+            628,
+            1430,
+            647
+          ],
+          "before": 195,
+          "after": 83
+        }
+      },
+      "40": {
+        "mainRoof": {
+          "rect": [
+            1347,
+            544,
+            1366,
+            566
+          ],
+          "before": 189,
+          "after": 73
+        },
+        "mainWall": {
+          "rect": [
+            1333,
+            661,
+            1377,
+            674
+          ],
+          "before": 173,
+          "after": 61
+        },
+        "theaterWing": {
+          "rect": [
+            1132,
+            444,
+            1151,
+            470
+          ],
+          "before": 77.5,
+          "after": 30
+        },
+        "battlefieldTerrain": {
+          "rect": [
+            747,
+            548,
+            777,
+            569
+          ],
+          "before": 77,
+          "after": 78
+        },
+        "adjacentBackdrop": {
+          "rect": [
+            1119,
+            643,
+            1152,
+            687
+          ],
+          "before": 37,
+          "after": 37
+        },
+        "exposedTarget": {
+          "rect": [
+            490,
+            578,
+            501,
+            585
+          ],
+          "before": 236,
+          "after": 236
+        },
+        "mainHallEdge": {
+          "rect": [
+            1259,
+            605,
+            1288,
+            619
+          ],
+          "before": 195,
+          "after": 83
+        }
+      }
+    },
+    "northeast": {
+      "30": {
+        "mainRoof": {
+          "rect": [
+            186,
+            687,
+            216,
+            718
+          ],
+          "before": 189,
+          "after": 73
+        },
+        "mainWall": {
+          "rect": [
+            193,
+            857,
+            228,
+            888
+          ],
+          "before": 149,
+          "after": 48
+        },
+        "theaterWing": {
+          "rect": [
+            477,
+            590,
+            505,
+            625
+          ],
+          "before": 82,
+          "after": 38
+        },
+        "battlefieldTerrain": {
+          "rect": [
+            1222,
+            557,
+            1258,
+            582
+          ],
+          "before": 26,
+          "after": 26
+        },
+        "adjacentBackdrop": {
+          "rect": [
+            560,
+            770,
+            610,
+            808
+          ],
+          "before": 37,
+          "after": 37
+        },
+        "exposedTarget": {
+          "rect": [
+            1428,
+            592,
+            1442,
+            603
+          ],
+          "before": 236,
+          "after": 236
+        },
+        "mainHallEdge": {
+          "rect": [
+            277,
+            696,
+            295,
+            722
+          ],
+          "before": 196,
+          "after": 89
+        }
+      },
+      "40": {
+        "mainRoof": {
+          "rect": [
+            373,
+            648,
+            395,
+            671
+          ],
+          "before": 189,
+          "after": 73
+        },
+        "mainWall": {
+          "rect": [
+            378,
+            773,
+            404,
+            796
+          ],
+          "before": 150,
+          "after": 48
+        },
+        "theaterWing": {
+          "rect": [
+            587,
+            577,
+            607,
+            603
+          ],
+          "before": 82,
+          "after": 38
+        },
+        "battlefieldTerrain": {
+          "rect": [
+            1135,
+            553,
+            1162,
+            571
+          ],
+          "before": 26,
+          "after": 26
+        },
+        "adjacentBackdrop": {
+          "rect": [
+            648,
+            709,
+            685,
+            737
+          ],
+          "before": 37,
+          "after": 37
+        },
+        "exposedTarget": {
+          "rect": [
+            1287,
+            578,
+            1297,
+            586
+          ],
+          "before": 236,
+          "after": 236
+        },
+        "mainHallEdge": {
+          "rect": [
+            440,
+            655,
+            453,
+            674
+          ],
+          "before": 195,
+          "after": 89
+        }
+      }
+    }
+  },
+  "normalLobbyWitnesses": {
+    "before": {
+      "bustTexture": "rbxassetid://131940688313537",
+      "role": "Waiting",
+      "camera": "539, 6.19999981, 10, 0.644135714, 0.0246225689, 0.764514804, 0, 0.999481738, -0.0321901031, -0.764911175, 0.0207347944, 0.643801928",
+      "fov": 72,
+      "sign": true,
+      "bustColor": "1, 1, 1",
+      "grade": false,
+      "light": true
+    },
+    "afterRoleExit": {
+      "bustTexture": "rbxassetid://131940688313537",
+      "role": "Waiting",
+      "camera": "539, 6.19999981, 10, 0.644135714, 0.0246225689, 0.764514804, 0, 0.999481738, -0.0321901031, -0.764911175, 0.0207347944, 0.643801928",
+      "fov": 72,
+      "sign": true,
+      "bustColor": "1, 1, 1",
+      "grade": false,
+      "light": true
+    }
+  }
+}

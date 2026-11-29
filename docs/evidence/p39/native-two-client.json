@@ -1,0 +1,268 @@
+{
+  "commit": "1b35dab96c5d7c9c9349ca79a052994b10c2eff5",
+  "tree": "d3bedc313f7018ee4f0048a86bcbdceaad85534b",
+  "environment": "Studio",
+  "command": "StudioTestService:ExecuteMultiplayerTestAsync(2, { kind = 'P39' })",
+  "sourceIdentity": {
+    "universe": 0,
+    "version": "0.748.0.7481526",
+    "scope": {
+      "ThermalMuteEmitters": true,
+      "ThermalSurfacePalette": "LobbyThermalSurfaces",
+      "ThermalBrightness": 0.85
+    },
+    "place": 0,
+    "fingerprints": {
+      "1": {
+        "1": "StarterPlayer.StarterPlayerScripts.Client.ThermalCosmetics",
+        "2": 13140,
+        "3": 1660172669
+      },
+      "2": {
+        "1": "ServerScriptService.ServerTests.LobbyThermalHarness",
+        "2": 13054,
+        "3": 1083922164
+      },
+      "3": {
+        "1": "StarterPlayer.StarterPlayerScripts.ClientTests.LobbyThermalHarness",
+        "2": 6806,
+        "3": 1021669753
+      },
+      "4": {
+        "1": "ReplicatedStorage.ClientSpecs.ThermalCosmetics.spec",
+        "2": 35014,
+        "3": 985109356
+      },
+      "5": {
+        "1": "ServerScriptService.ServerTests",
+        "2": 5010,
+        "3": 199662435
+      },
+      "6": {
+        "1": "StarterPlayer.StarterPlayerScripts.ClientTests",
+        "2": 3705,
+        "3": 160842172
+      },
+      "7": {
+        "1": "ServerScriptService.ServerTests.RoundHarness",
+        "2": 40186,
+        "3": 3340574414
+      }
+    },
+    "rojo": {
+      "1": "7.7.1",
+      "2": "1 minute ago",
+      "3": "Settings",
+      "4": "Disconnect",
+      "5": "localhost:34872",
+      "6": "PlayersVsC130Tests"
+    },
+    "entries": 17
+  },
+  "skipped": 0,
+  "passed": 3,
+  "cases": [
+    {
+      "passed": true,
+      "name": "P39 two actual clients pass smoke and spawn inside the protected lobby"
+    },
+    {
+      "passed": true,
+      "name": "P39 operator and Ground clients observe isolated lobby finishes and intact cover at both zooms"
+    },
+    {
+      "passed": true,
+      "name": "P39 lobby role loss restores the normal occupied interior and replay rotates the treatment"
+    }
+  ],
+  "clientCount": 2,
+  "observations": [
+    {
+      "surfaceWitnesses": 0,
+      "role": "Waiting",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "userId": -1,
+      "whiteOccludedGroundTargets": 0,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ]
+    },
+    {
+      "surfaceWitnesses": 0,
+      "role": "Waiting",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "userId": -2,
+      "whiteOccludedGroundTargets": 0,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ]
+    },
+    {
+      "bustKeyEnabled": false,
+      "signEnabled": false,
+      "userId": -1,
+      "surfaceWitnesses": 4,
+      "role": "Gunship",
+      "cap": [
+        0.3294117748737335,
+        0.054901961237192154,
+        0.06666667014360428
+      ],
+      "fov": 30,
+      "whiteOccludedGroundTargets": 1,
+      "roundId": 1
+    },
+    {
+      "surfaceWitnesses": 0,
+      "role": "Ground",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ],
+      "userId": -2,
+      "whiteOccludedGroundTargets": 0,
+      "roundId": 1
+    },
+    {
+      "bustKeyEnabled": false,
+      "signEnabled": false,
+      "userId": -1,
+      "surfaceWitnesses": 4,
+      "role": "Gunship",
+      "cap": [
+        0.3294117748737335,
+        0.054901961237192154,
+        0.06666667014360428
+      ],
+      "fov": 40,
+      "whiteOccludedGroundTargets": 1,
+      "roundId": 1
+    },
+    {
+      "surfaceWitnesses": 0,
+      "role": "Ground",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ],
+      "userId": -2,
+      "whiteOccludedGroundTargets": 0,
+      "roundId": 1
+    },
+    {
+      "cover": "LobbyMainSouthWall",
+      "lobbyAimRejected": true,
+      "doorwayOpen": true
+    },
+    {
+      "surfaceWitnesses": 0,
+      "role": "Waiting",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "userId": -1,
+      "whiteOccludedGroundTargets": 0,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ]
+    },
+    {
+      "surfaceWitnesses": 0,
+      "role": "Waiting",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "userId": -2,
+      "whiteOccludedGroundTargets": 0,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ]
+    },
+    {
+      "bustKeyEnabled": false,
+      "signEnabled": false,
+      "userId": -2,
+      "surfaceWitnesses": 4,
+      "role": "Gunship",
+      "cap": [
+        0.3294117748737335,
+        0.054901961237192154,
+        0.06666667014360428
+      ],
+      "fov": 30,
+      "whiteOccludedGroundTargets": 1,
+      "roundId": 2
+    },
+    {
+      "surfaceWitnesses": 0,
+      "role": "Ground",
+      "signEnabled": true,
+      "bustKeyEnabled": true,
+      "cap": [
+        0.8627451062202454,
+        0.14509804546833038,
+        0.1764705926179886
+      ],
+      "userId": -1,
+      "whiteOccludedGroundTargets": 0,
+      "roundId": 2
+    },
+    {
+      "replay": 2,
+      "cover": "LobbyMainSouthWall",
+      "doorwayOpen": true
+    }
+  ],
+  "clientSmoke": {
+    "-1": {
+      "errors": 0,
+      "skipped": 0,
+      "userId": -1,
+      "discovered": 30,
+      "seed": 1,
+      "environment": "Studio",
+      "suite": "P01-client",
+      "failed": 0,
+      "passed": 30
+    },
+    "-2": {
+      "errors": 0,
+      "skipped": 0,
+      "userId": -2,
+      "discovered": 30,
+      "seed": 1,
+      "environment": "Studio",
+      "suite": "P01-client",
+      "failed": 0,
+      "passed": 30
+    }
+  },
+  "serverSmoke": {
+    "errors": 0,
+    "skipped": 0,
+    "passed": 224,
+    "clientCount": 2,
+    "environment": "Studio",
+    "seed": 1,
+    "suite": "P01-server",
+    "failed": 0,
+    "discovered": 224
+  },
+  "suite": "P39-lobby-thermal",
+  "failed": 0,
+  "discovered": 3
+}
