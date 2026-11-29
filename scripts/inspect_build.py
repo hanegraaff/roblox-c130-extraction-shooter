@@ -1012,10 +1012,12 @@ def main() -> None:
         "ServerScriptService/Server/BalanceRecord": "ModuleScript",
         "ServerScriptService/Server/BalanceService": "ModuleScript",
         "ServerScriptService/Server/BalanceRuntime": "ModuleScript",
+        "ServerScriptService/Server/LobbyDeploymentPrompt": "ModuleScript",
         "ReplicatedStorage/Shared/WeaponImpactRules": "ModuleScript",
         "StarterPlayer/StarterPlayerScripts/Client/WeaponImpactEffects": "ModuleScript",
         "ServerStorage/Assets/FieldMedkit": "Model",
         "Workspace/World/Battlefield/MedkitAnchors": "Folder",
+        f"{LOBBY_STATION}/LobbyCollision/DeployPedestal/DeployNowAnchor": "Attachment",
     }
     for name, class_name in expected.items():
         if release.get(name) != class_name or tests.get(name) != class_name:

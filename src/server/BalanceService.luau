@@ -18,6 +18,9 @@ export type Controller = {
     latest: () -> RecordValue,
     round: () -> RecordValue,
     status: () -> string,
+    -- True after the first storage attempt resolves or a valid write supplies
+    -- the cache. A missing, invalid or unavailable record leaves defaults usable.
+    initialSettingsResolved: () -> boolean,
     capture: () -> (),
     refresh: () -> boolean,
     write: (Request, number, number?, () -> boolean) -> (boolean, string?),
@@ -55,6 +58,9 @@ function BalanceService.new(storage: Storage): Controller
         end,
         status = function()
             return status
+        end,
+        initialSettingsResolved = function()
+            return status ~= "Loading"
         end,
         capture = function()
             round = latest

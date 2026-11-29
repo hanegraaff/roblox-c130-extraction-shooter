@@ -463,7 +463,9 @@ function RoundPanel.new(
                     local lobbyCount = state:GetAttribute("LobbyPlayerCount")
                     local minimum = state:GetAttribute("MinimumPlayers")
                     local waiting = if type(lobbyCount) == "number" and type(minimum) == "number"
-                        then string.format("Waiting for players  %d/%d", lobbyCount, minimum)
+                        then (if lobbyCount < minimum
+                            then string.format("Waiting for players  %d/%d", lobbyCount, minimum)
+                            else "Loading lobby settings")
                         else "Waiting for players"
                     local detail = waiting
                     if state:GetAttribute("DeploymentRequested") == true or intermission == 0 then

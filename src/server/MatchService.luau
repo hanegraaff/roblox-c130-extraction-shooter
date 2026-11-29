@@ -55,8 +55,10 @@ export type Settings = {
 export type Adapters = {
     now: () -> number,
     releaseLife: (number, number, boolean) -> (),
-    -- All four hooks are nonyielding. A stale storage cache delays ordinary deployment.
+    -- All hooks are nonyielding. A first storage read can delay the lobby clock,
+    -- and stale storage can delay roster locking after a trigger.
     minimumPlayers: (() -> number)?,
+    intermissionReady: (() -> boolean)?,
     beforeDeployment: (() -> boolean)?,
     captureDuration: (() -> number)?,
     intermission: (() -> number)?,
@@ -163,7 +165,9 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
                 clearIntermission()
                 changed()
             end
-        elseif state.intermissionId == 0 then
+        elseif
+            state.intermissionId == 0 and (not adapters.intermissionReady or adapters.intermissionReady())
+        then
             local waitSeconds = if adapters.intermission then adapters.intermission() else intermissionSeconds
             intermissionSerial += 1
             state.intermissionId = intermissionSerial
@@ -329,7 +333,7 @@ function MatchService.new(settings: Settings, adapters: Adapters): Controller
             refreshIntermission(atSeconds)
             local intermissionId = state.intermissionId
             if intermissionId == 0 then
-                return false, "insufficient eligible players"
+                return false, "intermission is not ready"
             end
             if not state.deploymentRequested and now(atSeconds) < state.intermissionUntil then
                 return false, "intermission has not elapsed"

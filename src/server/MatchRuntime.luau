@@ -86,6 +86,7 @@ function MatchRuntime.new(
     end
     local match = MatchService.new(settings, {
         minimumPlayers = minimumPlayers,
+        intermissionReady = if balance then balance.intermissionReady else nil,
         beforeDeployment = if balance then balance.beforeDeployment else nil,
         captureDuration = function()
             if balance then

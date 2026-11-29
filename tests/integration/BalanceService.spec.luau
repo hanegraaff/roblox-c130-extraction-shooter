@@ -21,6 +21,95 @@ return function(test: (string, () -> ()) -> (), raw: unknown)
     local function online(): boolean
         return true
     end
+    local function waitingForStartup(read: () -> unknown)
+        local balance = api.new({
+            read = read,
+            update = function()
+                error("read-only startup fixture")
+            end,
+        })
+        local seconds = 100
+        local match = MatchService.new({ minimumPlayers = 2, durationSeconds = 600, seed = 1 }, {
+            now = function()
+                return seconds
+            end,
+            releaseLife = function() end,
+            minimumPlayers = function()
+                return balance.latest().settings.minimumPlayers
+            end,
+            intermissionReady = balance.initialSettingsResolved,
+            intermission = function()
+                return balance.latest().settings.intermission
+            end,
+        })
+        match.join(1)
+        match.join(2)
+        local function advance(value: number)
+            seconds = value
+            match.refreshIntermission()
+        end
+        return balance, match, advance
+    end
+    test("P36 cold lobby waits for the saved minimum and duration before counting down", function()
+        for _, minimum in { 2, 3 } do
+            local initial = Record.initial()
+            local values = table.clone(initial.settings)
+            values.minimumPlayers, values.intermission = minimum, 15
+            local request = assert(Record.request({
+                action = "saveAndApply",
+                revision = initial.revision,
+                name = "Saved lobby preset",
+                settings = values,
+            }))
+            local saved = assert(Record.apply(initial, request, 1, 1))
+            local balance, match, advance = waitingForStartup(function()
+                return saved
+            end)
+            advance(190)
+            assert(not balance.initialSettingsResolved(), "cold default cache claimed readiness")
+            assert(
+                match.snapshot().intermissionId == 0 and not match.deploy(),
+                "lobby started on the provisional defaults"
+            )
+            assert(balance.refresh(), "saved preset did not resolve")
+            advance(190)
+            if minimum == 3 then
+                assert(match.snapshot().intermissionId == 0, "lobby ignored the saved higher minimum")
+                match.join(3)
+            end
+            local current = match.snapshot()
+            assert(
+                current.intermissionId > 0 and current.intermissionUntil == 205,
+                "lobby did not capture the saved 15 seconds"
+            )
+        end
+    end)
+    test("P36 a missing, invalid or unavailable startup record releases the lobby on defaults", function()
+        for _, read in
+            {
+                function(): unknown
+                    return nil
+                end,
+                function(): unknown
+                    return false
+                end,
+                function(): unknown
+                    error("store unavailable")
+                end,
+            }
+        do
+            local balance, match, advance = waitingForStartup(read)
+            assert(match.snapshot().intermissionId == 0, "lobby started before storage returned")
+            balance.refresh()
+            assert(balance.initialSettingsResolved(), "failed or empty startup kept the lobby gated")
+            advance(111)
+            local current = match.snapshot()
+            assert(
+                current.intermissionId > 0 and current.intermissionUntil == 231,
+                "lobby did not start its default clock"
+            )
+        end
+    end)
     test(
         "P36 saved minimum and time edits reach a waiting lobby without rewriting its current countdown",
         function()
