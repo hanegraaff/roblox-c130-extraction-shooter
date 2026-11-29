@@ -18,6 +18,7 @@ type Fixture = {
     makeBody: (Vector3) -> (Model, Humanoid),
     makePlane: (number, Vector3) -> (Model, BasePart),
     makeCover: (Vector3) -> BasePart,
+    setCamera: (CFrame) -> (),
     setView: (View) -> (),
     setReady: (boolean) -> (),
 }
@@ -109,7 +110,15 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
     member:SetAttribute("Role", "Ground")
     member:SetAttribute("Life", "Alive")
     member:SetAttribute("RoundId", roundId)
-    camera.CameraType = Enum.CameraType.Scriptable
+    local cameraPose = initialCameraFrame
+    local function holdCamera()
+        -- Local avatar startup can restore Roblox's Custom camera. Reapply the
+        -- fixture pose after stock camera updates and before CombatHealth.
+        camera.CameraType = Enum.CameraType.Scriptable
+        camera.CFrame = cameraPose
+    end
+    local cameraBinding = "P38CombatHealthFixtureCamera"
+    RunService:BindToRenderStep(cameraBinding, Enum.RenderPriority.Camera.Value + 3, holdCamera)
     local view: View = "Ground"
     local ready = true
     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, fixtureCoreHealth)
@@ -172,6 +181,10 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
                 table.insert(owned, blocker)
                 return blocker
             end,
+            setCamera = function(pose)
+                cameraPose = pose
+                holdCamera()
+            end,
             setView = function(nextView)
                 view = nextView
             end,
@@ -182,6 +195,7 @@ local function withFixture(check: (Fixture) -> (), coreHealthEnabled: boolean?)
     end)
     stop()
     stop()
+    RunService:UnbindFromRenderStep(cameraBinding)
     local restoredCoreHealth = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health)
     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, previousCoreHealth)
     camera.CameraType, camera.CFrame = initialCameraKind, initialCameraFrame
@@ -202,7 +216,7 @@ return function()
                 local position = Vector3.new(0, height, 0)
                 local personal = namedFrame(fixture.gui, "Personal")
                 local body, humanoid = fixture.makeBody(position)
-                fixture.camera.CFrame = CFrame.lookAt(position + Vector3.new(0, 5, 17), position)
+                fixture.setCamera(CFrame.lookAt(position + Vector3.new(0, 5, 17), position))
                 frames()
                 fraction(personal, 1)
                 assert(personal.Position.Y.Offset > fixture.gui.AbsoluteSize.Y * 0.5, "bar not below avatar")
@@ -259,7 +273,7 @@ return function()
             local torso = body:FindFirstChild("Torso")
             assert(torso and torso:IsA("BasePart"), "fixture torso missing")
             -- A close level camera crops the feet while a real torso is visible.
-            fixture.camera.CFrame = CFrame.lookAt(position + Vector3.new(0, 0, 3), position)
+            fixture.setCamera(CFrame.lookAt(position + Vector3.new(0, 0, 3), position))
             local foot, footInFrame = fixture.camera:WorldToScreenPoint(position - Vector3.new(0, 3, 0))
             local torsoPixels, torsoInFrame = fixture.camera:WorldToScreenPoint(torso.Position)
             assert(
@@ -312,7 +326,7 @@ return function()
         withFixture(function(fixture)
             local position = Vector3.new(0, height, 0)
             local plane, pivot = fixture.makePlane(roundId, position)
-            fixture.camera.CFrame = CFrame.lookAt(position + Vector3.new(0, 0, 150), position)
+            fixture.setCamera(CFrame.lookAt(position + Vector3.new(0, 0, 150), position))
             local aircraft = namedFrame(fixture.gui, "Aircraft")
             local operator = namedFrame(fixture.gui, "Operator")
             fixture.state:SetAttribute("Phase", "Scatter")
