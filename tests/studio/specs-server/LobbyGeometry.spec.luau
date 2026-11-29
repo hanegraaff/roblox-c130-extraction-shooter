@@ -220,7 +220,7 @@ return function()
             )
             assert(anchor.WorldCFrame.LookVector == -Vector3.zAxis, "attachment does not face into the lobby")
             local art = pedestal:FindFirstChild("DeployPedestalArt")
-            assert(art and #art:GetChildren() == 9, "missing pedestal art")
+            assert(art and #art:GetChildren() == 11, "missing pedestal or wall sign art")
             local cap = art:FindFirstChild("P36_DeployCap")
             assert(
                 cap and cap:IsA("Part") and cap.Shape == Enum.PartType.Cylinder,
@@ -238,6 +238,24 @@ return function()
             assert(
                 front and front:IsA("BasePart") and front.Position.Z < pedestal.Position.Z,
                 "pedestal plaque does not face into the lobby"
+            )
+            local sign = art:FindFirstChild("P36_DeploySignFace")
+            assert(sign and sign:IsA("BasePart") and not sign.CanCollide, "missing wall sign face")
+            assert(
+                sign.CFrame.LookVector == -Vector3.zAxis
+                    and sign.Position.X < cap.Position.X
+                    and sign.Position.Z > cap.Position.Z,
+                "left-pointing wall sign must face the room beside the cap"
+            )
+            local surface = sign:FindFirstChild("DeploySign")
+            assert(
+                surface and surface:IsA("SurfaceGui") and surface.Face == Enum.NormalId.Front,
+                "wrong sign surface"
+            )
+            local legend = surface:FindFirstChild("Legend")
+            assert(
+                legend and legend:IsA("TextLabel") and legend.Text == "←  Deploy Now",
+                "wrong sign text or arrow"
             )
 
             local rays = rayParams(collision)

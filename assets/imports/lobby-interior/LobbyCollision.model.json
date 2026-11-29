@@ -3394,6 +3394,144 @@
                 ],
                 "Material": "SmoothPlastic"
               }
+            },
+            {
+              "Name": "P36_DeploySignFrame",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  5.2,
+                  1.53,
+                  0.35
+                ],
+                "CFrame": [
+                  515.15,
+                  4.48,
+                  12.55,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.7019607843137254,
+                  0.5450980392156862,
+                  0.28627450980392155
+                ],
+                "Material": "Metal"
+              }
+            },
+            {
+              "Name": "P36_DeploySignFace",
+              "ClassName": "Part",
+              "Properties": {
+                "Anchored": true,
+                "CanCollide": false,
+                "CanQuery": false,
+                "CanTouch": false,
+                "CastShadow": true,
+                "Transparency": 0,
+                "Shape": "Block",
+                "Size": [
+                  5.02,
+                  1.36,
+                  0.08
+                ],
+                "CFrame": [
+                  515.15,
+                  4.48,
+                  12.35,
+                  1.0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1.0
+                ],
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Color": [
+                  0.11372549019607843,
+                  0.18823529411764706,
+                  0.20784313725490197
+                ],
+                "Material": "SmoothPlastic"
+              },
+              "Children": [
+                {
+                  "Name": "DeploySign",
+                  "ClassName": "SurfaceGui",
+                  "Properties": {
+                    "Face": "Front",
+                    "SizingMode": "PixelsPerStud",
+                    "PixelsPerStud": 72,
+                    "LightInfluence": 0.2,
+                    "MaxDistance": 85
+                  },
+                  "Children": [
+                    {
+                      "Name": "Legend",
+                      "ClassName": "TextLabel",
+                      "Properties": {
+                        "BackgroundTransparency": 1,
+                        "Font": "GothamBold",
+                        "AnchorPoint": [
+                          0.5,
+                          0.5
+                        ],
+                        "Position": {
+                          "UDim2": [
+                            [
+                              0.5,
+                              0
+                            ],
+                            [
+                              0.5,
+                              0
+                            ]
+                          ]
+                        },
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0.91,
+                              0
+                            ],
+                            [
+                              0.78,
+                              0
+                            ]
+                          ]
+                        },
+                        "TextScaled": true,
+                        "TextColor3": [
+                          1.0,
+                          0.9411764705882353,
+                          0.803921568627451
+                        ],
+                        "Text": "\u2190  Deploy Now"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

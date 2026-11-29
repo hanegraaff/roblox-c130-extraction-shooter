@@ -163,7 +163,7 @@ def folder(name, items):
 
 
 def deploy_pedestal(layout):
-    """Import the catalog's nine primitives into Roblox and attach the prompt point."""
+    """Import the pedestal, wall sign and room-facing lettering into Roblox."""
     if layout != pedestal.layout():
         raise ValueError("Deploy pedestal catalog differs from the editable assembly")
     x, y, floor = layout["floor_pivot_blender"]
@@ -185,6 +185,29 @@ def deploy_pedestal(layout):
             Color=[int(row["srgb"][i:i + 2], 16) / 255 for i in (0, 2, 4)],
             Material=row["roblox_material"],
         )
+        if row["name"] == layout["wall_sign"]["face"]:
+            sign = layout["wall_sign"]
+            ink = [int(sign["ink_srgb"][i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            visual["Children"] = [{
+                "Name": "DeploySign",
+                "ClassName": "SurfaceGui",
+                "Properties": {
+                    "Face": "Front", "SizingMode": "PixelsPerStud",
+                    "PixelsPerStud": 72, "LightInfluence": 0.2, "MaxDistance": 85,
+                },
+                "Children": [{
+                    "Name": "Legend",
+                    "ClassName": "TextLabel",
+                    "Properties": {
+                        "BackgroundTransparency": 1, "Font": "GothamBold",
+                        "AnchorPoint": [0.5, 0.5],
+                        "Position": {"UDim2": [[0.5, 0], [0.5, 0]]},
+                        "Size": {"UDim2": [[0.91, 0], [0.78, 0]]},
+                        "TextScaled": True, "TextColor3": ink,
+                        "Text": f"{sign['arrow']}  {sign['text']}",
+                    },
+                }],
+            }]
         visuals.append(visual)
     collider["Children"] = [anchor, folder("DeployPedestalArt", visuals)]
     return collider

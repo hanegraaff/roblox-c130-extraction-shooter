@@ -153,16 +153,24 @@ def pedestal_meshes(doc, catalog):
     if layout != pedestal.layout():
         raise ValueError("Deploy pedestal catalog differs from the authored assembly")
     expected = {row["name"]: row for row in layout["pieces"]}
+    sign = layout["wall_sign"]
+    ink_meshes = {sign["letter_mesh"], sign["arrow_mesh"]}
     observed = {}
     poses = pose_tree(doc)
     for index, node in enumerate(doc["nodes"]):
         name = node["name"]
         if not name.startswith(pedestal.PREFIX):
             continue
-        if name not in expected or name in observed:
+        if name not in expected.keys() | ink_meshes or name in observed:
             raise ValueError(f"Unexpected Deploy Now mesh: {name}")
-        row = expected[name]
         (primitive,) = doc["meshes"][node["mesh"]]["primitives"]
+        material = doc["materials"][primitive["material"]]["name"]
+        if name in ink_meshes:
+            if material != pedestal.SIGN_INK:
+                raise ValueError(f"Deploy Now sign mesh differs from the native catalog: {name}")
+            observed[name] = index
+            continue
+        row = expected[name]
         vertices = doc["accessors"][primitive["attributes"]["POSITION"]]
         bounds = [upper - lower for lower, upper in zip(vertices["min"], vertices["max"])]
         x, y, z = row["center_blender"]
@@ -170,11 +178,11 @@ def pedestal_meshes(doc, catalog):
         if (
             math.dist(bounds, (width, height, depth)) > .001
             or math.dist(poses[index][0], (x, z, -y)) > .001
-            or doc["materials"][primitive["material"]]["name"] != pedestal.PREFIX + row["finish"]
+            or material != pedestal.PREFIX + row["finish"]
         ):
             raise ValueError(f"Deploy Now mesh differs from the native catalog: {name}")
         observed[name] = index
-    if observed.keys() != expected.keys():
+    if observed.keys() != expected.keys() | ink_meshes:
         raise ValueError("Deploy Now meshes are missing from the lobby GLB")
     return set(observed.values())
 

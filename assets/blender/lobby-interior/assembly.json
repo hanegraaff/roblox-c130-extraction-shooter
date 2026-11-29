@@ -115,6 +115,19 @@
       -9.729999999999999,
       4.32
     ],
+    "wall_sign": {
+      "face": "P36_DeploySignFace",
+      "text": "Deploy Now",
+      "arrow": "←",
+      "arrow_direction_blender": [
+        1,
+        0,
+        0
+      ],
+      "letter_mesh": "P36_DeploySignText | raised letters",
+      "arrow_mesh": "P36_DeploySignArrow",
+      "ink_srgb": "fff0cd"
+    },
     "pieces": [
       {
         "name": "P36_DeployFoot",
@@ -267,6 +280,40 @@
         ],
         "finish": "SignalRed",
         "srgb": "dc252d",
+        "roblox_material": "SmoothPlastic"
+      },
+      {
+        "name": "P36_DeploySignFrame",
+        "shape": "Block",
+        "center_blender": [
+          -4.85,
+          -12.55,
+          4.48
+        ],
+        "size_studs": [
+          5.2,
+          0.35,
+          1.53
+        ],
+        "finish": "SatinBrass",
+        "srgb": "b38b49",
+        "roblox_material": "Metal"
+      },
+      {
+        "name": "P36_DeploySignFace",
+        "shape": "Block",
+        "center_blender": [
+          -4.85,
+          -12.35,
+          4.48
+        ],
+        "size_studs": [
+          5.02,
+          0.08,
+          1.36
+        ],
+        "finish": "DarkEnamel",
+        "srgb": "1d3035",
         "roblox_material": "SmoothPlastic"
       }
     ]

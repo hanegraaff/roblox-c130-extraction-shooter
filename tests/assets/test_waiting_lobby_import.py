@@ -109,7 +109,7 @@ class WaitingLobbyImport(unittest.TestCase):
         catalog = json.loads((stage_import.SOURCE / "assembly.json").read_text())
         doc, _ = stage_import.decode_glb(stage_import.EXPORT.read_bytes())
         pedestal = stage_import.pedestal_meshes(doc, catalog)
-        self.assertEqual(len(pedestal), 9)
+        self.assertEqual(len(pedestal), 13)
         cap = next(doc["nodes"][index] for index in pedestal if doc["nodes"][index]["name"] == "P36_DeployCap")
         cap["translation"][2] += 0.1
         with self.assertRaisesRegex(ValueError, "Deploy Now mesh differs from the native catalog: P36_DeployCap"):
