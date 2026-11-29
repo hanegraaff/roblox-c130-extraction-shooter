@@ -1,0 +1,561 @@
+{
+  "sourceCommit": "80393bdf59a4ec53882b1b31ef6896329eaf4b50",
+  "studioDocument": "tests.rbxlx",
+  "host": "macOS 27.2.1 arm64",
+  "invocation": "StudioTestService:ExecuteMultiplayerTestAsync(2, { kind = \"P37Independent\" }) from Studio MCP Edit",
+  "procedure": "Disposable local Studio coordinator waited for ordinary smoke in two actual clients, used one client to request operator role and a 30-second round through HumanTestSession, verified both real characters and camera ownership before and after timeout and Battlefield replacement, then posed both returned views for capture. The HUD was hidden only after smoke and normal return checks. Captures were made at Level21.",
+  "failedCaptureAttempt": {
+    "pass": false,
+    "error": "ServerScriptService.P37IndependentReplayServer:33: Timed out while checking matched camera after real return on both clients",
+    "clientCount": 2,
+    "checks": [
+      "two real clients and server smoke",
+      "before",
+      "ordinary HumanTestSession deployment into Active",
+      "active",
+      "real timeout result and Battlefield reset",
+      "returned"
+    ],
+    "stationPreserved": true,
+    "mountPreserved": true,
+    "phases": [
+      {
+        "time": 9.241667152848095,
+        "phase": "Lobby",
+        "winner": "",
+        "reason": "",
+        "roundId": 0
+      },
+      {
+        "time": 27.25416809413582,
+        "phase": "Deploying",
+        "winner": "",
+        "reason": "",
+        "roundId": 1
+      },
+      {
+        "time": 27.579168114811182,
+        "phase": "Scatter",
+        "winner": "",
+        "reason": "",
+        "roundId": 1
+      },
+      {
+        "time": 47.61250249296427,
+        "phase": "Active",
+        "winner": "",
+        "reason": "",
+        "roundId": 1
+      },
+      {
+        "time": 77.54583738744259,
+        "phase": "Results",
+        "winner": "Gunship",
+        "reason": "Timeout",
+        "roundId": 1
+      },
+      {
+        "time": 80.5458375448361,
+        "phase": "Lobby",
+        "winner": "Gunship",
+        "reason": "Timeout",
+        "roundId": 1
+      }
+    ]
+  },
+  "result": {
+    "players": {
+      "-1": "Player1",
+      "-2": "Player2"
+    },
+    "studioVersion": "0.748.0.7481526",
+    "startup": {
+      "status": "first-client-arrived",
+      "clientCount": 1,
+      "budgetSeconds": 60,
+      "elapsedSeconds": 2.182883125002263
+    },
+    "checks": [
+      "two real clients and server smoke",
+      "before",
+      "ordinary HumanTestSession deployment into Active",
+      "active",
+      "real timeout result and Battlefield reset",
+      "returned",
+      "matched camera after real return on both clients",
+      "capture session closed by tester"
+    ],
+    "clientCount": 2,
+    "tree": "47a4ef6fa2eb3304b8c3da36834b400b387c75c5",
+    "pass": true,
+    "stationPreserved": true,
+    "readyForCapture": true,
+    "clients": {
+      "before": {
+        "-1": {
+          "label": "before",
+          "userId": -1,
+          "reason": "",
+          "keyCount": 1,
+          "role": "Waiting",
+          "time": 30.341668252367526,
+          "operatorThermal": false,
+          "team": "Waiting",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -1,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Lobby",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            2.9980251789093018,
+            0
+          ],
+          "camera": "520, 7.73326302, 12.0740738, 1, 0, 0, 0, 0.965925932, 0.258819073, 0, -0.258819073, 0.965925932",
+          "utcMs": 1795963071347,
+          "cameraType": "Custom",
+          "errors": [],
+          "life": "Waiting",
+          "name": "Player1",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "",
+          "keyEnabled": true,
+          "roundId": 0
+        },
+        "-2": {
+          "label": "before",
+          "userId": -2,
+          "reason": "",
+          "keyCount": 1,
+          "role": "Waiting",
+          "time": 29.20000154012814,
+          "operatorThermal": false,
+          "team": "Waiting",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -2,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Lobby",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            2.9980251789093018,
+            0
+          ],
+          "camera": "520, 7.73326302, 12.0740728, 1, 0, 0, 0, 0.965925813, 0.258819044, 0, -0.258819044, 0.965925813",
+          "utcMs": 1795963071349,
+          "cameraType": "Custom",
+          "errors": [],
+          "life": "Waiting",
+          "name": "Player2",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "",
+          "keyEnabled": true,
+          "roundId": 0
+        }
+      },
+      "active": {
+        "-1": {
+          "label": "active",
+          "userId": -1,
+          "reason": "",
+          "keyCount": 1,
+          "role": "Gunship",
+          "time": 53.42916946671903,
+          "operatorThermal": true,
+          "team": "Gunship",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -1,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Active",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            3,
+            -15
+          ],
+          "camera": "359.988098, 140, 2.92755818, 0.00813210662, -0.362434268, 0.931973815, 0, 0.93200469, 0.362446249, -0.999966979, -0.00294745155, 0.00757916039",
+          "utcMs": 1795963094598,
+          "cameraType": "Scriptable",
+          "errors": [],
+          "life": "Alive",
+          "name": "Player1",
+          "fov": 30,
+          "viewport": "1081, 653",
+          "winner": "",
+          "keyEnabled": true,
+          "roundId": 1
+        },
+        "-2": {
+          "label": "active",
+          "userId": -2,
+          "reason": "",
+          "keyCount": 1,
+          "role": "Ground",
+          "time": 52.28750275680795,
+          "operatorThermal": false,
+          "team": "Ground",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -2,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Active",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            -20,
+            2.9980251789093018,
+            108
+          ],
+          "camera": "-20, 7.73326206, 120.074074, 1, 4.75853223e-09, -1.77590884e-08, 0, 0.965925813, 0.258818984, 1.83855615e-08, -0.258818984, 0.965925813",
+          "utcMs": 1795963094465,
+          "cameraType": "Custom",
+          "errors": [],
+          "life": "Alive",
+          "name": "Player2",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "",
+          "keyEnabled": true,
+          "roundId": 1
+        }
+      },
+      "pose": {
+        "-1": {
+          "label": "pose",
+          "userId": -1,
+          "reason": "Timeout",
+          "keyCount": 1,
+          "role": "Waiting",
+          "time": 89.10833799699321,
+          "operatorThermal": false,
+          "team": "Waiting",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -1,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Lobby",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            2.9980251789093018,
+            0
+          ],
+          "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+          "utcMs": 1795963130296,
+          "cameraType": "Scriptable",
+          "errors": [],
+          "life": "Waiting",
+          "name": "Player1",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "Gunship",
+          "keyEnabled": true,
+          "roundId": 1
+        },
+        "-2": {
+          "label": "pose",
+          "userId": -2,
+          "reason": "Timeout",
+          "keyCount": 1,
+          "role": "Waiting",
+          "time": 88.11667129350826,
+          "operatorThermal": false,
+          "team": "Waiting",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -2,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Lobby",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            2.9980251789093018,
+            0
+          ],
+          "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+          "utcMs": 1795963130281,
+          "cameraType": "Custom",
+          "errors": [],
+          "life": "Waiting",
+          "name": "Player2",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "Gunship",
+          "keyEnabled": true,
+          "roundId": 1
+        }
+      },
+      "returned": {
+        "-1": {
+          "label": "returned",
+          "userId": -1,
+          "reason": "Timeout",
+          "keyCount": 1,
+          "role": "Waiting",
+          "time": 87.92500460147858,
+          "operatorThermal": false,
+          "team": "Waiting",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -1,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Lobby",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            2.9980251789093018,
+            0
+          ],
+          "camera": "520, 7.73326302, 12.0740738, 1, 0, 0, 0, 0.965925932, 0.258819073, 0, -0.258819073, 0.965925932",
+          "utcMs": 1795963129133,
+          "cameraType": "Custom",
+          "errors": [],
+          "life": "Waiting",
+          "name": "Player1",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "Gunship",
+          "keyEnabled": true,
+          "roundId": 1
+        },
+        "-2": {
+          "label": "returned",
+          "userId": -2,
+          "reason": "Timeout",
+          "keyCount": 1,
+          "role": "Waiting",
+          "time": 86.96667123259977,
+          "operatorThermal": false,
+          "team": "Waiting",
+          "artCount": 2432,
+          "subjectIsAvatar": true,
+          "report": {
+            "errors": 0,
+            "skipped": 0,
+            "passed": 25,
+            "userId": -2,
+            "environment": "Studio",
+            "seed": 1,
+            "suite": "P01-client",
+            "failed": 0,
+            "discovered": 25
+          },
+          "phase": "Lobby",
+          "health": 100,
+          "keyShadows": true,
+          "root": [
+            520,
+            2.9980251789093018,
+            0
+          ],
+          "camera": "520, 7.73326302, 12.0740738, 1, 0, 0, 0, 0.965925932, 0.258819073, 0, -0.258819073, 0.965925932",
+          "utcMs": 1795963129150,
+          "cameraType": "Custom",
+          "errors": [],
+          "life": "Waiting",
+          "name": "Player2",
+          "fov": 70,
+          "viewport": "1081, 653",
+          "winner": "Gunship",
+          "keyEnabled": true,
+          "roundId": 1
+        }
+      }
+    },
+    "phases": [
+      {
+        "time": 9.537500496953726,
+        "phase": "Lobby",
+        "winner": "",
+        "reason": "",
+        "roundId": 0
+      },
+      {
+        "time": 26.57916805194691,
+        "phase": "Deploying",
+        "winner": "",
+        "reason": "",
+        "roundId": 1
+      },
+      {
+        "time": 26.904168072156608,
+        "phase": "Scatter",
+        "winner": "",
+        "reason": "",
+        "roundId": 1
+      },
+      {
+        "time": 46.937502450309694,
+        "phase": "Active",
+        "winner": "",
+        "reason": "",
+        "roundId": 1
+      },
+      {
+        "time": 76.83750400971621,
+        "phase": "Results",
+        "winner": "Gunship",
+        "reason": "Timeout",
+        "roundId": 1
+      },
+      {
+        "time": 79.87083750218153,
+        "phase": "Lobby",
+        "winner": "Gunship",
+        "reason": "Timeout",
+        "roundId": 1
+      }
+    ],
+    "report": {
+      "errors": 0,
+      "skipped": 0,
+      "passed": 224,
+      "clientCount": 2,
+      "environment": "Studio",
+      "seed": 1,
+      "suite": "P01-server",
+      "failed": 0,
+      "discovered": 224
+    },
+    "returnedBodies": {
+      "-1": true,
+      "-2": true
+    },
+    "mountPreserved": true,
+    "source": "44d7595989903216be93b9e2543450af976f8cae"
+  },
+  "captureSampleOrder": [
+    "left cheek",
+    "under right brow",
+    "under chin",
+    "gallery portrait edge"
+  ],
+  "captures": [
+    {
+      "phase": "Lobby",
+      "userId": -1,
+      "roundId": 1,
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "role": "Waiting",
+      "time": 90.59167140768841,
+      "utcMs": 1795963131779,
+      "viewport": "1081, 653",
+      "fov": 70,
+      "thermal": false,
+      "quality": "Level21",
+      "previousRole": "operator",
+      "capture": "candidate-return-operator.jpg",
+      "captureSha256": "b7a24a4099fc12c58ff5ea80ed22a11107a51115d08fdc6630815c5fe5943d3e",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "medianLuma": [
+        194.65,
+        153.32,
+        150.82,
+        142.98
+      ]
+    },
+    {
+      "phase": "Lobby",
+      "userId": -2,
+      "roundId": 1,
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "role": "Waiting",
+      "time": 90.56667142128572,
+      "utcMs": 1795963132731,
+      "viewport": "1081, 653",
+      "fov": 70,
+      "thermal": false,
+      "quality": "Level21",
+      "previousRole": "ground",
+      "capture": "candidate-return-ground.jpg",
+      "captureSha256": "59640328975be4a72a784330c43718edb36e004c47c71d601ae0d227786b8100",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "medianLuma": [
+        194.65,
+        153.17,
+        150.82,
+        142.78
+      ]
+    }
+  ]
+}
