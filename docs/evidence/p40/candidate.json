@@ -1,0 +1,122 @@
+{
+  "source": {
+    "commit": "063fb677654ce84a4b1b711ca7140b751b75573f",
+    "tree": "d055079dd8471387387180f4ee2c386d99ade914"
+  },
+  "environment": {
+    "machine": "arm64",
+    "python": "3.15.2",
+    "system": "Darwin"
+  },
+  "toolchain": {
+    "luau-lsp": "1.70.1",
+    "lune": "0.11.1",
+    "rojo": "7.7.1",
+    "selene": "0.32.0",
+    "stylua": "2.6.0",
+    "wally": "0.3.2"
+  },
+  "command": "python3 scripts/setup.py && python3 scripts/prepare_release.py",
+  "release_receipt_sha256": "9332fa9ddae3b1765d268a2ed97ef036127c21e896e1256a636cf45d12537be5",
+  "host_gate": {
+    "command": "python3 scripts/verify.py",
+    "result": "passed",
+    "runtime_scripts_matched": 83,
+    "standalone_unit": {
+      "passed": 100,
+      "failed": 0,
+      "skipped": 0
+    },
+    "standalone_service_integration": {
+      "passed": 110,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_tooling": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_assets": {
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0
+    },
+    "p16_asset_audit": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "p17_asset_contracts": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rejection_probes": "Deliberately failing tests, zero discovery, invalid engine types, and malformed artifact fixtures were rejected.",
+    "production_isolation": "Release contains 83 runtime scripts and excludes development settings, test runners, fixtures and packages."
+  },
+  "release": {
+    "bytes": 158273809,
+    "instances": 28157,
+    "mapping": {
+      "bytes": 2110,
+      "path": "default.project.json",
+      "sha256": "e603a01183d97771906f7364d0af01e1f681bdb5d79c4b4eb8b5d39cea019e36"
+    },
+    "path": "build/game.rbxlx",
+    "sha256": "b8e1d7abe3c2d108360f18619364945ae691635533ca0a39bd8e22581cc767d9"
+  },
+  "studio_test": {
+    "bytes": 160255364,
+    "instances": 28407,
+    "mapping": {
+      "bytes": 3774,
+      "path": "test.project.json",
+      "sha256": "c091d9d281249e63cf09c47efe179ade3a2f7162e218fefe408c1310e86d46c1"
+    },
+    "path": "build/tests.rbxlx",
+    "sha256": "16855c1d01082678960dc7082c45f2c6688ba250fae15689d3107824a9b50370"
+  },
+  "assets": {
+    "manifest": {
+      "bytes": 168009,
+      "path": "assets/manifest.json",
+      "schema_version": 1,
+      "sha256": "5d713c49dd3b16942b45358d8f802c6fee9329e1b5b57a7642ea82f20ce4799f"
+    },
+    "prior_local_receipt_source": "84041e46bd33834886a6511d3bc1c97a17f8b8c5",
+    "mesh_ids": {
+      "count": 10555,
+      "newline_delimited_sha256": "b24e97240446a1faa67d13408f9a5398a19c43224c0a9cfa8ac95d5e12ce6b4e",
+      "same_as_prior_local_receipt": true
+    },
+    "texture_ids": {
+      "count": 187,
+      "newline_delimited_sha256": "f4b308e6272e92fc7fd9930215840a0591fd21fffcdb2ea4747fef09c5f1b642",
+      "same_as_prior_local_receipt": true
+    },
+    "creator_store_audio_ids": {
+      "count": 3,
+      "newline_delimited_sha256": "d434f16453b0de6d8689dad17af84ec543d6ee4218e54fc222c0f27d89776c5c",
+      "same_as_prior_local_receipt": true
+    },
+    "destination_permissions_verified": false
+  },
+  "preset": {
+    "id": "Default",
+    "source_path": "src/shared/BalanceSchema.luau",
+    "source_sha256": "83c1f1b1843367f4e7d4a98686ecccfeeb85c2f996df1a4b8b114141a99011fa",
+    "minimum_players": 2,
+    "intermission_seconds": 120,
+    "scatter_seconds": 20,
+    "combat_seconds": 600,
+    "ground_hp": 100,
+    "aircraft_hp_per_ground_player": 1000,
+    "m7_damage": 5,
+    "direct_rocket_damage": 150,
+    "launcher_reload_seconds": 15,
+    "howitzer_reload_seconds": 12,
+    "panel_damage": "Medium",
+    "live_preset_revision": null
+  }
+}

@@ -1,6 +1,6 @@
 # Prepare and verify a Roblox release
 
-This is the reusable checklist for a future Roblox release. The [P12 legacy implementation handoff](../plans/12-mvp-release.md) is closed by user direction; its recorded unavailable/unrun checks remain historical facts. The current local game is integrated on `main`. Routine setup uses the [root guide](../README.md#set-up-locally).
+Use this checklist to prepare a candidate from Git, verify its destination and test the published version. P40 tracks the integrated v1.1 candidate. The P12 handoff records the earlier implementation closeout and its outstanding release checks. [Local setup](../README.md#set-up-locally) · [v1.1 release record](../plans/40-v1-1-release-candidate.md#completion-record) · [P12 handoff](../plans/12-mvp-release.md)
 
 The checks below are unverified for a future named release and apply when that release is requested. Closeout and source integration grant no new publication authorization; use only authorization that covers the actual candidate, place and audience.
 
@@ -33,12 +33,12 @@ candidate. Keep the generated place files in local or CI artifact storage.
 
 Open `build/tests.rbxlx` as a separate local Studio test document or sync the
 candidate to the existing test document with `test.project.json`. Collect fresh
-[engine and multiplayer reports](testing.md#studio-execution-and-evidence) for
-the candidate. Keep the test build local. The upload candidate is
-`build/game.rbxlx`, built from `default.project.json` with the production
-two-player minimum and ten-minute rounds. The host checks establish release
-isolation. Destination permissions, live asset loading and play are separate
-checks below.
+engine and multiplayer reports for the candidate. For v1.1, exercise lobby
+deployment, both combat views and timer replay together on two actual Studio
+clients. Keep the test build local. The upload candidate is `build/game.rbxlx`,
+built from `default.project.json` with a shipped default of two eligible players,
+a 120-second lobby countdown and 600 seconds of combat. The live destination
+may have an applied preset. [Studio evidence](testing.md#studio-execution-and-evidence) · [Combined v1.1 playtest](testing.md#verify-the-v11-candidate-together)
 
 Use the two stable filenames above for every candidate. Keep one game document and one local test document open with their matching Rojo connections. Track candidates with source commits, build hashes and Roblox versions. The earlier one-off P26 filenames are historical snapshots.
 
@@ -71,7 +71,12 @@ assert(not storage:FindFirstChild("DevelopmentSettings"), "Use the game mapping"
    build or confirm it is available in Version History. For a first publication,
    record the plan for closing playtest access if the smoke checks fail.
    [Version History](https://create.roblox.com/docs/projects/version-history)
-4. Record explicit authorization that covers this candidate, place and audience
+4. Record the live preset before changing anything. The lobby’s **Balance**
+   panel shows the active name under **Live in game** and the **Live revision**
+   under **Settings → Game & lobby**. Use the active minimum, lobby and combat
+   durations and health values for smoke-test expectations. Retain the previous
+   preset as part of rollback if the release changes balance. [Balance presets](balance.md#change-a-setting)
+5. Record explicit authorization that covers this candidate, place and audience
    before publication. If it is missing, retain the prepared candidate and the
    local evidence. Use Playtesters access only when authorized for the named
    audience. [Publish and set playtest access](https://create.roblox.com/docs/production/publishing/publish-games-and-places)
@@ -90,13 +95,19 @@ confirm the running place/version and expected audience. Use the running server
 version where available to distinguish new servers from those already running an
 older build. [Running place version](https://create.roblox.com/docs/reference/engine/classes/DataModel#PlaceVersion)
 
-- Confirm an authorized tester can join and walk in the lobby while waiting for
-  a second player. Check that the test panel and development fixtures are absent.
-- When a second tester joins, verify the round starts with one C-130 operator
-  and one Ground player.
+- Confirm an authorized tester can join and walk in the lobby while the group
+  gathers. Check that the test panel and development fixtures are absent.
+- When the lobby meets the applied preset’s minimum, verify the group can deploy
+  with one C-130 operator and the remaining players on Ground.
   Check the Outpost exterior, rooms and panel stages for loaded meshes and
   textures, and check the in-game audio cues and asset-load errors under the
   target experience. Save the observed client/device and error results.
+- For v1.1, gather the number of players required by the applied preset. Check
+  the settled lobby bust and pedestal. Have one eligible player press **Deploy
+  Now** and check the whole group advances through Scatter and aircraft arrival.
+  Verify the Ground and aircraft bars, reduced HUD and lobby contrast in both
+  thermal sights. Finish the round and let the replay timer deploy the group
+  again. Record both rounds and the published version. [v1.1 acceptance](../plans/40-v1-1-release-candidate.md#acceptance)
 - If the build fails smoke or has a material gameplay or replication defect,
   follow the recorded rollback. Restore the known-good place version, publish
   the restored version to the authorized destination and verify it from a fresh

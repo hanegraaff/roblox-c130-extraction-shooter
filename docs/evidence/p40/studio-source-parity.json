@@ -1,0 +1,20 @@
+{
+  "mapped": 198,
+  "sourceTree": "d055079dd8471387387180f4ee2c386d99ade914",
+  "place": 0,
+  "testRunnerDisabled": false,
+  "foreignFixture": false,
+  "developmentSettings": true,
+  "universe": 0,
+  "version": "0.748.0.7481526",
+  "lobby": {
+    "thermalMuteEmitters": true,
+    "thermalBrightness": 0.85,
+    "thermalSurfacePalette": "LobbyThermalSurfaces",
+    "paletteEntries": 17
+  },
+  "test": 115,
+  "sourceCommit": "063fb677654ce84a4b1b711ca7140b751b75573f",
+  "failed": [],
+  "production": 83
+}
