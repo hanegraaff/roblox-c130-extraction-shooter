@@ -1,0 +1,39 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "BustKeyMount",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "CanQuery": false,
+        "CanTouch": false,
+        "CastShadow": false,
+        "Transparency": 1,
+        "Size": [0.2, 0.2, 0.2],
+        "CFrame": [
+          513, 22, -23,
+          0.70710677, 0.44444442, -0.54997194,
+          0, 0.77777773, 0.62853932,
+          0.70710677, -0.44444442, 0.54997194
+        ]
+      },
+      "Children": [
+        {
+          "Name": "BustKey",
+          "ClassName": "SpotLight",
+          "Properties": {
+            "Angle": 60,
+            "Brightness": 0.7,
+            "Color": [1, 0.96470588, 0.91764706],
+            "Enabled": true,
+            "Face": "Front",
+            "Range": 22,
+            "Shadows": true
+          }
+        }
+      ]
+    }
+  ]
+}

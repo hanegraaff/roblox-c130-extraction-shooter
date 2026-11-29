@@ -1,0 +1,554 @@
+{
+  "sourceCommit": "685ada091d5f88fa14446af241f5606c66f5f15f",
+  "sourceTree": "c8d6bd81b9c477586727b13c82236de59fc9a966",
+  "studioVersion": "0.748.0.7481526",
+  "studioDocument": "tests.rbxlx",
+  "clientCount": 1,
+  "scope": "Fixed spawn-area camera in a settled Studio Play client. Rendering quality and lighting were varied deliberately during diagnosis.",
+  "capturePixels": [
+    1787,
+    1080
+  ],
+  "samples": [
+    {
+      "name": "left cheek",
+      "normalizedXY": [
+        0.47625,
+        0.38241
+      ]
+    },
+    {
+      "name": "under right brow",
+      "normalizedXY": [
+        0.50811,
+        0.34167
+      ]
+    },
+    {
+      "name": "under chin",
+      "normalizedXY": [
+        0.49916,
+        0.45185
+      ]
+    },
+    {
+      "name": "gallery portrait edge",
+      "normalizedXY": [
+        0.7381,
+        0.49259
+      ]
+    }
+  ],
+  "measurement": "Median of 7 by 7 screenshot sRGB luma samples (Rec. 709 weights on encoded 8-bit channel values, 0\u2013255). Coordinates are normalized from the top left.",
+  "frames": [
+    {
+      "label": "spawn-control",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 241.87084597488865,
+      "utcMs": 1795962099027,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Automatic",
+      "captureSha256": "61aab279b0744c6a2dcebdc9a0d52b761d01b21bd0b198c8f390985ab40b46ac",
+      "medianLuma": [
+        208.65,
+        171.3,
+        169.02,
+        175.23
+      ]
+    },
+    {
+      "label": "spawn-high-quality",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 245.7541795107536,
+      "utcMs": 1795962102911,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "captureSha256": "3d7123c72f88bb9b3decd7bb27286a99565bf35cd06ce547ad540c1351a38e23",
+      "medianLuma": [
+        164.32,
+        144.6,
+        151.32,
+        142.98
+      ]
+    },
+    {
+      "label": "spawn-no-global-shadow",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": false,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 251.8916798303835,
+      "utcMs": 1795962109078,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "captureSha256": "055b745528cf95e44d3bb6b6775ad5d9e60b890542b04d6a91dff83070a9a88a",
+      "medianLuma": [
+        208.65,
+        158.6,
+        152.82,
+        184.15
+      ]
+    },
+    {
+      "label": "spawn-ambient-only",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 253.95417993841693,
+      "utcMs": 1795962111143,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 0,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "captureSha256": "6dac2d46eb979941dbd2592792a226ddf7589abbc3773f3bd61ad2acb1521bee",
+      "medianLuma": [
+        164.32,
+        144.6,
+        152.32,
+        143.17
+      ]
+    },
+    {
+      "label": "hi-control",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 283.67084815492854,
+      "utcMs": 1795962140860,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "change": "Baseline shadow casters enabled",
+      "medianLuma": [
+        163.17,
+        143.6,
+        150.32,
+        142.95
+      ],
+      "captureSha256": "1d36ef58a1bdf2ba0d7ead67953a3858b9008d1f02e7d3731cd2e03fcd2c99df"
+    },
+    {
+      "label": "hi-soffit-nocast",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 285.73751492938027,
+      "utcMs": 1795962142926,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "change": "Disable CastShadow on the main ceiling soffit only",
+      "medianLuma": [
+        163.32,
+        143.6,
+        150.53,
+        142.95
+      ],
+      "captureSha256": "0f0d2ad7e17537e2420eb49a6b21abf1ff1010e604e1e3c220210d0b92ae0094"
+    },
+    {
+      "label": "hi-all-room-nocast",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 290.07084848871455,
+      "utcMs": 1795962147259,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "change": "Disable CastShadow on lobby room art, excluding the bust",
+      "medianLuma": [
+        208.36,
+        158.17,
+        151.32,
+        184.01
+      ],
+      "captureSha256": "046e680d3c1efabe78f80654ca8a915f4652e2d241b6572daf66cadd77f85714",
+      "capture": "baseline-room-shadows-disabled.jpg"
+    },
+    {
+      "label": "hi-restored-native",
+      "editQuality": "Automatic",
+      "lightingStyle": "Realistic",
+      "GlobalShadows": true,
+      "outdoor": "0.569, 0.573, 0.58",
+      "time": 294.1875153700821,
+      "utcMs": 1795962151376,
+      "ambient": "0.322, 0.314, 0.298",
+      "fov": 70,
+      "prioritize": true,
+      "brightness": 2.0999999046325684,
+      "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "quality": "Level21",
+      "change": "Restore native shadow casters",
+      "medianLuma": [
+        163.32,
+        143.53,
+        150.32,
+        142.45
+      ],
+      "captureSha256": "b887dcd5b17bea4145b0fbf898d40f05feea27a5361e2cbf165fddb1201fffde"
+    }
+  ],
+  "freshJoin": {
+    "screenshots": [
+      {
+        "label": "a1-fresh-early",
+        "editQuality": "Automatic",
+        "lightingStyle": "Realistic",
+        "GlobalShadows": true,
+        "outdoor": "0.569, 0.573, 0.58",
+        "time": 1.329166740179062,
+        "utcMs": 1795962492720,
+        "ambient": "0.322, 0.314, 0.298",
+        "fov": 70,
+        "prioritize": true,
+        "brightness": 2.0999999046325684,
+        "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "quality": "Automatic",
+        "captureSha256": "56dc058e50b0c3453c1542fde2c43a9c1b4f7e246b2637d31a1f4ed8f4e92b02",
+        "medianLuma": [
+          209.36,
+          173.73,
+          171.02,
+          182.8
+        ]
+      },
+      {
+        "label": "a1-fresh-ready",
+        "editQuality": "Automatic",
+        "lightingStyle": "Realistic",
+        "GlobalShadows": true,
+        "outdoor": "0.569, 0.573, 0.58",
+        "time": 3.233333512675017,
+        "utcMs": 1795962497791,
+        "ambient": "0.322, 0.314, 0.298",
+        "fov": 70,
+        "prioritize": true,
+        "brightness": 2.0999999046325684,
+        "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "quality": "Automatic",
+        "captureSha256": "978ec2b4626f45f312bdbd04237d971ffc99fb5651e80e5ee5b25546a08b17c0",
+        "medianLuma": [
+          209.36,
+          173.73,
+          171.02,
+          182.8
+        ],
+        "capture": "baseline-automatic.jpg"
+      },
+      {
+        "label": "a1-fresh-level21",
+        "editQuality": "Automatic",
+        "lightingStyle": "Realistic",
+        "GlobalShadows": true,
+        "outdoor": "0.569, 0.573, 0.58",
+        "time": 7.45000039273873,
+        "utcMs": 1795962504119,
+        "ambient": "0.322, 0.314, 0.298",
+        "fov": 70,
+        "prioritize": true,
+        "brightness": 2.0999999046325684,
+        "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "quality": "Level21",
+        "captureSha256": "516ce79d5e8ac71eb64dc4cf6527bcbd2ca7bd502fc605484e06e450ee6163e0",
+        "medianLuma": [
+          163.82,
+          144.6,
+          152.32,
+          143.42
+        ]
+      },
+      {
+        "label": "a1-fresh-level21-settled",
+        "editQuality": "Automatic",
+        "lightingStyle": "Realistic",
+        "GlobalShadows": true,
+        "outdoor": "0.569, 0.573, 0.58",
+        "time": 15.358334145043045,
+        "utcMs": 1795962512150,
+        "ambient": "0.322, 0.314, 0.298",
+        "fov": 70,
+        "prioritize": true,
+        "brightness": 2.0999999046325684,
+        "pose": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "quality": "Level21",
+        "captureSha256": "d4967b6c25b73c3febc63a357d3277d234809eed4bdf98f710c558aa3c1bae41",
+        "medianLuma": [
+          163.32,
+          143.6,
+          150.32,
+          142.95
+        ],
+        "capture": "baseline-washout.jpg"
+      }
+    ],
+    "clientCount": 1,
+    "art": {
+      "P22_Room01_137_01": {
+        "render": "Automatic",
+        "shadow": true,
+        "position": "520, 28.8799991607666, -18",
+        "texture": "rbxassetid://137566399521495",
+        "mesh": "rbxassetid://115557680195189",
+        "size": "50.60000228881836, 0.7599983215332031, 62.600006103515625"
+      },
+      "P22_Room05_902_01": {
+        "render": "Automatic",
+        "shadow": true,
+        "position": "520.0005493164062, 8.33019733428955, -31.496183395385742",
+        "texture": "rbxassetid://97111038399275",
+        "mesh": "rbxassetid://111797956004040",
+        "size": "13.400430679321289, 7.960512161254883, 7.206462860107422"
+      },
+      "P22_Room05_924_01": {
+        "render": "Automatic",
+        "shadow": true,
+        "texture": "",
+        "position": "519.9786987304688, 19.19808006286621, -31.7030086517334",
+        "normal": "rbxassetid://125333023734324",
+        "map": "rbxassetid://140381627815114",
+        "mesh": "rbxassetid://83014602359245",
+        "size": "7.348048210144043, 6.551349639892578, 6.624477386474609"
+      },
+      "P22_Room05_910_01": {
+        "render": "Automatic",
+        "shadow": true,
+        "position": "520.0161743164062, 15.320005416870117, -31.05355453491211",
+        "texture": "rbxassetid://131940688313537",
+        "mesh": "rbxassetid://136579906120023",
+        "size": "6.615670204162598, 13.740028381347656, 6.40800666809082"
+      },
+      "P22_Room05_911_01": {
+        "render": "Automatic",
+        "shadow": true,
+        "position": "519.9998168945312, 16.43646240234375, -28.14492416381836",
+        "texture": "rbxassetid://131940688313537",
+        "mesh": "rbxassetid://112213248815801",
+        "size": "2.0406525135040283, 2.7729930877685547, 1.8368091583251953"
+      }
+    },
+    "version": "0.748.0.7481526",
+    "receipt": {
+      "Visible": {
+        "globalShadow": true,
+        "loaded": false,
+        "scriptElapsed": 0.010828541664523073,
+        "time": 0.0833333358168602,
+        "utcMs": 1795962490124,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "0, 0.390434444, -4.51195717, 1, 0, -0, -0, 0.707106829, 0.707106829, 0, -0.707106829, 0.707106829",
+        "count": 1379,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "1, 1",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "RepresentativeAssetsSettled": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 1.0034344166633673,
+        "time": 0.5291666947305202,
+        "utcMs": 1795962491116,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "797, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "Time4": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 5.097341458327719,
+        "time": 1.7041667648591101,
+        "utcMs": 1795962495210,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "1081, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "Time2": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 1.037127124989638,
+        "time": 0.5791666973382235,
+        "utcMs": 1795962491150,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "797, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "Time5": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 7.757608499989146,
+        "time": 3.3166668503545225,
+        "utcMs": 1795962497871,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "1081, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "AssetPreloads": {
+        "rbxassetid://83014602359245": "Success",
+        "rbxassetid://111747031021921": "Success",
+        "rbxassetid://131940688313537": "Success",
+        "rbxassetid://111711820863192": "Success",
+        "rbxassetid://97488158099796": "Success",
+        "rbxassetid://136579906120023": "Success",
+        "rbxassetid://129269854495485": "Success",
+        "rbxassetid://112213248815801": "Success",
+        "rbxassetid://97111038399275": "Success",
+        "rbxassetid://137566399521495": "Success",
+        "rbxassetid://115557680195189": "Success",
+        "rbxassetid://111797956004040": "Success"
+      },
+      "Time3": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 3.3482654166582506,
+        "time": 1.4208334125578403,
+        "utcMs": 1795962493461,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "797, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "HideHud": true,
+      "Time6": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 12.212645916661131,
+        "time": 7.133333703968674,
+        "utcMs": 1795962502326,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "1081, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "Time1": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 0.8357078333356185,
+        "time": 0.37916668597608805,
+        "utcMs": 1795962490949,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "1, 1",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      },
+      "Time7": {
+        "globalShadow": true,
+        "loaded": true,
+        "scriptElapsed": 20.037749583323603,
+        "time": 13.487500712741166,
+        "utcMs": 1795962510151,
+        "brightness": 2.0999999046325684,
+        "specular": 0.3499999940395355,
+        "diffuse": 0.5,
+        "effects": 0,
+        "outdoor": "0.569, 0.573, 0.58",
+        "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+        "count": 2432,
+        "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+        "viewport": "1081, 653",
+        "ambient": "0.322, 0.314, 0.298",
+        "style": "Realistic",
+        "priority": true
+      }
+    }
+  }
+}

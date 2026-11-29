@@ -1,0 +1,293 @@
+{
+  "studioVersion": "0.748.0.7481526",
+  "studioDocument": "tests.rbxlx",
+  "host": "macOS 27.2.1 arm64",
+  "localSourceCommit": "44d7595989903216be93b9e2543450af976f8cae",
+  "githubSourceCommit": "80393bdf59a4ec53882b1b31ef6896329eaf4b50",
+  "sourceTree": "47a4ef6fa2eb3304b8c3da36834b400b387c75c5",
+  "builds": {
+    "build/game.rbxlx": "795f96a3b244bd89031d3337ad9f554dee352ef762d3e9af3d96a618c12576d8",
+    "build/tests.rbxlx": "86e59d99cf946774c8e266ec356865a3b8f89eb6e6ecb26568207893b6e30931"
+  },
+  "deploy": "Existing local Studio Edit document with the exact Rojo-built native LobbyLighting model and checked client spec and metadata source. Original P22 native lobby art retained.",
+  "settings": "One actual Studio Play client. Temporary fixed-camera photography LocalScript and disabled ScreenGuis from initial rendering. Saved renderer quality was Automatic, then deliberately set to Level21 in the Client context after successful representative loads.",
+  "sampleOrder": [
+    "left cheek",
+    "under right brow",
+    "under chin",
+    "gallery portrait edge"
+  ],
+  "measurement": "Same 7 by 7 sRGB luma method as baseline-rendering.json. Early frame aspect differs while Studio finishes opening the viewport. Early face positions are projected from center using width ratio 1787/1318 and have no gallery sample in the table.",
+  "frames": [
+    {
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "time": 1.337500074878335,
+      "utcMs": 1795962710609,
+      "viewport": "797, 653",
+      "loaded": true,
+      "quality": "Automatic",
+      "label": "fresh-early",
+      "captureSha256": "6a2a9d0c330090dd502bffff5599a563d9e080fe1532375d4b2b8a1a409e1173",
+      "capturePixels": [
+        1318,
+        1080
+      ],
+      "capture": "candidate-early.jpg",
+      "medianLuma": [
+        210.36,
+        174.1,
+        171.02
+      ]
+    },
+    {
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "time": 2.1583334542810917,
+      "utcMs": 1795962714575,
+      "viewport": "1081, 653",
+      "quality": "Automatic",
+      "loaded": true,
+      "label": "fresh-ready",
+      "captureSha256": "2f7ebacb18755bd7071fceec3ca3441a3965e88b138532ef7727d2031e7ffe15",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "medianLuma": [
+        209.36,
+        173.73,
+        171.02,
+        182.8
+      ]
+    },
+    {
+      "loaded": true,
+      "keyShadows": true,
+      "utcMs": 1795962725361,
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "time": 9.33333382057026,
+      "fov": 70,
+      "artCount": 2432,
+      "keyEnabled": true,
+      "viewport": "1081, 653",
+      "quality": "Level21",
+      "label": "fresh-challenge-Level21",
+      "captureSha256": "f8565d75c0c6b307159ecc7b0db6ad5b108b7a61bf782fd80384cc5eaf4349a0",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "medianLuma": [
+        194.65,
+        153.32,
+        152.82,
+        143.17
+      ]
+    },
+    {
+      "loaded": true,
+      "time": 15.675000817980617,
+      "phase": "Lobby",
+      "viewport": "1081, 653",
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "keyShadows": true,
+      "utcMs": 1795962731809,
+      "artCount": 2432,
+      "fov": 70,
+      "keyEnabled": true,
+      "quality": "Level21",
+      "label": "fresh-settled-Level21",
+      "captureSha256": "77ff320b3a4136dcc99fc8c5286aabf3aad358c3015d8c472b1ae566f06fb623",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "capture": "candidate-settled.jpg",
+      "medianLuma": [
+        194.44,
+        152.32,
+        150.32,
+        142.45
+      ]
+    },
+    {
+      "camera": "524, 5.0999999, 0, 0.99203372, 0.0267498773, 0.123099647, 0, 0.97719425, -0.212346897, -0.125972539, 0.210655287, 0.969409704",
+      "time": 41.83333551604301,
+      "fov": 45,
+      "utcMs": 1795962758024,
+      "quality": "Level21",
+      "label": "bust-close",
+      "captureSha256": "cbf0c29b477c8f7deec7316c0d5efc44e2bb640dfdd05b748c8bc97386d671b8",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "capture": "candidate-close.jpg"
+    },
+    {
+      "camera": "552, 5, -30, 0.0333148278, -0.164218977, -0.985861123, -0, 0.98640871, -0.164310187, 0.999444902, 0.00547396578, 0.0328620374",
+      "time": 62.63333660084754,
+      "fov": 61,
+      "utcMs": 1795962778824,
+      "quality": "Level21",
+      "label": "gallery",
+      "captureSha256": "8607af78dd9f2a350c90f73ea9c3d682561b315dc4c05909728b1b1aff47f0de",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "capture": "candidate-gallery.jpg"
+    },
+    {
+      "camera": "522, 4, -2, -0.986393869, 0.0174681172, 0.163468316, 0, 0.99433893, -0.106254421, -0.164398968, -0.104808711, -0.980809927",
+      "time": 64.05000334139913,
+      "fov": 65,
+      "utcMs": 1795962780240,
+      "quality": "Level21",
+      "label": "pedestal",
+      "captureSha256": "b641881375d14e4e14ea7ba9a5e8f2a37a922930b79f274a4ce46f2c62685a70",
+      "capturePixels": [
+        1787,
+        1080
+      ],
+      "capture": "candidate-pedestal.jpg"
+    }
+  ],
+  "soloPhotographyRun": {
+    "note": "The capture-only LocalScript hid ScreenGuis during smoke. Four UI fixture cases failed in this diagnostic, separate from the clean replay run.",
+    "server": {
+      "report": {
+        "errors": 0,
+        "skipped": 0,
+        "passed": 224,
+        "clientCount": 1,
+        "environment": "Studio",
+        "seed": 1,
+        "suite": "P01-server",
+        "failed": 0,
+        "discovered": 224
+      },
+      "version": "0.748.0.7481526",
+      "startup": {
+        "status": "first-client-arrived",
+        "clientCount": 1,
+        "budgetSeconds": 60,
+        "elapsedSeconds": 2.120832505170256e-05
+      },
+      "players": 1
+    },
+    "client": {
+      "reported": {
+        "errors": 4,
+        "skipped": 0,
+        "passed": 21,
+        "userId": 2227341845,
+        "environment": "Studio",
+        "seed": 1,
+        "suite": "P01-client",
+        "failed": 4,
+        "discovered": 25
+      },
+      "localPlayer": 2227341845,
+      "version": "0.748.0.7481526",
+      "errors": [
+        "ReplicatedStorage.ClientSpecs.GroundAimGui.spec:166: ReplicatedStorage.ClientSpecs.GroundAimGui.spec:149: Scatter did not keep the compact HUD",
+        "ReplicatedStorage.ClientSpecs.GroundAimGui.spec:803: ReplicatedStorage.ClientSpecs.GroundAimGui.spec:654: PlayerList visibility did not follow Ground input mode",
+        "ReplicatedStorage.ClientSpecs.OperatorControlLayout.spec:122: ReplicatedStorage.ClientSpecs.OperatorControlLayout.spec:70: native GUI registry cannot reach Recenter center",
+        "ReplicatedStorage.ClientSpecs.PointerGui.spec:230: ReplicatedStorage.ClientSpecs.PointerGui.spec:72: native hit test missed PointerNormalGui at 114, 264 (size 180, 48, viewport 1081, 653, inset 0, 58)"
+      ],
+      "art": {
+        "1": {
+          "cf": "584.218018, 9.10000038, -39.0000076, -1, 0, 0, 0, 1, 0, 0, 0, -1",
+          "pos": "584.218017578125, 9.100000381469727, -39.00000762939453",
+          "texture": "rbxassetid://105314252767417"
+        },
+        "2": {
+          "cf": "574.200012, 9.10000038, -9.78200912, 0, 1, 0, 1, 0, 0, 0, 0, -1",
+          "pos": "574.2000122070312, 9.100000381469727, -9.78200912475586",
+          "texture": "rbxassetid://80363010663600"
+        },
+        "3": {
+          "cf": "555.399963, 9.10000038, -48.2180061, -1, 0, 0, 0, 1, 0, 0, 0, -1",
+          "pos": "555.3999633789062, 9.100000381469727, -48.2180061340332",
+          "texture": "rbxassetid://136855674354422"
+        },
+        "4": {
+          "cf": "584.218018, 9.10000038, -20.6000118, -1.00000024, 0, 0, 0, -1.1920929e-07, -1.00000012, -0, -1.00000012, -1.1920929e-07",
+          "pos": "584.218017578125, 9.100000381469727, -20.600011825561523",
+          "texture": "rbxassetid://111747031021921"
+        },
+        "5": {
+          "cf": "574.5, 9.10000038, -48.2180061, -1, 0, 0, 0, 1, 0, 0, 0, -1",
+          "pos": "574.5, 9.100000381469727, -48.2180061340332",
+          "texture": "rbxassetid://87378239580163"
+        },
+        "6": {
+          "cf": "555.900024, 9.10000038, -9.78200626, 0, 1, 0, 1, 0, 0, 0, 0, -1",
+          "pos": "555.9000244140625, 9.100000381469727, -9.78200626373291",
+          "texture": "rbxassetid://104678368112021"
+        }
+      },
+      "pedestal": "520, 1.72000003, 10.4499998, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "quality": "Level21"
+    }
+  },
+  "startupObservation": {
+    "Visible": {
+      "globalShadow": true,
+      "loaded": false,
+      "scriptElapsed": 0.01196308333601337,
+      "time": 0.10000000521540642,
+      "utcMs": 1795962708587,
+      "brightness": 2.0999999046325684,
+      "specular": 0.3499999940395355,
+      "diffuse": 0.5,
+      "keyShadows": true,
+      "keyEnabled": true,
+      "effects": 0,
+      "outdoor": "0.569, 0.573, 0.58",
+      "camera": "0, 0.390434444, -4.51195717, 1, 0, -0, -0, 0.707106829, 0.707106829, 0, -0.707106829, 0.707106829",
+      "count": 1359,
+      "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+      "viewport": "1, 1",
+      "ambient": "0.322, 0.314, 0.298",
+      "style": "Realistic",
+      "priority": true
+    },
+    "RepresentativeAssetsSettled": {
+      "globalShadow": true,
+      "loaded": true,
+      "scriptElapsed": 0.9888170833437471,
+      "time": 0.4458333598449826,
+      "utcMs": 1795962709564,
+      "brightness": 2.0999999046325684,
+      "specular": 0.3499999940395355,
+      "diffuse": 0.5,
+      "keyShadows": true,
+      "keyEnabled": true,
+      "effects": 0,
+      "outdoor": "0.569, 0.573, 0.58",
+      "camera": "520, 7.69999981, 12, 1, 0, -0, -0, 0.99955368, -0.0298717245, 0, 0.0298717245, 0.99955368",
+      "count": 2432,
+      "sunlight": "-0.7381197214126587, 0.5977174639701843, 0.3129107356071472",
+      "viewport": "797, 653",
+      "ambient": "0.322, 0.314, 0.298",
+      "style": "Realistic",
+      "priority": true
+    },
+    "AssetPreloads": {
+      "rbxassetid://83014602359245": "Success",
+      "rbxassetid://111747031021921": "Success",
+      "rbxassetid://131940688313537": "Success",
+      "rbxassetid://111711820863192": "Success",
+      "rbxassetid://97488158099796": "Success",
+      "rbxassetid://136579906120023": "Success",
+      "rbxassetid://129269854495485": "Success",
+      "rbxassetid://112213248815801": "Success",
+      "rbxassetid://97111038399275": "Success",
+      "rbxassetid://137566399521495": "Success",
+      "rbxassetid://115557680195189": "Success",
+      "rbxassetid://111797956004040": "Success"
+    },
+    "HideHud": true
+  }
+}

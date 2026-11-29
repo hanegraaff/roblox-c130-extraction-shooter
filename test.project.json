@@ -122,6 +122,9 @@
             },
             "LobbyArt": {
               "$path": "assets/imports/lobby-interior/LobbyArt.rbxm"
+            },
+            "LobbyLighting": {
+              "$path": "assets/imports/lobby-interior/LobbyLighting.model.json"
             }
           }
         }

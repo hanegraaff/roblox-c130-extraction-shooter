@@ -1,6 +1,6 @@
 # Waiting lobby import
 
-The player first appears facing a stone bust between the theater and gallery. Turn around to find the red **Deploy Now** button. This folder supplies the native lobby artwork and the collision model. Both appear under **Workspace → World → Battlefield → LobbyStation**. To move a doorway, check that its visible frame and its walkable opening still line up. To move the pedestal, check its art, body collider and prompt attachment together. [Art assembly](LobbyArt.rbxm) · [Collision model](LobbyCollision.model.json)
+The player first appears facing a stone bust between the theater and gallery. Turn around to find the red **Deploy Now** button. This folder supplies the native lobby art, collision and bust lighting under **Workspace → World → Battlefield → LobbyStation**. To move a doorway, check that its visible frame and its walkable opening still line up. To move the pedestal, check its art, body collider and prompt attachment together. [Art assembly](LobbyArt.rbxm) · [Collision model](LobbyCollision.model.json) · [Bust light](LobbyLighting.model.json)
 
 <a name="approved-source-and-placement"></a>
 
@@ -14,6 +14,7 @@ The player first appears facing a stone bust between the theater and gallery. Tu
 | [Bust GLB at `62cd82c`](../../exports/lobby-bust/lobby-bust.glb) | `842661e46702b8730fc334026941069bb1c34341a74fb3fcb280aaff1ee7ad90` |
 | [Native lobby model](LobbyArt.rbxm) | `9b4e2fbf9a3c84b3c4ea6459b6f20b655f371f6b4cd6537d63556a5ecdb8932c` |
 | [Native collision and pedestal](LobbyCollision.model.json) | `1efba3f5d954a4995e223645b493176790771a7c67b11e53b1f129b6e447b26c` |
+| [Native bust light](LobbyLighting.model.json) | `db1bc61e9f1fa7ace90a97c21c4859c1185053c4c9f03675bbaffcb4be729ef5` |
 
 The room layout comes from the approved Blender assembly at `ec43139`. The current canvases show the original photographs for portraits 1 and 5 and the approved oil renditions for 2, 3, 4, and 6. All four oils are upright 1,086 × 1,448 PNGs on 7.65 × 10.20-stud canvases. The GLB includes one 34-part bust around the foot pivot at Blender `(0, 31.5, 2.65)`. The current reimport checks that room baseline as well as the pedestal. [Current Blender reimport](../../../docs/evidence/p36/blender-reimport.json) · [P22 portrait comparison](../../../docs/evidence/p22/blender-oil-comparison.jpg)
 
@@ -32,11 +33,17 @@ python3 scripts/verify.py
 
 Staging validates the lobby manifest hashes and catalog-bound pedestal dimensions, then embeds the exact four PNGs referenced by the GLB. It writes 14 GLBs and `import-index.json` under ignored `build/lobby-import/`. The index binds batch hashes to the source and lists part names, materials and transforms. The room batches preserve 2,432 mesh placements and 411,534 triangles. The 22-piece pilot contains portrait 4, its stretcher and frame. The canvas center is Roblox `(584.218, 9.1, −20.6)`, and its narrow dimension is along Roblox X. [Staging tool](../../../scripts/lobby_interior/stage_import.py) · [Native configuration tool](../../../scripts/lobby_interior/native_config.py)
 
-Both Rojo builds read the engine-native `LobbyArt.rbxm`. The host artifact check compares mesh identities and native data with the archived original capture, checks the six canvas bindings and screen, and checks that both builds carry the same art and collision. Keep a single `LobbyStation` declaration in each Rojo project. Adding the station to the base `Battlefield.model.json` as well creates a duplicate during the Rojo 7.7.1 build. [Artifact checks](../../../scripts/inspect_build.py)
+Both Rojo builds read the engine-native `LobbyArt.rbxm`. The host artifact check compares mesh identities and native data with the archived original capture, checks the six canvas bindings and screen, and verifies the authored collision and bust light in both builds. Keep a single `LobbyStation` declaration in each Rojo project. Adding the station to the base `Battlefield.model.json` as well creates a duplicate during the Rojo 7.7.1 build. [Artifact checks](../../../scripts/inspect_build.py)
 
 During lobby import testing, Rojo live sync created the 2,432 visual instances in the local test document with empty `MeshId` and zero `MeshSize`. The generated place files still serialized their expected IDs and native sizes. For native art acceptance, open the built place directly or use the documented native archive mount in the local test document. Confirm loaded mesh IDs and sizes in Studio before Play. [Lobby validation and source record](../../../plans/22-integrate-lobby.md#completion-record)
 
 The collision recipe generates three floor sections and separate walls, thresholds, ceiling, and furnishing colliders. The anchored visual meshes leave physical contact to those colliders. The test build also exposes collision at `ServerStorage.Tests.Fixtures.LobbyCollision` for isolated Workspace tests. [Lobby geometry specs](../../../tests/studio/specs-server/LobbyGeometry.spec.luau) · [Studio acceptance procedures](../../../docs/testing.md#verify-the-p22-waiting-lobby)
+
+## Bust lighting
+
+With the high-quality room shadows active, the hall blocks the directional sunlight that defines the bust's face and shirt. The native `BustKey` spotlight follows the approach of the Blender room's high side key. Its front-facing mount sits at `(513, 22, −23)` and aims at `(520, 14, −30)`. The light has a 60° cone, a 22-stud range, brightness `0.7`, a warm tint of RGB `(255, 246, 234)` and shadow casting enabled so the bust retains its own shadows. The six gallery canvases and the Deploy Now pedestal sit beyond its range. [Blender room lighting](../../../scripts/lobby_interior/rooms.py) · [Rendering diagnosis](../../../plans/37-lobby-bust-shading.md#completion-record)
+
+Tune the spotlight in `LobbyLighting.model.json`. Its invisible, anchored mount has shadow casting, collision, touch and queries disabled. Aim at the face and upper shirt, then compare the brow, chin and collar at the spawn and from up close. Update the asset manifest SHA-256 and any revised tuning values asserted by the client spec. Regenerate the test source fingerprint with `python3 scripts/p17_harness.py --write`, then run `python3 scripts/verify.py` and the Studio rendering checks. [Light model](LobbyLighting.model.json) · [Asset manifest](../../manifest.json) · [Client lobby art spec](../../../tests/studio/specs-client/LobbyArt.spec.luau) · [Studio rendering procedure](../../../docs/testing.md#verify-the-lobby-bust-lighting)
 
 ## Deploy Now pedestal
 

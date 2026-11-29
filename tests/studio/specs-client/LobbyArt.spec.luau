@@ -1,5 +1,6 @@
 --!strict
 -- P22 A2/A4, R24: exercise mounted native meshes in an ordinary Studio client.
+-- P37 A2, R33: check the localized bust key before and after material preload.
 -- Processed SurfaceAppearance textures are reviewed in the viewport. The host
 -- gate verifies their actual serialized bindings.
 local ContentProvider = game:GetService("ContentProvider")
@@ -125,4 +126,80 @@ return function()
             preloadMountedParts(content)
         end
     )
+
+    test("P37 bust retains its directional key through native texture loading", function()
+        local art = mountedArt()
+        local station = assert(art.Parent, "native lobby was removed")
+        local lighting = station:FindFirstChild("LobbyLighting")
+        assert(lighting and lighting:IsA("Folder"), "missing mapped lobby lighting")
+        local mount = lighting:FindFirstChild("BustKeyMount")
+        assert(mount and mount:IsA("Part") and #lighting:GetChildren() == 1, "expected one key mount")
+        assert(
+            mount.Anchored
+                and mount.Transparency == 1
+                and not mount.CastShadow
+                and not mount.CanCollide
+                and not mount.CanTouch
+                and not mount.CanQuery,
+            "the key mount must be invisible and cannot affect cover or navigation"
+        )
+        local key = mount:FindFirstChild("BustKey")
+        assert(key and key:IsA("SpotLight") and #mount:GetChildren() == 1, "expected one directional key")
+        local face = art:FindFirstChild("P22_Room05_910_01")
+        local shirt = art:FindFirstChild("P22_Room05_902_01")
+        local soffit = art:FindFirstChild("P22_Room01_137_01")
+        assert(face and face:IsA("MeshPart") and shirt and shirt:IsA("MeshPart"), "missing bust surfaces")
+        assert(
+            soffit and soffit:IsA("MeshPart") and soffit.CastShadow,
+            "main ceiling must still cast shadows"
+        )
+
+        local function checkKey()
+            assert(
+                key.Parent == mount and mount.Parent == lighting and lighting.Parent == station,
+                "key left the protected lobby"
+            )
+            assert(
+                key.Enabled and key.Shadows and key.Face == Enum.NormalId.Front,
+                "key lost directional lighting"
+            )
+            assert(
+                math.abs(key.Brightness - 0.7) < 0.001 and key.Angle == 60 and key.Range == 22,
+                "key intensity or coverage changed"
+            )
+            assert(key.Color == Color3.fromRGB(255, 246, 234), "key tint changed")
+            local coneLimit = math.cos(math.rad(key.Angle / 2))
+            for _, target in { face, shirt } do
+                local offset = target.Position - mount.Position
+                assert(
+                    offset.Magnitude < key.Range and mount.CFrame.LookVector:Dot(offset.Unit) > coneLimit,
+                    "key misses " .. target.Name
+                )
+                assert(
+                    target.CastShadow and target:GetAttribute("LobbyArtRole") == "Bust",
+                    "missing self-shadowing bust surface " .. target.Name
+                )
+            end
+            for _, part in art:GetChildren() do
+                if part:IsA("MeshPart") and part:GetAttribute("LobbyArtRole") == "Portrait" then
+                    assert(
+                        (part.Position - mount.Position).Magnitude > key.Range,
+                        "key reached a gallery canvas"
+                    )
+                end
+            end
+            local collision = assert(station:FindFirstChild("LobbyCollision"), "missing lobby collision")
+            local pedestal = collision:FindFirstChild("DeployPedestal")
+            assert(
+                pedestal
+                    and pedestal:IsA("BasePart")
+                    and (pedestal.Position - mount.Position).Magnitude > key.Range,
+                "missing deploy pedestal or pedestal lies in the key's range"
+            )
+        end
+
+        checkKey()
+        preloadMountedParts({ face, shirt })
+        checkKey()
+    end)
 end
