@@ -118,11 +118,11 @@
     "wall_sign": {
       "face": "P36_DeploySignFace",
       "text": "Deploy Now",
-      "arrow": "←",
+      "arrow": "↓",
       "arrow_direction_blender": [
-        1,
         0,
-        0
+        0,
+        -1
       ],
       "letter_mesh": "P36_DeploySignText | raised letters",
       "arrow_mesh": "P36_DeploySignArrow",
@@ -286,14 +286,14 @@
         "name": "P36_DeploySignFrame",
         "shape": "Block",
         "center_blender": [
-          -4.85,
+          0,
           -12.55,
-          4.48
+          6.3
         ],
         "size_studs": [
-          5.2,
+          5.26,
           0.35,
-          1.53
+          2.49
         ],
         "finish": "SatinBrass",
         "srgb": "b38b49",
@@ -303,14 +303,14 @@
         "name": "P36_DeploySignFace",
         "shape": "Block",
         "center_blender": [
-          -4.85,
+          0,
           -12.35,
-          4.48
+          6.3
         ],
         "size_studs": [
-          5.02,
+          5.08,
           0.08,
-          1.36
+          2.32
         ],
         "finish": "DarkEnamel",
         "srgb": "1d3035",

@@ -188,6 +188,22 @@ def deploy_pedestal(layout):
         if row["name"] == layout["wall_sign"]["face"]:
             sign = layout["wall_sign"]
             ink = [int(sign["ink_srgb"][i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            labels = []
+            for name, text, vertical, width, height in (
+                ("Legend", sign["text"], .31, .91, .49),
+                ("Arrow", sign["arrow"], .75, .50, .42),
+            ):
+                labels.append({
+                    "Name": name,
+                    "ClassName": "TextLabel",
+                    "Properties": {
+                        "BackgroundTransparency": 1, "Font": "GothamBold",
+                        "AnchorPoint": [0.5, 0.5],
+                        "Position": {"UDim2": [[0.5, 0], [vertical, 0]]},
+                        "Size": {"UDim2": [[width, 0], [height, 0]]},
+                        "TextScaled": True, "TextColor3": ink, "Text": text,
+                    },
+                })
             visual["Children"] = [{
                 "Name": "DeploySign",
                 "ClassName": "SurfaceGui",
@@ -195,18 +211,7 @@ def deploy_pedestal(layout):
                     "Face": "Front", "SizingMode": "PixelsPerStud",
                     "PixelsPerStud": 72, "LightInfluence": 0.2, "MaxDistance": 85,
                 },
-                "Children": [{
-                    "Name": "Legend",
-                    "ClassName": "TextLabel",
-                    "Properties": {
-                        "BackgroundTransparency": 1, "Font": "GothamBold",
-                        "AnchorPoint": [0.5, 0.5],
-                        "Position": {"UDim2": [[0.5, 0], [0.5, 0]]},
-                        "Size": {"UDim2": [[0.91, 0], [0.78, 0]]},
-                        "TextScaled": True, "TextColor3": ink,
-                        "Text": f"{sign['arrow']}  {sign['text']}",
-                    },
-                }],
+                "Children": labels,
             }]
         visuals.append(visual)
     collider["Children"] = [anchor, folder("DeployPedestalArt", visuals)]

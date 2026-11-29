@@ -26,8 +26,8 @@ PIECES = (
     ("Stem", "Cylinder", (0, 0, 3.76), (.91, .91, .18), "SignalRed"),
     ("Cap", "Cylinder", (0, 0, 3.94), (1.91, 1.91, .22), "SignalRed"),
     ("Crown", "Ball", (0, 0, 4.03), (1.91, 1.91, .42), "SignalRed"),
-    ("SignFrame", "Block", (-4.85, -2.1, 4.48), (5.2, .35, 1.53), "SatinBrass"),
-    ("SignFace", "Block", (-4.85, -1.9, 4.48), (5.02, .08, 1.36), "DarkEnamel"),
+    ("SignFrame", "Block", (0, -2.1, 6.30), (5.26, .35, 2.49), "SatinBrass"),
+    ("SignFace", "Block", (0, -1.9, 6.30), (5.08, .08, 2.32), "DarkEnamel"),
 )
 
 
@@ -38,8 +38,8 @@ def layout():
         "front_blender": [0, 1, 0],
         "anchor_blender": [0, ORIGIN[1] + .72, 4.32],
         "wall_sign": {
-            "face": SIGN_FACE, "text": SIGN_TEXT, "arrow": "←",
-            "arrow_direction_blender": [1, 0, 0],
+            "face": SIGN_FACE, "text": SIGN_TEXT, "arrow": "↓",
+            "arrow_direction_blender": [0, 0, -1],
             "letter_mesh": SIGN_LETTERS, "arrow_mesh": SIGN_ARROW, "ink_srgb": "fff0cd",
         },
         "pieces": [
@@ -88,17 +88,16 @@ def build_blender():
         a.attach(row["name"], mesh, row["center_blender"])
 
     a.mat(SIGN_INK, layout()["wall_sign"]["ink_srgb"], .38)
-    letters = a.textmesh(PREFIX + "SignText", SIGN_TEXT, (-5.29, -12.29, 4.48), .74, SIGN_INK, 3.52, math.pi)
+    letters = a.textmesh(PREFIX + "SignText", SIGN_TEXT, (0, -12.29, 6.76), .98, SIGN_INK, 4.55, math.pi)
     for vertex in letters.data.vertices:
         for axis, scale in enumerate(letters.scale):
             vertex.co[axis] *= scale
     letters.scale = (1, 1, 1)
-    # The board sits to the viewer's right of the pedestal. In Blender, its
-    # room-facing side reads +X as screen-left, toward the red cap.
+    # Rotate the outline down toward the red cap and face the mesh into the room.
     outline = ((.40, 0), (.04, .29), (.04, .12), (-.38, .12),
                (-.38, -.12), (.04, -.12), (.04, -.29))
-    vertices = [(x, 0, z) for x, z in reversed(outline)]
+    vertices = [(z, 0, -x) for x, z in reversed(outline)]
     arrow = bpy.data.meshes.new(SIGN_ARROW)
     arrow.from_pydata(vertices, [], [tuple(range(len(vertices)))])
     arrow.materials.append(a.materials[SIGN_INK])
-    a.attach(SIGN_ARROW, arrow, (-3.03, -12.30, 4.48))
+    a.attach(SIGN_ARROW, arrow, (0, -12.30, 5.75))

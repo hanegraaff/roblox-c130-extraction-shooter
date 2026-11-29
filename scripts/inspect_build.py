@@ -409,7 +409,7 @@ def check_authored_geometry(path: Path) -> int:
             actual = numeric_property(item, "CoordinateFrame", "CFrame", CFRAME_COMPONENTS, full)
             if any(abs(a - b) > 1e-4 for a, b in zip(actual, source["Properties"]["CFrame"])):
                 raise RuntimeError(f"Deploy pedestal attachment reconstruction mismatch: {full}")
-        if full.endswith("/P36_DeploySignFace/DeploySign/Legend"):
+        if full.endswith(("/P36_DeploySignFace/DeploySign/Legend", "/P36_DeploySignFace/DeploySign/Arrow")):
             if item.findtext("Properties/string[@name='Text']") != source["Properties"]["Text"]:
                 raise RuntimeError(f"Deploy wall sign text or arrow reconstruction mismatch: {full}")
         if source["ClassName"] == "SurfaceAppearance":

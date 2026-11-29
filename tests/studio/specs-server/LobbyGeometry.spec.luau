@@ -243,9 +243,10 @@ return function()
             assert(sign and sign:IsA("BasePart") and not sign.CanCollide, "missing wall sign face")
             assert(
                 sign.CFrame.LookVector == -Vector3.zAxis
-                    and sign.Position.X < cap.Position.X
+                    and math.abs(sign.Position.X - cap.Position.X) < 0.001
+                    and sign.Position.Y - sign.Size.Y / 2 > cap.Position.Y + cap.Size.X / 2
                     and sign.Position.Z > cap.Position.Z,
-                "left-pointing wall sign must face the room beside the cap"
+                "wall sign must face the room directly above the cap"
             )
             local surface = sign:FindFirstChild("DeploySign")
             assert(
@@ -253,9 +254,14 @@ return function()
                 "wrong sign surface"
             )
             local legend = surface:FindFirstChild("Legend")
+            assert(legend and legend:IsA("TextLabel") and legend.Text == "Deploy Now", "wrong sign text")
+            local arrow = surface:FindFirstChild("Arrow")
             assert(
-                legend and legend:IsA("TextLabel") and legend.Text == "←  Deploy Now",
-                "wrong sign text or arrow"
+                arrow
+                    and arrow:IsA("TextLabel")
+                    and arrow.Text == "↓"
+                    and arrow.Position.Y.Scale > legend.Position.Y.Scale,
+                "wall sign needs a downward arrow beneath its label"
             )
 
             local rays = rayParams(collision)

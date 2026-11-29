@@ -2975,7 +2975,7 @@
       "local_path": "assets/blender/lobby-interior/waiting-lobby.blend",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "9f8bb764939970f8969053380cbe5712758d47bbf780e6d496535a5e8510c042"
+      "sha256": "cc51db4d870b632a778d17645a8a535c6b181c1b464ac0c1ba78166a53f3a035"
     },
     {
       "id": "waiting-lobby-assembly",
@@ -2986,7 +2986,7 @@
       "local_path": "assets/exports/lobby-interior/waiting-lobby.glb",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "6f6cb6afd43c901c7780f065ea000c5fb897ba73710feb76002974fade34eb0a"
+      "sha256": "0a8d13a81792af61d12d083e12c1f5122a8bbed1128282ad0a92531beed0a62c"
     },
     {
       "id": "waiting-lobby-placement",
@@ -2997,7 +2997,7 @@
       "local_path": "assets/blender/lobby-interior/assembly.json",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "8410209ff3c5355a0b7acf63eb5978f293ae85f3400b317a67f008f4dfaae706"
+      "sha256": "c2232736a26c6c968b14b9c73e5f54ccbc29dd1c118017acb48b9230e8fbe301"
     },
     {
       "id": "waiting-lobby-screen",
@@ -3019,7 +3019,7 @@
       "local_path": "assets/imports/lobby-interior/LobbyCollision.model.json",
       "roblox_asset_id": null,
       "upload_owner": null,
-      "sha256": "a1f12eb9a502c35198398aa4653802ac8e9dd57f2e61d32f45ea02e654507079"
+      "sha256": "28bb23f25eff4d1d36cb69d5f7624b494e96fd15cb3f2838d1374ebc99e6b80b"
     },
     {
       "id": "waiting-lobby-studio-archive",
