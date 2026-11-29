@@ -18,6 +18,7 @@ from lobby_interior.stage_import import approved_inputs, decode_glb, digest, emb
 ROOT = Path(__file__).resolve().parent.parent
 LOBBY_STATION = "Workspace/World/Battlefield/LobbyStation"
 LOBBY_ART = f"{LOBBY_STATION}/LobbyArt"
+LOBBY_KEY_MOUNT = f"{LOBBY_STATION}/LobbyLighting/BustKeyMount"
 LOBBY_ART_SOURCE = LOBBY_COLLISION.with_name("LobbyArt.rbxm")
 LOBBY_ART_ARCHIVE = LOBBY_COLLISION.with_name("LobbyArt.import.rbxm")
 LOBBY_ART_RECEIPT = ROOT / "docs/evidence/p22/upload-operations.json"
@@ -400,7 +401,27 @@ def check_authored_geometry(path: Path) -> int:
                     "Properties/token[@name='Material']"
                 ) != material or float(item.findtext("Properties/float[@name='Transparency']", "1")) != 0:
                     raise RuntimeError(f"Deploy pedestal finish reconstruction mismatch: {full}")
+            if full == LOBBY_KEY_MOUNT and (
+                item.findtext("Properties/bool[@name='CastShadow']") != "false"
+                or item.findtext("Properties/float[@name='Transparency']") != "1"
+            ):
+                raise RuntimeError(f"Lobby bust key mount must be invisible and cast no shadow: {full}")
             count += 1
+        if full == f"{LOBBY_KEY_MOUNT}/BustKey":
+            properties = source["Properties"]
+            color = numeric_property(item, "Color3", "Color", ("R", "G", "B"), full)
+            if any(abs(actual - expected) > 1e-5 for actual, expected in zip(color, properties["Color"])):
+                raise RuntimeError(f"Lobby bust key tint reconstruction mismatch: {full}")
+            for name in ("Angle", "Brightness", "Range"):
+                actual = float(item.findtext(f"Properties/float[@name='{name}']", "nan"))
+                if not math.isclose(actual, properties[name], abs_tol=1e-5):
+                    raise RuntimeError(f"Lobby bust key {name} reconstruction mismatch: {full}")
+            if (
+                item.findtext("Properties/bool[@name='Enabled']") != "true"
+                or item.findtext("Properties/bool[@name='Shadows']") != "true"
+                or item.findtext("Properties/token[@name='Face']") != "5"  # Enum.NormalId.Front
+            ):
+                raise RuntimeError(f"Lobby bust key directional shadow reconstruction mismatch: {full}")
         if source["ClassName"] == "Attachment" and full.startswith("ServerStorage/Assets/DepotLauncher/"):
             actual = numeric_property(item, "CoordinateFrame", "CFrame", CFRAME_COMPONENTS, full)
             if any(abs(a - b) > 1e-4 for a, b in zip(actual, source["Properties"]["CFrame"])):
@@ -1021,6 +1042,9 @@ def main() -> None:
         "ServerStorage/Assets/FieldMedkit": "Model",
         "Workspace/World/Battlefield/MedkitAnchors": "Folder",
         f"{LOBBY_STATION}/LobbyCollision/DeployPedestal/DeployNowAnchor": "Attachment",
+        f"{LOBBY_STATION}/LobbyLighting": "Folder",
+        LOBBY_KEY_MOUNT: "Part",
+        f"{LOBBY_KEY_MOUNT}/BustKey": "SpotLight",
     }
     for name, class_name in expected.items():
         if release.get(name) != class_name or tests.get(name) != class_name:

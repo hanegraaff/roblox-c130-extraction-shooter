@@ -3022,6 +3022,18 @@
       "sha256": "28bb23f25eff4d1d36cb69d5f7624b494e96fd15cb3f2838d1374ebc99e6b80b"
     },
     {
+      "id": "waiting-lobby-bust-lighting",
+      "kind": "model",
+      "source": "Studio-native bust spotlight inspired by the approved P21 main-room high side key. P37 aims a bounded warm light at the sculpture so its carved relief remains visible when the Roblox renderer resolves shadows under the ceiling.",
+      "author": "Project contributors",
+      "license": "Project-authored asset",
+      "local_path": "assets/imports/lobby-interior/LobbyLighting.model.json",
+      "studio_path": "Workspace.World.Battlefield.LobbyStation.LobbyLighting",
+      "roblox_asset_id": null,
+      "upload_owner": null,
+      "sha256": "db1bc61e9f1fa7ace90a97c21c4859c1185053c4c9f03675bbaffcb4be729ef5"
+    },
+    {
       "id": "waiting-lobby-studio-archive",
       "kind": "model",
       "source": "Original Studio-native P21 capture retained to verify the mesh identities and sizes of the furnished P22 lobby.",
