@@ -8,6 +8,8 @@ Everyone in a match shares one Roblox server. This folder contains the code that
 2. [MatchService](MatchService.luau) follows the roster from the lobby through deployment, combat and results. [MatchRuntime](MatchRuntime.luau) connects those rules to Roblox players, characters and the round state that clients can read.
 3. [AircraftService](AircraftService.luau) places the C-130 in orbit. [AircraftHealth](AircraftHealth.luau) tracks its health for this round, and [GameRuntime](GameRuntime.luau) coordinates combat, damage and the return to a fresh battlefield.
 
+When a second player joins under the default preset, `MatchService` starts the shared lobby clock. `LobbyDeploymentPrompt` mounts the red pedestal's interaction for that countdown. A valid press and timer expiry both flow through `MatchService.deploy`. Roles lock after the map is ready and the current roster still meets the minimum. Follow the prompt owner to change reach or placement checks, and the service to change the countdown or eligibility rules. [LobbyDeploymentPrompt](LobbyDeploymentPrompt.luau) · [Round-state contract](../../architecture.md#implemented-round-ownership)
+
 ## Landmark launchers
 
 Imagine two players reaching the same launcher. [LauncherRuntime](LauncherRuntime.luau) receives the pickup requests and checks each player's role, position and reach in the live world. [LauncherService](LauncherService.luau) keeps the owner and reload deadline for that site. The successful claim gives one player a Roblox Tool and removes the floor pickup. Dropping it puts a pickup back into the world with the same reload deadline. Follow this pair of files when changing pickup or transfer behavior.

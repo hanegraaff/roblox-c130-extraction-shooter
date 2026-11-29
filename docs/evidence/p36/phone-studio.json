@@ -1,0 +1,263 @@
+{
+  "sourceCommit": "d75d2b093eaafdb67680d3002a90297c6442c2d4",
+  "sourceTree": "f664af563c6b341a35d4e4139941f02bf0ccf85a",
+  "testBuildSha256": "2157107b564175122ad7be60a51afaa1e8df6c58501e9f54edfcd7bfd5620691",
+  "device": {
+    "touch": true,
+    "device": "iPhone 17 Pro",
+    "orientation": "Enum.ScreenOrientation.LandscapeLeft",
+    "viewport": "750, 381",
+    "prompt": "Enum.ProximityPromptInputType.Touch",
+    "stage": "ready",
+    "resolution": "874, 402"
+  },
+  "gui": {
+    "visible": true,
+    "touch": true,
+    "point": "375.0011291503906, 180.5, 11.886926651000977",
+    "viewport": "750, 381",
+    "boards": {
+      "1": {
+        "enabled": true,
+        "path": "Players.Player2.PlayerGui.ProximityPrompts.Prompt",
+        "active": true,
+        "offset": "0, 0",
+        "children": {
+          "1": {
+            "visible": true,
+            "name": "ActionText",
+            "position": "72, 0",
+            "text": "Deploy Now",
+            "class": "TextLabel",
+            "size": "85, 72"
+          },
+          "2": {
+            "visible": true,
+            "name": "ObjectText",
+            "position": "72, -10",
+            "text": "",
+            "class": "TextLabel",
+            "size": "0, 72"
+          },
+          "3": {
+            "visible": true,
+            "name": "TextButton",
+            "position": "0, 0",
+            "class": "TextButton",
+            "size": "181, 72"
+          }
+        },
+        "size": "{0, 181}, {0, 72}"
+      }
+    },
+    "inset": "0, 0",
+    "id": -2
+  },
+  "tap": {
+    "touch": true,
+    "point": "403, 185.5",
+    "user": -2
+  },
+  "report": {
+    "nativeTriggers": [
+      {
+        "userId": -2,
+        "clientObservedAt": 1795959948.156489
+      }
+    ],
+    "passed": 4,
+    "startedWith": 1,
+    "clientSmoke": {
+      "-1": {
+        "errors": 0,
+        "skipped": 0,
+        "userId": -1,
+        "discovered": 24,
+        "seed": 1,
+        "environment": "Studio",
+        "suite": "P01-client",
+        "failed": 0,
+        "passed": 24
+      },
+      "-2": {
+        "errors": 0,
+        "skipped": 0,
+        "userId": -2,
+        "discovered": 24,
+        "seed": 1,
+        "environment": "Studio",
+        "suite": "P01-client",
+        "failed": 0,
+        "passed": 24
+      }
+    },
+    "suite": "P36-independent-phone",
+    "failed": 0,
+    "studioVersion": "0.748.0.7481526",
+    "skipped": 0,
+    "cases": [
+      {
+        "observed": {
+          "protected": true,
+          "intermissionId": 0,
+          "phase": "Lobby",
+          "deadline": 0,
+          "population": 1,
+          "role": "Waiting",
+          "untilSeconds": 0,
+          "position": "520, 3, 0",
+          "hud": "Waiting for players  1/2",
+          "trace": [],
+          "life": "Waiting",
+          "roundId": 0
+        },
+        "passed": true,
+        "name": "One actual client sees 1/2 waiting and disabled interaction"
+      },
+      {
+        "observed": {
+          "first": {
+            "protected": true,
+            "intermissionId": 1,
+            "distanceFromAnchor": 24.76542854309082,
+            "phase": "Lobby",
+            "deadline": 0,
+            "population": 2,
+            "role": "Gunship",
+            "untilSeconds": 1795960039.467675,
+            "position": "520, 2.9980251789093018, -15",
+            "hud": "0:15  •  2 Ground",
+            "trace": [],
+            "life": "Alive",
+            "roundId": 0
+          },
+          "second": {
+            "protected": true,
+            "intermissionId": 1,
+            "phase": "Lobby",
+            "deadline": 0,
+            "population": 2,
+            "role": "Waiting",
+            "untilSeconds": 1795960039.467675,
+            "position": "520, 2.9977872371673584, 0",
+            "hud": "Intermission  2:40",
+            "trace": [],
+            "life": "Waiting",
+            "roundId": 0
+          }
+        },
+        "passed": true,
+        "name": "Both actual clients receive the same first countdown and native cap prompt"
+      },
+      {
+        "observed": {
+          "protected": true,
+          "intermissionId": 1,
+          "walkedStuds": 4.962111949920654,
+          "promptKeyboard": "Enum.KeyCode.E",
+          "role": "Waiting",
+          "deadline": 0,
+          "trace": [
+            {
+              "input": "Enum.UserInputType.Touch",
+              "consumed": true,
+              "key": "Enum.KeyCode.None",
+              "position": "341, 165, 0"
+            }
+          ],
+          "activatedAt": 1795959948.156489,
+          "triggerTime": 1795959948.156489,
+          "hud": "Intermission  2:12",
+          "viewport": "750, 381",
+          "phase": "Lobby",
+          "originalDeadline": 1795960039.467675,
+          "promptViewportPoint": "375.0011291503906, 180.5, 11.886926651000977",
+          "nativeDistance": 4.947767734527588,
+          "population": 2,
+          "life": "Waiting",
+          "untilSeconds": 1795960039.467675,
+          "promptInput": "Enum.ProximityPromptInputType.Touch",
+          "triggered": true,
+          "position": "519.99560546875, 2.99802565574646, 4.9621100425720215",
+          "touchEnabled": true,
+          "roundId": 0
+        },
+        "passed": true,
+        "name": "Only the second arrival operates native Deploy Now before expiry"
+      },
+      {
+        "observed": {
+          "first": {
+            "protected": true,
+            "intermissionId": 0,
+            "phase": "Scatter",
+            "deadline": 1795959969.695306,
+            "population": 2,
+            "role": "Gunship",
+            "untilSeconds": 0,
+            "position": "520, 3, -15",
+            "hud": "C-130 OPERATOR",
+            "trace": [],
+            "life": "Alive",
+            "roundId": 1
+          },
+          "second": {
+            "protected": false,
+            "intermissionId": 0,
+            "phase": "Scatter",
+            "deadline": 1795959969.695306,
+            "population": 2,
+            "role": "Ground",
+            "untilSeconds": 0,
+            "position": "-19.999961853027344, 2.9966697692871094, 108.00059509277344",
+            "hud": "DEPLOYING",
+            "trace": [
+              {
+                "input": "Enum.UserInputType.Touch",
+                "consumed": true,
+                "key": "Enum.KeyCode.None",
+                "position": "341, 165, 0"
+              }
+            ],
+            "life": "Alive",
+            "roundId": 1
+          }
+        },
+        "passed": true,
+        "name": "Both players deploy once early in distinct roles with synchronized Scatter"
+      }
+    ],
+    "mapping": "PlayersVsC130Tests",
+    "clientCount": 2,
+    "discovered": 4,
+    "roundsObserved": [
+      1
+    ],
+    "elapsedSeconds": 102.18001413345337,
+    "environment": "local Studio SDK multiplayer",
+    "serverSmoke": {
+      "errors": 0,
+      "skipped": 0,
+      "discovered": 224,
+      "passed": 224,
+      "failed": 0
+    },
+    "expected": 4,
+    "nativeClientReady": {
+      "-1": true,
+      "-2": true
+    },
+    "phases": [
+      {
+        "name": "Deploying",
+        "observedAt": 1795959948.18515,
+        "roundId": 1
+      },
+      {
+        "name": "Scatter",
+        "observedAt": 1795959949.695398,
+        "roundId": 1
+      }
+    ]
+  }
+}

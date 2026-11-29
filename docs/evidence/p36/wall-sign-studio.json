@@ -1,0 +1,59 @@
+{
+  "studioVersion": "0.748.0.7481526",
+  "mapping": "PlayersVsC130Tests",
+  "testClients": 1,
+  "testBuild": {
+    "scriptCount": 208,
+    "buildSha256": "819adebc351995176edb68bc69418a3f6a0e4261f28fdd4d370e9fa32b8e5a39",
+    "sourceComparison": "UTF-8 byte lengths and djb2 checksums; not cryptographic loaded-source proof",
+    "geometryCount": 5,
+    "sourceCommit": "3a41dc2ebba0d6f5a732530b5fe19b9099de3a17"
+  },
+  "loadedParity": {
+    "scriptFingerprints": 208,
+    "launcherAndPlatformPoses": 5,
+    "mismatches": []
+  },
+  "serverSmoke": {
+    "errors": 0,
+    "skipped": 0,
+    "passed": 224,
+    "clientCount": 1,
+    "environment": "Studio",
+    "seed": 1,
+    "suite": "P01-server",
+    "failed": 0,
+    "discovered": 224
+  },
+  "clientSmoke": {
+    "environment": "Studio",
+    "failed": 0,
+    "discovered": 24,
+    "errors": 0,
+    "skipped": 0,
+    "suite": "P01-client",
+    "passed": 24,
+    "seed": 1
+  },
+  "signEdit": {
+    "pieces": 11,
+    "face": "Enum.NormalId.Front",
+    "arrow": "↓",
+    "arrowLocalY": 0.75,
+    "attachment": "520, 4.319999694824219, 9.729999542236328",
+    "signPosition": "520, 6.300000190734863, 12.350000381469727",
+    "legend": "Deploy Now"
+  },
+  "signClient": {
+    "arrow": "↓",
+    "phase": "Lobby",
+    "aboveCentered": true,
+    "avatarPosition": "520, 2.9980251789093018, 0",
+    "role": "Waiting",
+    "viewport": "1081, 653",
+    "partPosition": "520, 6.300000190734863, 12.350000381469727",
+    "legend": "Deploy Now"
+  },
+  "visualCloseup": "pedestal-close.jpg",
+  "visualRoomView": "pedestal-layout.jpg"
+}

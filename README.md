@@ -8,11 +8,13 @@ One player operates a circling C-130. A team of one to nine Ground players races
 
 ### Play a round
 
-1. **Meet in the lobby.** Players spawn facing the stone bust, between the movie theater and art gallery. With the default settings, a match needs at least two players in the same server. The game assigns one operator and puts everyone else on Ground.
+These lobby steps describe the v1.1 candidate.
+
+1. **Meet in the lobby.** Players spawn facing the stone bust, between the movie theater and art gallery. With the default settings, the two-minute countdown starts when two players are in the same server. To start early, turn toward the wall opposite the bust and follow the Deploy Now sign to the red button. Any eligible player can press **E** or tap **Deploy Now** once to send the whole group into the match. One player becomes the operator and everyone else joins Ground.
 2. **Scatter.** Ground deploys inside Sandbreak bunker and gets 20 seconds to spread out or pick up launchers. The operator watches the same countdown on a black screen. The plane arrives at zero, both sides can fire, and the ten-minute combat clock starts.
 3. **Fight for sight lines.** Ground starts with an M-7 rifle. There are four launchers, one inside Salt Flats Hangar, one outside Vesper Radar’s south gate, one outside the military depot by the parking lot, and one on the Prism Seedship’s lower deck. Keep the rifle when you pick up a launcher. Each launcher reloads in 15 seconds, even if a teammate takes it over. A direct rocket hit deals 150 damage and an M-7 hit deals 5. The aircraft starts with 1,000 health per deployed Ground player. Look for a single-use medkit in or near each of the five landmarks. With the default settings, it restores up to 25 health to the injured Ground player who uses it.
 4. **Watch cover change.** The C-130 flies its own orbit while the operator pans and aims the sights. Exposed Ground players appear white against dark grayscale scenery. Solid cover blocks both the highlight and damage. The 30mm chain gun gives a close view and can take down a panel with two seconds of earned hits. Damage stays on the panel when firing pauses. The 105mm howitzer gives a wider view, can destroy a panel with one direct hit, and reloads in 12 seconds. A new opening can expose someone to the next shot.
-5. **Finish and replay.** Ground wins by destroying the aircraft. The C-130 wins by eliminating Ground or running out the clock. Eliminated players return to the lobby and can use **Spectate** at the theater TV to follow living teammates. At the result, everyone returns for a two-minute intermission while the map and equipment reset.
+5. **Finish and replay.** Ground wins by destroying the aircraft. The C-130 wins by eliminating Ground or running out the clock. Eliminated players return to the lobby and can use **Spectate** at the theater TV to follow living teammates. At the result, everyone returns while the map and equipment reset. The lobby shows the result even if too few players remain to start the next countdown.
 
 - **Ground on desktop.** **WASD** moves, **Space** jumps and the mouse aims. Equip a weapon from the tool slots and hold left mouse to fire. **R** reloads the 30-round M-7 from unlimited reserve. **E** picks up a launcher, **G** drops it and **F** uses a nearby medkit. Hold **Left Alt** to free the cursor.
 - **Ground on touch.** Use the movement stick and jump button, drag to aim, and use **M-7**, **ROCKET**, **FIRE**, **RELOAD**, **PICK UP**, **DROP** and the medkit’s **Use** prompt as they appear.
@@ -41,7 +43,7 @@ Use **Settings** to adjust effects and camera shake. The experience owner and au
 
 ### Availability
 
-Sign in to Roblox, open the game page linked above, and choose **Play** to launch the Roblox app. If the experience requires an invitation, ask the owner for access. If the lobby says **Waiting for 2 players**, have a second player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest)
+Sign in to Roblox, open the game page linked above, and choose **Play** to launch the Roblox app. If the experience requires an invitation, ask the owner for access. With the default settings, have a second player join the same server. Desktop mouse and keyboard and touch controls are available. Controller support is future work. Follow the roadmap for the v1.1 release status of the lobby changes described above. [Private playtest record](plans/26-live-balance-panel.md#2026-11-28--published-owner-playtest) · [v1.1 roadmap](roadmap.md#path-to-version-11-release)
 
 ## Project / Development Setup
 
@@ -90,7 +92,7 @@ In Studio, use **File → Open from File** to open each local place once and kee
 
 ### Play both roles and sync an edit
 
-1. In `game.rbxlx`, choose **Test** from the top-toolbar testing dropdown and click **Play**. You should spawn in the lobby with **Waiting for 2 players**. Click **Stop**.
+1. In `game.rbxlx`, choose **Test** from the top-toolbar testing dropdown and click **Play**. You should spawn in the lobby with **Waiting for players 1/2**. Click **Stop**.
 2. In `tests.rbxlx`, select **Server & Clients** from Studio’s top-toolbar testing dropdown. Choose **2** clients and click **Play**. Wait for both clients to finish startup. In **STUDIO TESTING**, click **Role** until one client says **Ground** and the other says **Operator**. Click **Start round now**. The default test combat clock is one minute, after the 20-second head start. [Studio multiplayer controls](https://create.roblox.com/docs/studio/testing-modes#multi-client-simulation)
 3. In Ground, walk out of Sandbreak and aim at the aircraft as it arrives. In Operator, pan over the map, switch between the two sights and fire at the battlefield. Let the timer reach zero or play to a win. Both clients should see the same result on return to the lobby. Use **End Session** to stop. For solo exploration, switch the test document back to **Test**, click **Play**, and change **Role** in its preview panel.
 4. To see source sync on a clean worktree, change the `"Next round: "` prefix to `"Sync check: "` in the `duration.Text` assignment in [HumanTestPanel.luau](tests/studio/client/HumanTestPanel.luau). In the same test document in Edit mode, find the changed line under **StarterPlayer → StarterPlayerScripts → ClientTests → HumanTestPanel**. Select **Test** and click **Play**, then look for **Sync check: 60 seconds** in the test panel. Stop, undo just that text edit and confirm that **Next round: 60 seconds** returns on the next Play. `git diff -- tests/studio/client/HumanTestPanel.luau` should be empty.
@@ -100,6 +102,8 @@ In Studio, use **File → Open from File** to open each local place once and kee
 Run `python3 scripts/verify.py` from the repository root after code or configuration changes. Use `python3 scripts/check_repository.py` for a quick documentation and repository check.
 
 For engine smoke tests, select the local **PlayersVsC130Tests** document, choose **Test**, then click **Play**. Open **Output** and wait for the server and client reports from TestEZ, the Luau test runner. Each must discover and pass cases with zero failures, skips or errors. The server waits up to 60 seconds for its first client. Use **Stop** and start a fresh session after a sync. The two-client walkthrough above checks that both clients can play together. [Report fields and deeper Studio scenarios](docs/testing.md#run-the-studio-smoke-suites)
+
+Use the separate deployment walkthrough to exercise the actual pedestal and automatic replay with two clients. **Start round now** in the Studio testing panel is a fixture control for choosing test roles. [Verify the lobby countdown and Deploy Now](docs/testing.md#verify-the-lobby-countdown-and-deploy-now)
 
 ### Use the project skills
 
@@ -142,7 +146,7 @@ Review the local listing preview and use the file-to-slot guide when applying th
 
 For private **Playtesters** access, open the published place in Studio, choose **Collaborate**, search for each tester’s Roblox username, grant **Play**, and save. For **Early testers**, use **File → Invite early testers** and select up to ten eligible friends. Copy the experience link from **⋯ → Copy URL** in Creator Dashboard and give it to your testers. For a public game, send the same link to anyone eligible for its audience. [Play permissions](https://create.roblox.com/docs/projects/collaboration#manage-collaborators) · [Early tester invitations](https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers)
 
-Testers sign in to the account that has access and click **Play** on the link. Meet in the same server and look for the lobby countdown once two players are present. On a larger test, stay connected through the current round and intermission so the next deployment can include the full group.
+Testers sign in to the account that has access and click **Play** on the link. Meet in the same server. For a larger test, wait for everyone to join before anyone uses **Deploy Now** in a v1.1 build. Between rounds, stay connected through the return to the lobby so the next deployment can include the full group.
 
 ## Game Design
 
@@ -166,7 +170,7 @@ Rojo maps the [source packages](src/README.md) to named containers called **serv
 
 ### Key scripts
 
-- The [server entrypoint](src/server/init.server.luau) starts the game runtime. [MatchService](src/server/MatchService.luau) owns the roster, arrival deadline, combat deadline and results. It samples server time so the same round has one answer to whether combat is open.
+- The server entrypoint starts the game runtime. `MatchService` owns the roster, lobby countdown, arrival and combat deadlines, and results. `LobbyDeploymentPrompt` checks the nearby avatar and asks the same service to start deployment early. [Server entrypoint](src/server/init.server.luau) · [MatchService](src/server/MatchService.luau) · [LobbyDeploymentPrompt](src/server/LobbyDeploymentPrompt.luau)
 - [GameRuntime](src/server/GameRuntime.luau) runs the server’s gameplay systems in order. It resolves damage against the cover present at the start of the step, then applies panel changes. An opening can affect the next shot.
 - [GroundCombatController](src/client/GroundCombatController.luau) sends weapon and launcher requests. [LauncherRuntime](src/server/LauncherRuntime.luau) validates them and creates the world and held versions of the launcher. Its per-site state keeps reload timing through a drop and pickup.
 - The [client entrypoint](src/client/init.client.luau) starts the HUD and role controllers. [ThermalCameraController](src/client/ThermalCameraController.luau) owns the operator’s local sights, input and highlights. Ground clients keep their normal scene colors, and the server still resolves every shot.
