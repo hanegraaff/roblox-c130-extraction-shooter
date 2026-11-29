@@ -34,3 +34,5 @@ The independent tester ran `StudioTestService:ExecuteMultiplayerTestAsync(2, { k
 | `build/tests.rbxlx` | `16855c1d01082678960dc7082c45f2c6688ba250fae15689d3107824a9b50370` |
 
 The tested local commit `1b35dab96c5d7c9c9349ca79a052994b10c2eff5` and GitHub commit `298f23ac635bc91c7a15d9d1ae1ba8335355db23` share source tree `d3bedc313f7018ee4f0048a86bcbdceaad85534b`. The matched solo comparisons used the same tint and assets before a type-narrowing refactor of the light and sign property setter. The two-client captures used the final runtime source. Later changes add documentation and evidence. [GitHub candidate](https://github.com/hanegraaff/roblox-c130-extraction-shooter/commit/298f23ac635bc91c7a15d9d1ae1ba8335355db23)
+
+The implementation and evidence are available for review. [Pull request #102](https://github.com/hanegraaff/roblox-c130-extraction-shooter/pull/102)
